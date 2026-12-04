@@ -1,100 +1,317 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Astrian Key</title>
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link href="https://fonts.googleapis.com/css?family=Cinzel+Decorative:700|Open+Sans:400,700|Lato:400,700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0b1420">
+  <meta name="description" content="Astrian Ecosystem is an independent research and engineering programme developing interoperable applications, evidence-grounded information exchange, and cooperative computation.">
+  <meta property="og:title" content="Astrian Ecosystem — Research & Systems Engineering">
+  <meta property="og:description" content="Building the connective architecture for applications to exchange information, meaning, and computation.">
+  <meta property="og:type" content="website">
+  <title>Astrian Ecosystem — Research & Systems Engineering</title>
   <style>
-  body {
-    position: relative;
-    background: #222 url('newton.png') no-repeat center center fixed;
-    background-size: cover;
-    color: #F5F5DC;
-    font-family: 'Open Sans', Lato, Arial, sans-serif;
-    margin: 0;
-    min-height: 100vh;
-  }
-  /* The darkening overlay (body::before) has been removed as requested. */
-
-  header {
-    background: transparent;
-    padding: 2em 1em 1em 1em;
-    text-align: center;
-    border-bottom: 2px solid #bfa14e;
-    position: relative;
-  }
-  h1 {
-    font-family: 'Cinzel Decorative', serif;
-    font-size: 2.2em;
-    color: #FFD700;
-    margin-bottom: 0.2em;
-    text-shadow: 0 0 10px #FFD700, 0 0 20px rgba(255, 215, 0, 0.4);
-  }
-  h2, h3 {
-    font-family: 'Cinzel Decorative', serif;
-    color: #B56F3F; /* Deep Bronze for subheadings */
-    text-shadow: 1px 1px 2px #000;
-  }
-  .content-section, .glass-tile {
-    background: rgba(44, 44, 44, 0.7);
-    border-radius: 12px;
-    padding: 2em;
-    margin: 2em auto;
-    max-width: 700px;
-    box-shadow: 0 0 24px #bfa14e22;
-    border: 1.5px solid #bfa14e77;
-    backdrop-filter: none;
-  }
-  ul { list-style: none; padding: 0; margin: 0;}
-  li { margin: 1em 0; }
-  p, li {
-    font-size: 18px;
-    font-weight: bold;
-    text-shadow: 1px 1px 2px #000;
-  }
-  a {
-    display: inline-block;
-    font-family: 'Cinzel Decorative', serif;
-    font-size: 1.35em;
-    color: #FFD700;
-    background: transparent;
-    padding: 0.4em 1.2em;
-    border-radius: 6px;
-    text-decoration: none;
-    box-shadow: 0 0 8px #bfa14e44;
-    transition: background 0.2s;
-  }
-  a:hover { background: #bfa14e; color: #222;}
-  .glyph { font-size: 1.7em; vertical-align: middle; color: #FFD700;}
-  .caduceus-compass { height: 3em; vertical-align: middle; margin-right: 0.5em;}
-  footer { text-align: center; padding: 1em 0; color: #bbb; font-size: 0.9em;}
+    :root {
+      color-scheme: dark;
+      --ink: #0b1420;
+      --ink-2: #101e2c;
+      --panel: #142536;
+      --paper: #e8edf0;
+      --muted: #a9b7c2;
+      --line: rgba(188, 208, 219, .17);
+      --copper: #c9875d;
+      --copper-light: #e4ae83;
+      --teal: #83c4bd;
+      --max: 1160px;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 78% 12%, rgba(57, 104, 118, .18), transparent 36rem),
+        radial-gradient(ellipse at 10% 42%, rgba(201, 135, 93, .08), transparent 34rem),
+        var(--ink);
+      color: var(--paper);
+      font-family: var(--sans);
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      color: var(--teal); font-size: .72rem; font-weight: 700; letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .topline { border-bottom: 1px solid var(--line); }
+    .nav {
+      min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 13px; text-decoration: none; }
+    .brand-mark {
+      width: 38px; height: 38px; display: grid; place-items: center; position: relative;
+      border: 1px solid rgba(131,196,189,.65); transform: rotate(45deg);
+    }
+    .brand-mark::before, .brand-mark::after { content: ""; position: absolute; background: var(--copper); }
+    .brand-mark::before { width: 1px; height: 27px; }
+    .brand-mark::after { width: 27px; height: 1px; }
+    .brand-mark span { width: 8px; height: 8px; border: 1px solid var(--teal); background: var(--ink); z-index: 1; }
+    .brand-name { display: block; font-family: var(--serif); font-size: 1.05rem; letter-spacing: .13em; line-height: 1.15; }
+    .brand-sub { display: block; color: var(--muted); font-size: .58rem; letter-spacing: .2em; text-transform: uppercase; margin-top: 5px; }
+    .nav-links { display: flex; align-items: center; gap: 25px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: .83rem; }
+    .nav-links a:hover { color: var(--paper); }
+    .nav-links .nav-cta { color: var(--copper-light); border: 1px solid rgba(201,135,93,.55); padding: 9px 14px; }
+    .hero { padding: 112px 0 92px; position: relative; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.12fr .88fr; gap: 64px; align-items: center; }
+    h1 {
+      max-width: 760px; margin: 18px 0 24px; font-family: var(--serif);
+      font-size: clamp(2.8rem, 6.3vw, 5.5rem); font-weight: 400; line-height: 1.02; letter-spacing: -.045em;
+    }
+    h1 em { color: var(--copper-light); font-weight: 400; }
+    .hero-copy { max-width: 660px; color: #c0cbd2; font-size: 1.08rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 34px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+      padding: 0 19px; text-decoration: none; font-size: .83rem; font-weight: 700; letter-spacing: .035em;
+      border: 1px solid var(--copper); color: var(--ink); background: var(--copper-light);
+    }
+    .button.secondary { color: var(--paper); background: transparent; border-color: var(--line); }
+    .button:hover { filter: brightness(1.08); }
+    .hero-visual {
+      min-height: 390px; position: relative; display: grid; place-items: center;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(rgba(131,196,189,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(131,196,189,.045) 1px, transparent 1px),
+        radial-gradient(circle at center, rgba(131,196,189,.13), transparent 60%);
+      background-size: 32px 32px, 32px 32px, auto;
+    }
+    .orbit { width: min(68%, 270px); aspect-ratio: 1; border: 1px solid rgba(131,196,189,.62); border-radius: 50%; position: relative; }
+    .orbit::before, .orbit::after { content: ""; position: absolute; inset: 14%; border: 1px solid rgba(201,135,93,.58); border-radius: 50%; transform: rotate(58deg) scaleX(.48); }
+    .orbit::after { transform: rotate(-58deg) scaleX(.48); }
+    .orbit-core {
+      position: absolute; inset: 39%; border: 1px solid var(--copper-light); background: rgba(201,135,93,.16);
+      transform: rotate(45deg); box-shadow: 0 0 40px rgba(131,196,189,.13);
+    }
+    .node { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 16px rgba(131,196,189,.7); }
+    .node.n1 { top: 8%; left: 49%; } .node.n2 { right: 10%; top: 48%; background: var(--copper-light); }
+    .node.n3 { bottom: 9%; left: 28%; } .node.n4 { left: 9%; top: 28%; }
+    .visual-label { position: absolute; color: var(--muted); font-size: .64rem; letter-spacing: .16em; text-transform: uppercase; }
+    .visual-label.one { top: 20px; left: 20px; } .visual-label.two { right: 20px; bottom: 20px; text-align: right; }
+    .hero-note { margin-top: 16px; color: var(--muted); font-size: .72rem; letter-spacing: .06em; }
+    .signal { border-block: 1px solid var(--line); background: rgba(255,255,255,.018); }
+    .signal-grid { display: grid; grid-template-columns: repeat(3,1fr); }
+    .signal-item { padding: 22px 26px; border-right: 1px solid var(--line); }
+    .signal-item:last-child { border-right: 0; }
+    .signal-item strong { display: block; color: var(--paper); font-family: var(--serif); font-size: 1.12rem; font-weight: 400; }
+    .signal-item span { display: block; color: var(--muted); font-size: .77rem; margin-top: 3px; }
+    section { padding: 94px 0; }
+    .section-head { max-width: 720px; margin-bottom: 42px; }
+    h2 { font-family: var(--serif); font-size: clamp(2.1rem, 4vw, 3.35rem); font-weight: 400; line-height: 1.12; letter-spacing: -.025em; margin: 13px 0 17px; }
+    .section-head p { color: var(--muted); font-size: 1rem; margin: 0; }
+    .cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .card { min-height: 250px; padding: 27px; border: 1px solid var(--line); background: linear-gradient(145deg, rgba(20,37,54,.92), rgba(13,26,39,.76)); }
+    .card-index { color: var(--copper-light); font-size: .7rem; letter-spacing: .16em; }
+    .card h3 { margin: 30px 0 10px; font-family: var(--serif); font-size: 1.55rem; font-weight: 400; }
+    .card p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .research { background: #0e1a27; border-block: 1px solid var(--line); }
+    .research-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; }
+    .research-intro p { color: var(--muted); }
+    .status-list { border-top: 1px solid var(--line); }
+    .status-row { display: grid; grid-template-columns: 155px 1fr; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+    .status-tag { color: var(--teal); font-size: .67rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; padding-top: 4px; }
+    .status-tag.progress { color: var(--copper-light); }
+    .status-tag.target { color: #aab2c2; }
+    .status-row h3 { margin: 0 0 5px; font-size: 1rem; font-weight: 650; }
+    .status-row p { margin: 0; color: var(--muted); font-size: .85rem; }
+    .integrity { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; }
+    .principles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .principle { padding: 17px; border-left: 2px solid var(--teal); background: rgba(255,255,255,.025); }
+    .principle strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.1rem; }
+    .principle span { color: var(--muted); font-size: .77rem; }
+    .note { color: var(--muted); font-size: .85rem; }
+    .founding { padding: 72px 0; background: linear-gradient(110deg, rgba(201,135,93,.12), rgba(131,196,189,.07)); border-block: 1px solid var(--line); }
+    .founding-inner { display: flex; align-items: center; justify-content: space-between; gap: 36px; }
+    .founding h2 { max-width: 690px; margin-bottom: 12px; }
+    .founding p { max-width: 670px; color: var(--muted); margin: 0; }
+    footer { padding: 35px 0; color: var(--muted); font-size: .75rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; align-items: center; }
+    .footer-brand { color: var(--paper); letter-spacing: .12em; text-transform: uppercase; }
+    .legal { max-width: 680px; text-align: right; }
+    @media (max-width: 850px) {
+      .hero-grid, .research-grid, .integrity { grid-template-columns: 1fr; gap: 38px; }
+      .hero { padding: 78px 0 66px; }
+      .hero-visual { min-height: 330px; }
+      .cards { grid-template-columns: 1fr 1fr; }
+      .founding-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(var(--max), calc(100% - 32px)); }
+      .nav { min-height: 72px; }
+      .nav-links { gap: 12px; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .brand-name { font-size: .92rem; }
+      .hero { padding-top: 65px; }
+      .hero-visual { min-height: 280px; }
+      .signal-grid { grid-template-columns: 1fr; }
+      .signal-item { border-right: 0; border-bottom: 1px solid var(--line); padding: 15px 4px; }
+      .signal-item:last-child { border-bottom: 0; }
+      .cards, .principles { grid-template-columns: 1fr; }
+      .status-row { grid-template-columns: 1fr; gap: 6px; }
+      section { padding: 68px 0; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .legal { text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Astrian Key</h1>
-    <div style="color:#F5F5DC;">Who-duh thunk-it? Life 𝑫𝑶𝑬𝑺 come with a user manual...</div>
-  </header>
-  <main>
-    <div class="globe-container">
-      <img src="4grnd (16).jpg" class="globe-img" alt="Newton's Cradle with Globes" style="max-width: 100%; height: auto; display: block; margin: 2em auto;">
+  <div class="topline">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Astrian Ecosystem home">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span><span class="brand-name">ASTRIAN ECOSYSTEM</span><span class="brand-sub">Research · Systems · Engineering</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#platform">Platform</a>
+        <a href="#research">Research</a>
+        <a href="#principles">Principles</a>
+        <a class="nav-cta" href="#founding">Founding programme</a>
+      </nav>
     </div>
-    <nav>
-      <ul>
-        <li><a href="aleph.html"><span class="glyph">&#x05D0;</span> Aleph</a></li>
-        <li><a href="beth.html"><span class="glyph">&#x05D1;</span> Beth</a></li>
-        <li><a href="gimmel.html"><span class="glyph">&#x05D2;</span> Gimmel</a></li>
-        <li><a href="dalet.html"><span class="glyph">&#x05D3;</span> Dalet</a></li>
-        <li><a href="he.html"><span class="glyph">&#x05D4;</span> He</a></li>
-        <li><a href="vav.html"><span class="glyph">&#x05D5;</span> Vav</a></li>
-        <li><a href="zayin.html"><span class="glyph">&#x05D6;</span> Zayin</a></li>
-        <li><a href="cheth.html"><span class="glyph">&#x05D7;</span> Cheth</a></li>
-      </ul>
-    </nav>
+  </div>
+
+  <main id="top">
+    <header class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">An independent research and engineering programme</div>
+          <h1>Making applications work as <em>one ecosystem.</em></h1>
+          <p class="hero-copy">Astrian Ecosystem is developing a shared architecture for applications to exchange information, establish meaning and provenance, and reuse eligible computation—without requiring every application to build a bespoke connection to every other.</p>
+          <div class="hero-actions">
+            <a class="button" href="#platform">Explore the platform</a>
+            <a class="button secondary" href="#research">Research status</a>
+          </div>
+          <p class="hero-note">A programme by Kniche LLC · Research-led, evidence-grounded development</p>
+        </div>
+        <div>
+          <div class="hero-visual" role="img" aria-label="Abstract network diagram representing connected applications and shared information">
+            <span class="visual-label one">Distributed intelligence</span>
+            <div class="orbit" aria-hidden="true">
+              <span class="node n1"></span><span class="node n2"></span><span class="node n3"></span><span class="node n4"></span>
+              <span class="orbit-core"></span>
+            </div>
+            <span class="visual-label two">One interoperable fabric / many instruments</span>
+          </div>
+          <div class="hero-note">Conceptual system illustration · Not a live network visualization</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="signal">
+      <div class="wrap signal-grid">
+        <div class="signal-item"><strong>Interoperability by design</strong><span>Shared semantics across independent Omniapps</span></div>
+        <div class="signal-item"><strong>Evidence before assertion</strong><span>Provenance, verification, and explicit uncertainty</span></div>
+        <div class="signal-item"><strong>Cooperation without duplication</strong><span>A research direction for reusable information and computation</span></div>
+      </div>
+    </div>
+
+    <section id="platform">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">The platform</div>
+          <h2>Not another collection of disconnected apps.</h2>
+          <p>AES is being built around the connective layer between applications: how they describe what they know, how other systems can interpret it, and how useful work can be safely reused.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-index">01 / OMNIAPPS</div>
+            <h3>Independent instruments. Shared language.</h3>
+            <p>Omniapps are application modules designed to participate in a common ecosystem. The research focuses on semantic descriptors, versioned envelopes, and interoperable exchange.</p>
+          </article>
+          <article class="card">
+            <div class="card-index">02 / ERA</div>
+            <h3>A recursive reasoning cycle.</h3>
+            <p>Curiosity, Skepticism, Judgment, Grounding, and Reflection form the operating discipline for evaluating claims, components, evidence, and system behavior.</p>
+          </article>
+          <article class="card">
+            <div class="card-index">03 / HEMISYNC</div>
+            <h3>Discovery meets verification.</h3>
+            <p>A bounded coordination protocol separates discovery from independent review, records artifacts and decisions, and preserves a traceable history of each cycle.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="research" id="research">
+      <div class="wrap research-grid">
+        <div class="research-intro">
+          <div class="eyebrow">Research integrity</div>
+          <h2>Progress is reported at the level it has earned.</h2>
+          <p>AES distinguishes working implementation from research pilots and longer-term design targets. Passing tests establish only the behavior those tests exercise.</p>
+          <p class="note">This is an evolving research programme, not a claim that a production-scale distributed network is already operating.</p>
+        </div>
+        <div class="status-list">
+          <div class="status-row">
+            <div class="status-tag">Implemented</div>
+            <div><h3>Evidence and workflow foundations</h3><p>The repository includes the AES v2.1.10 rc5 reference core, a bounded Hemisync cycle, an append-only ledger, a content-addressed artifact store, and restart/reconciliation tests.</p></div>
+          </div>
+          <div class="status-row">
+            <div class="status-tag">Implemented</div>
+            <div><h3>Semantic interoperability foundations</h3><p>CF-06 includes an exact descriptor resolver, rational unit conversions, a local Ed25519 publisher-attestation verifier, and synthetic Omniapp fixtures for supported envelope versions.</p></div>
+          </div>
+          <div class="status-row">
+            <div class="status-tag progress">Research pilot</div>
+            <div><h3>CF-07 research-cycle pilot</h3><p>An exact-oracle pilot and adversarial verifier challenge have been exercised. Autonomous model-driven discovery and production isolation are not implemented.</p></div>
+          </div>
+          <div class="status-row">
+            <div class="status-tag target">Design target</div>
+            <div><h3>Constellation cooperative fabric</h3><p>The broader cooperative information and computation fabric remains a design target. Distributed storage, consensus, production trust infrastructure, and deployment are not yet established.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="principles">
+      <div class="wrap integrity">
+        <div>
+          <div class="eyebrow">How we work</div>
+          <h2>Trust is an engineering property, not a slogan.</h2>
+          <p class="note">The project keeps design intent, implementation, automated tests, independent validation, and demonstrated advantage separate. Failures, null results, and work not yet performed belong in the record too.</p>
+        </div>
+        <div class="principles">
+          <div class="principle"><strong>Curiosity</strong><span>Ask what is not yet understood.</span></div>
+          <div class="principle"><strong>Skepticism</strong><span>Challenge assumptions and convenient results.</span></div>
+          <div class="principle"><strong>Judgment</strong><span>Evaluate evidence and competing explanations.</span></div>
+          <div class="principle"><strong>Grounding</strong><span>Connect claims to inspectable artifacts.</span></div>
+          <div class="principle"><strong>Reflection</strong><span>Preserve corrections and revise the model.</span></div>
+          <div class="principle"><strong>Reproducibility</strong><span>Make methods and outcomes inspectable.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="founding" id="founding">
+      <div class="wrap founding-inner">
+        <div>
+          <div class="eyebrow">Early participation</div>
+          <h2>Help shape the next stage of AES.</h2>
+          <p>We are preparing a founding programme for people interested in following the research, evaluating early demonstrations, and helping shape the first commercial offerings. Participation terms, pricing, and any founder benefits will be published only after they are formally defined.</p>
+        </div>
+        <a class="button secondary" href="https://astrianecosystem.com/" target="_blank" rel="noopener noreferrer">Visit the main AES site</a>
+      </div>
+    </section>
   </main>
+
   <footer>
-    &copy; 2025 Astrian Key. All rights reserved.
+    <div class="wrap footer-inner">
+      <div><div class="footer-brand">Astrian Ecosystem</div><div>Research & Systems Engineering · A Kniche LLC programme</div></div>
+      <div class="legal">© 2026 Kniche LLC. All rights reserved. Product capabilities and research status are described as of the latest documented repository record. Nothing on this site constitutes an offer of securities or a promise of investment returns.</div>
+    </div>
   </footer>
 </body>
 </html>
