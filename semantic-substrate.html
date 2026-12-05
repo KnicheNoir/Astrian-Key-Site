@@ -41,10 +41,10 @@
 <section id="principle"><div class="wrap"><div class="eyebrow">01 / Governing principle</div><h2>Identity is not its address, description, or representation.</h2><p class="intro">AES separates the identity of an information object from the addresses used to find it, the expressions used to represent it, and the relationships through which it is understood. Multiple references may resolve to one identity. Similarity alone never establishes identity.</p><div class="grid"><article class="card"><div class="tag">Identity</div><h3>The thing being referenced</h3><p>A stable identity distinguishes an entity from its descriptions, observations, copies, and derived representations. A new copy receives its own identity and creation history.</p></article><article class="card"><div class="tag">Address</div><h3>Where information is indexed</h3><p>An address locates a semantic perspective or record. It does not become the object and does not define the object's identity.</p></article><article class="card"><div class="tag">Reference</div><h3>How a representation points</h3><p>A name, image, sound, measurement, or document can refer to an entity while retaining its own identity, provenance, and history.</p></article><article class="card"><div class="tag">Relationship</div><h3>How information is connected</h3><p>Relationships are first-class semantic objects. They can be multidimensional, contextual, temporal, qualitative, and involve more than two participants.</p></article></div></div></section>
 <section id="life"><div class="wrap"><div class="eyebrow">02 / LiFE</div><h2>Form and Essence are distinguishable aspects of one letter identity.</h2><div class="formula">L = (F, E)</div><p class="intro">Form records the letter's structural and perceptible identity. Essence records its numerical and semantic identity. Gematria is one expression of Essence, not an exhaustive definition of meaning. LiFE is the mnemonic reading: Letter is Form/Essence. The equation remains a formal identity notation.</p></div></section>
 <section id="addressing"><div class="wrap"><div class="eyebrow">03 / Fourfold Constellation Address</div><h2>Twenty-two letters. Four recursive perspectives. Eighty-eight addresses.</h2><div class="formula">22 × 4 = 88</div><p class="intro">The Hebrew letters serve as indexing symbols; information is not stored in Hebrew language. Each letter is paired with four complementary perspectives. These perspectives apply recursively to entities, states, relationships, events, traversals, and derived objects. They are not mutually exclusive classes or a linear sequence.</p><div class="perspective-key" aria-label="Four perspectives">
-  <button class="perspective-chip active" data-perspective="O"><b>O</b><span>Observation</span></button>
-  <button class="perspective-chip" data-perspective="I"><b>I</b><span>Inference</span></button>
-  <button class="perspective-chip" data-perspective="G"><b>G</b><span>Genesis</span></button>
-  <button class="perspective-chip" data-perspective="C"><b>C</b><span>Continuity</span></button>
+  <button class="perspective-chip active" data-perspective="O" aria-pressed="true"><b>O</b><span>Observation</span></button>
+  <button class="perspective-chip" data-perspective="I" aria-pressed="false"><b>I</b><span>Inference</span></button>
+  <button class="perspective-chip" data-perspective="G" aria-pressed="false"><b>G</b><span>Genesis</span></button>
+  <button class="perspective-chip" data-perspective="C" aria-pressed="false"><b>C</b><span>Continuity</span></button>
 </div>
 <div class="explorer-shell" id="address-explorer">
   <div class="explorer-head">
@@ -56,12 +56,12 @@
     <button class="reset-explorer" id="reset-explorer" type="button">Reset view ↺</button>
   </div>
   <div class="matrix-scroll">
-    <div class="matrix" role="grid" aria-label="22 Hebrew letters by four semantic perspectives">
+    <div class="matrix" role="group" aria-label="22 Hebrew letters by four semantic perspectives">
       <div class="matrix-label">LETTER / INDEX</div>
-      <button class="matrix-col active" type="button" data-perspective="O" aria-label="Select Observation">O <span>OBSERVE</span></button>
-      <button class="matrix-col" type="button" data-perspective="I" aria-label="Select Inference">I <span>INFER</span></button>
-      <button class="matrix-col" type="button" data-perspective="G" aria-label="Select Genesis">G <span>GENESIS</span></button>
-      <button class="matrix-col" type="button" data-perspective="C" aria-label="Select Continuity">C <span>CONTINUE</span></button>
+      <button class="matrix-col active" type="button" data-perspective="O" aria-pressed="true" aria-label="Select Observation">O <span>OBSERVE</span></button>
+      <button class="matrix-col" type="button" data-perspective="I" aria-pressed="false" aria-label="Select Inference">I <span>INFER</span></button>
+      <button class="matrix-col" type="button" data-perspective="G" aria-pressed="false" aria-label="Select Genesis">G <span>GENESIS</span></button>
+      <button class="matrix-col" type="button" data-perspective="C" aria-pressed="false" aria-label="Select Continuity">C <span>CONTINUE</span></button>
       <div id="letter-rows" class="letter-rows"></div>
     </div>
   </div>
@@ -129,12 +129,12 @@ RECORD_LINEAGE(operation, inputs, outputs)</div><p class="intro">These are provi
     count.textContent=shown.length+" LETTERS · "+(shown.length*4)+" ADDRESSES";
     if(!shown.length){const empty=document.createElement("div");empty.className="no-results";empty.textContent="No matching letter. Try its name or Hebrew symbol.";rows.append(empty);return;}
     shown.forEach(({x,i})=>{
-      const label=document.createElement("button");label.type="button";label.className="letter-label"+(i===selectedLetter?" selected":"");label.setAttribute("aria-label","Select "+x[1]);label.innerHTML='<span class="hebrew" lang="he" dir="rtl">'+x[0]+'</span><span class="letter-meta"><strong>'+x[1]+'</strong><small>'+pad(i)+' / 22</small></span>';label.addEventListener("click",()=>select(i,selectedPerspective));rows.append(label);
+      const label=document.createElement("button");label.type="button";label.className="letter-label"+(i===selectedLetter?" selected":"");label.setAttribute("aria-label","Select "+x[1]);label.setAttribute("aria-pressed",String(i===selectedLetter));label.innerHTML='<span class="hebrew" lang="he" dir="rtl">'+x[0]+'</span><span class="letter-meta"><strong>'+x[1]+'</strong><small>'+pad(i)+' / 22</small></span>';label.addEventListener("click",()=>select(i,selectedPerspective));rows.append(label);
       Object.keys(perspectives).forEach(p=>{
-        const cell=document.createElement("button");cell.type="button";cell.className="address-cell"+(i===selectedLetter&&p===selectedPerspective?" active":"")+(p===selectedPerspective?" in-focus":"");cell.setAttribute("role","gridcell");cell.setAttribute("aria-label",x[1]+" — "+perspectives[p].name);cell.setAttribute("aria-pressed",String(i===selectedLetter&&p===selectedPerspective));cell.title=x[1]+" · "+perspectives[p].name;cell.addEventListener("click",()=>select(i,p));rows.append(cell);
+        const cell=document.createElement("button");cell.type="button";cell.className="address-cell"+(i===selectedLetter&&p===selectedPerspective?" active":"")+(p===selectedPerspective?" in-focus":"");cell.setAttribute("aria-label",x[1]+" — "+perspectives[p].name);cell.setAttribute("aria-pressed",String(i===selectedLetter&&p===selectedPerspective));cell.title=x[1]+" · "+perspectives[p].name;cell.addEventListener("click",()=>select(i,p));rows.append(cell);
       });
     });
-    document.querySelectorAll("[data-perspective]").forEach(b=>b.classList.toggle("active",b.dataset.perspective===selectedPerspective));
+    document.querySelectorAll("[data-perspective]").forEach(b=>{const active=b.dataset.perspective===selectedPerspective;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
   }
   function updateDetail(){
     const [symbol,name]=letters[selectedLetter],p=perspectives[selectedPerspective];
