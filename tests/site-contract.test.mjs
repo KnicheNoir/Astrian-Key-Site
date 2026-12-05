@@ -179,7 +179,7 @@ test("homepage presents Omniapps as IDEAs with four distinct terms", () => {
     assert.ok(home.includes(term), "missing IDEA term: " + term);
   }
   assert.match(home, /id="ideas"/);
-  assert.match(home, /Deprecation and Elimination each retain their own place/);
+  assert.equal((home.match(/class="idea-card"/g) ?? []).length, 4, "each IDEA term has its own card");
 });
 
 test("homepage presents the three muses as inspiration, not validated capability claims", () => {
