@@ -484,6 +484,29 @@
     @media(max-width:390px){.workspace-panel{right:8px;width:calc(100vw - 16px)}.workspace-links{gap:6px}.workspace-links a{padding:8px;grid-template-columns:28px 1fr}.workspace-links a>span{width:27px;height:27px}}
     @media(prefers-reduced-motion:reduce){.workspace-panel{animation:none}.workspace-links a,.workspace-toggle{transition:none}}
 
+    /* IDEA / Omniapp identity: four distinct principles, one shared substrate. */
+    .idea-section{position:relative;overflow:hidden;background:linear-gradient(180deg,#0a131e,#101d2a 52%,#0a131e);border-block:1px solid var(--line)}
+    .idea-section:before{content:"";position:absolute;width:680px;height:680px;right:-330px;top:-260px;border:1px solid rgba(138,208,200,.12);border-radius:50%;box-shadow:0 0 0 55px rgba(138,208,200,.018),0 0 0 115px rgba(138,208,200,.012);pointer-events:none}
+    .idea-intro{max-width:760px;color:var(--muted);font-size:1rem;line-height:1.85}
+    .idea-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;position:relative}
+    .idea-card{min-height:225px;padding:23px;border:1px solid rgba(138,208,200,.2);background:linear-gradient(155deg,rgba(24,43,58,.82),rgba(7,15,24,.88));position:relative;overflow:hidden}
+    .idea-card:after{content:"";position:absolute;width:130px;height:130px;border:1px solid rgba(229,189,142,.18);border-radius:50%;right:-72px;bottom:-74px;box-shadow:0 0 0 18px rgba(138,208,200,.025)}
+    .idea-letter{font:500 3.6rem/.95 var(--display);letter-spacing:-.08em;color:var(--gold)}
+    .idea-word{margin:17px 0 0;font:500 1.18rem var(--display);letter-spacing:-.025em}
+    .idea-index{margin-top:13px;color:var(--dim);font:.58rem var(--mono);letter-spacing:.13em}
+    .muse-heading{display:flex;align-items:center;gap:16px;margin:58px 0 20px}
+    .muse-heading:after{content:"";height:1px;flex:1;background:var(--line)}
+    .muse-heading span{color:var(--teal);font:.62rem var(--mono);letter-spacing:.16em;text-transform:uppercase}
+    .muse-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .muse-card{padding:20px;border:1px solid var(--line);background:rgba(255,255,255,.025);min-height:150px}
+    .muse-card small{color:var(--teal);font:.58rem var(--mono);letter-spacing:.14em}
+    .muse-card h3{font:500 1.04rem var(--display);margin:10px 0 4px}
+    .muse-card p{color:var(--muted);font-size:.78rem;margin:0}
+    .idea-note{margin:20px 0 0;color:var(--dim);font-size:.7rem;line-height:1.7;max-width:900px}
+    @media(max-width:850px){.idea-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:600px){.idea-grid,.muse-grid{grid-template-columns:1fr 1fr}.idea-card{min-height:170px;padding:17px}.idea-letter{font-size:3rem}.muse-card{padding:16px}}
+    @media(max-width:390px){.idea-grid,.muse-grid{grid-template-columns:1fr}.idea-card{min-height:145px}}
+
   </style>
 </head>
 <body>
@@ -588,6 +611,33 @@
           </article>
         </div>
         <p class="hub-instruction"><span>＋</span> Open a destination to reveal its paths. Each instrument has its own place in the constellation.</p>
+      </div>
+    </section>
+
+
+    <section class="idea-section" id="ideas">
+      <div class="wrap">
+        <div class="section-top">
+          <div>
+            <div class="eyebrow">The Foundry / Omniapp identity</div>
+            <h2>Every Omniapp is an IDEA.</h2>
+            <p class="idea-intro">IDEAs are the modular applications of the Astrian substrate. Each can serve a different purpose and become its own product, while sharing the architectural environment that makes it part of the ecosystem. The application is distinct; the substrate is common.</p>
+          </div>
+          <a class="micro-link" href="#exchange">Explore the Exchange ↗</a>
+        </div>
+        <div class="idea-grid" aria-label="The four principles named by IDEA">
+          <article class="idea-card"><div class="idea-letter">I</div><h3 class="idea-word">Ignorance</h3><div class="idea-index">01 / I</div></article>
+          <article class="idea-card"><div class="idea-letter">D</div><h3 class="idea-word">Deprecation</h3><div class="idea-index">02 / D</div></article>
+          <article class="idea-card"><div class="idea-letter">E</div><h3 class="idea-word">Elimination</h3><div class="idea-index">03 / E</div></article>
+          <article class="idea-card"><div class="idea-letter">A</div><h3 class="idea-word">Applications</h3><div class="idea-index">04 / A</div></article>
+        </div>
+        <div class="muse-heading"><span>Three architectural muses</span></div>
+        <div class="muse-grid" aria-label="Aspirational inspirations for the Omniapp architecture">
+          <article class="muse-card"><small>POINT / KERNEL</small><h3>I Am Omnipotent</h3><p>The point · Kernel · Trust Zone · Boot sequence · Kether</p></article>
+          <article class="muse-card"><small>LINE / COMPUTATION</small><h3>I Am Omniscient</h3><p>The line · Init-script analogy · Speed-of-thought computation · Unimatics · Chokmah</p></article>
+          <article class="muse-card"><small>PLANE / PRESENCE</small><h3>I Am Omnipresent</h3><p>The plane · Userland · Zygote · Constellation compression · Offline-first substrate ambitions</p></article>
+        </div>
+        <p class="idea-note">These three muses record the inspirations and ambitions behind the architecture. They are not claims that every listed capability has been implemented, validated, or achieved. The Point, Line and Plane are a conceptual architectural expression, not a prescribed runtime sequence.</p>
       </div>
     </section>
 
