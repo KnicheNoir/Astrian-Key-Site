@@ -208,5 +208,5 @@ test("ERA inquiry prototype never represents local preparation as a live researc
   assert.match(home, /LOCAL INTAKE PROTOTYPE/);
   assert.match(home, /live ERA execution, evidence retrieval, test orchestration/i);
   assert.match(home, /NOT_EXECUTED/);
-  assert.match(home, /prepared locally/);
+  assert.match(home, /prepared locally/i);
 });
