@@ -507,6 +507,45 @@
     @media(max-width:600px){.idea-grid,.muse-grid{grid-template-columns:1fr 1fr}.idea-card{min-height:170px;padding:17px}.idea-letter{font-size:3rem}.muse-card{padding:16px}}
     @media(max-width:390px){.idea-grid,.muse-grid{grid-template-columns:1fr}.idea-card{min-height:145px}}
 
+
+    /* ERA public inquiry console: a truthful intake prototype, not a live research run. */
+    .era-inquiry{position:relative;overflow:hidden;background:linear-gradient(145deg,#0b1722,#101f2c 58%,#0a131d);border-block:1px solid rgba(138,208,200,.18)}
+    .era-inquiry:before{content:"";position:absolute;width:560px;height:560px;right:-260px;top:-260px;border:1px solid rgba(138,208,200,.12);border-radius:50%;box-shadow:0 0 0 45px rgba(138,208,200,.018),0 0 0 100px rgba(138,208,200,.012);pointer-events:none}
+    .era-inquiry-grid{display:grid;grid-template-columns:.72fr 1.28fr;gap:54px;align-items:start;position:relative}
+    .era-inquiry-copy{position:sticky;top:115px}
+    .era-inquiry-copy h2{font-size:clamp(2.3rem,4.2vw,4rem)}
+    .era-inquiry-copy p{color:var(--muted);font-size:.91rem;line-height:1.85}
+    .era-principles{display:grid;gap:10px;margin-top:25px}
+    .era-principles span{display:flex;align-items:center;gap:12px;color:#c5d0d5;font-size:.76rem}
+    .era-principles b{font: .58rem var(--mono);color:var(--teal);letter-spacing:.1em}
+    .era-console{border:1px solid rgba(138,208,200,.28);background:rgba(7,15,24,.78);box-shadow:0 28px 85px rgba(0,0,0,.28);backdrop-filter:blur(18px)}
+    .era-console-head{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:17px 20px;border-bottom:1px solid var(--line)}
+    .era-console-head strong{font: .65rem var(--mono);letter-spacing:.12em;color:var(--teal)}
+    .era-prototype{font:.55rem var(--mono);letter-spacing:.08em;color:var(--gold);border:1px solid rgba(229,189,142,.35);padding:6px 8px}
+    .era-form{padding:23px}
+    .era-field{display:grid;gap:8px;margin-bottom:18px}
+    .era-field label{font:.61rem var(--mono);letter-spacing:.13em;color:#c3d0d6;text-transform:uppercase}
+    .era-field textarea,.era-field select{width:100%;border:1px solid rgba(196,216,224,.2);background:#0d1a26;color:var(--white);padding:13px 14px;font: .85rem/1.65 var(--sans);border-radius:0}
+    .era-field textarea{min-height:132px;resize:vertical}
+    .era-field textarea:focus,.era-field select:focus{outline:1px solid var(--teal);border-color:var(--teal)}
+    .era-field textarea::placeholder{color:#71818c}
+    .era-field .field-hint{font-size:.68rem;color:var(--dim);line-height:1.55}
+    .era-form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .era-example{display:inline-flex;border:0;background:none;color:var(--gold);padding:0;text-align:left;font:.65rem var(--mono);letter-spacing:.06em;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+    .era-submit{width:100%;min-height:49px;border:1px solid var(--teal);background:rgba(138,208,200,.12);color:var(--white);font:.68rem var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .2s,transform .2s}
+    .era-submit:hover{background:rgba(138,208,200,.2);transform:translateY(-1px)}
+    .era-output{margin:0 23px 23px;border:1px solid var(--line);background:rgba(255,255,255,.025);padding:17px}
+    .era-output[hidden]{display:none}
+    .era-output-head{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:12px}
+    .era-output-head strong{font:.6rem var(--mono);letter-spacing:.1em;color:var(--teal)}
+    .era-output p{font-size:.76rem;color:var(--muted);margin:0 0 12px;line-height:1.7}
+    .era-output pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#cbd7dc;font:.68rem/1.7 var(--mono);margin:0}
+    .era-copy{margin-top:14px;border:1px solid var(--line);background:transparent;color:var(--gold);padding:8px 11px;font:.58rem var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+    .era-boundary{margin:0 23px 22px;color:var(--dim);font-size:.66rem;line-height:1.65}
+    @media(max-width:850px){.era-inquiry-grid{grid-template-columns:1fr;gap:28px}.era-inquiry-copy{position:static}.era-principles{grid-template-columns:1fr 1fr}}
+    @media(max-width:600px){.era-form{padding:17px}.era-form-row{grid-template-columns:1fr;gap:0}.era-console-head{align-items:flex-start;flex-direction:column}.era-output{margin:0 17px 17px}.era-boundary{margin-inline:17px}.era-principles{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){.era-submit{transition:none}}
+
   </style>
 </head>
 <body>
@@ -517,7 +556,7 @@
         <span><strong>ASTRIAN ECOSYSTEM</strong><small>Research · Systems · Engineering</small></span>
       </a>
       <nav class="navlinks" aria-label="Primary navigation">
-        <a href="#institute">Institute</a><a href="#experience">Observatory</a><a href="semantic-substrate.html">Substrate</a><a href="#research">Research</a><a href="#exchange">Exchange</a><a href="#commons">Commons</a>
+        <a href="#institute">Institute</a><a href="#experience">Observatory</a><a href="semantic-substrate.html">Substrate</a><a href="#research">Research</a><a href="#ask-era">Ask ERA</a><a href="#exchange">Exchange</a><a href="#commons">Commons</a>
         <a class="nav-cta" href="#participate">Enter the Commons</a>
         <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" title="Play a short optional sonic signature">SOUND OFF</button>
       </nav>
@@ -667,6 +706,64 @@
             <div class="demo-step" id="era-panel-5" role="tabpanel" aria-labelledby="era-tab-5" tabindex="0" data-panel="4"><div class="demo-kicker">ERA instrument / Reflection</div><h3>Let the result change the next question.</h3><p>Retain failures, corrections and newly discovered limits. Revisit earlier assumptions when warranted. Reflection closes no door permanently; it feeds the next cycle of curiosity.</p><div class="data-line"><span class="data-chip">HISTORY / retained</span><span class="data-chip">CORRECTION / visible</span><span class="data-chip">NEXT CYCLE / informed</span></div></div>
           </div>
           <div class="demo-controls"><small id="demoCount">INSTRUMENT 01 OF 05</small><button class="demo-next" id="demoNext" type="button">Next instrument →</button></div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="era-inquiry" id="ask-era">
+      <div class="wrap era-inquiry-grid">
+        <div class="era-inquiry-copy">
+          <div class="eyebrow">The Observatory / Public research desk</div>
+          <h2>Bring ERA a hard question.</h2>
+          <p>Ask about an unresolved manuscript, a mathematical conjecture, a disputed historical claim, a proposed mechanism, or an idea that has resisted explanation. The question is the beginning of an investigation—not a promise that a definitive answer exists.</p>
+          <p>ERA's purpose is to test what can be tested, distinguish evidence from interpretation, preserve failed approaches, and report exactly what the inquiry did and did not resolve.</p>
+          <div class="era-principles" aria-label="ERA research commitments">
+            <span><b>01</b> Define the claim and its assumptions</span>
+            <span><b>02</b> Challenge it with alternatives and counterexamples</span>
+            <span><b>03</b> Ground findings in inspectable evidence</span>
+            <span><b>04</b> Report unresolved questions without filling gaps</span>
+          </div>
+        </div>
+        <div class="era-console">
+          <div class="era-console-head"><strong>ERA / INQUIRY CONSOLE</strong><span class="era-prototype">LOCAL INTAKE PROTOTYPE</span></div>
+          <form class="era-form" id="eraInquiryForm">
+            <div class="era-field">
+              <label for="eraQuestion">Your research question</label>
+              <textarea id="eraQuestion" name="question" required minlength="12" maxlength="5000" placeholder="State the hard question. What do you want ERA to investigate?"></textarea>
+              <span class="field-hint">Be as specific as you can. Separate what you have observed from what you suspect.</span>
+              <button class="era-example" id="eraExample" type="button">Load example: Could the Voynich Manuscript encode a computational machine language?</button>
+            </div>
+            <div class="era-form-row">
+              <div class="era-field">
+                <label for="eraDomain">Research domain</label>
+                <select id="eraDomain" name="domain">
+                  <option value="Open / cross-disciplinary">Open / cross-disciplinary</option>
+                  <option value="Historical and documentary">Historical and documentary</option>
+                  <option value="Linguistic and symbolic">Linguistic and symbolic</option>
+                  <option value="Mathematical and computational">Mathematical and computational</option>
+                  <option value="Physical and engineering">Physical and engineering</option>
+                  <option value="Biological and natural systems">Biological and natural systems</option>
+                </select>
+              </div>
+              <div class="era-field">
+                <label for="eraResolution">What would count as resolution?</label>
+                <textarea id="eraResolution" name="resolution" rows="3" placeholder="Optional: a test, proof, falsifiable result, or decision boundary."></textarea>
+              </div>
+            </div>
+            <div class="era-field">
+              <label for="eraSources">Known sources, data, or constraints</label>
+              <textarea id="eraSources" name="sources" rows="3" placeholder="Optional: references, datasets, prior attempts, exclusions, or constraints."></textarea>
+            </div>
+            <button class="era-submit" type="submit">Prepare research inquiry ↗</button>
+          </form>
+          <div class="era-output" id="eraInquiryOutput" role="status" aria-live="polite" hidden>
+            <div class="era-output-head"><strong>INQUIRY RECORD / PREPARED LOCALLY</strong><span class="mono">NOT EXECUTED</span></div>
+            <p>This structured brief is ready to preserve or share. No research engine has run and no request has been sent to a server.</p>
+            <pre id="eraInquiryBrief"></pre>
+            <button class="era-copy" id="eraCopyBrief" type="button">Copy inquiry record</button>
+          </div>
+          <p class="era-boundary">Prototype boundary: this static site currently provides local inquiry preparation only. Live ERA execution, evidence retrieval, test orchestration, and research-record persistence are not connected here yet. The interface will not pretend a research run occurred.</p>
         </div>
       </div>
     </section>
@@ -1011,6 +1108,48 @@
       }
       collectionFilters.forEach(button=>button.addEventListener('click',()=>filterCollections(button.dataset.collectionFilter)));
       filterCollections('all');
+
+
+      // ERA public inquiry intake prototype. This prepares a local brief; it does not execute or transmit research.
+      const eraForm=document.getElementById('eraInquiryForm');
+      const eraQuestion=document.getElementById('eraQuestion');
+      const eraOutput=document.getElementById('eraInquiryOutput');
+      const eraBrief=document.getElementById('eraInquiryBrief');
+      const eraCopy=document.getElementById('eraCopyBrief');
+      const eraExample=document.getElementById('eraExample');
+      let preparedEraBrief='';
+      eraExample?.addEventListener('click',()=>{
+        eraQuestion.value='Could the Voynich Manuscript encode a computational machine language rather than an ordinary natural language or an intentionally constructed linguistic system? Evaluate the hypothesis against the manuscript’s observable structure, token distributions, repetitions, page organization, illustrations, material history, and competing explanations. Identify what can be tested, what evidence would discriminate between hypotheses, and what remains unresolved. Do not claim a translation unless a reproducible decipherment is established.';
+        document.getElementById('eraDomain').value='Linguistic and symbolic';
+        eraQuestion.focus();
+      });
+      eraForm?.addEventListener('submit',event=>{
+        event.preventDefault();
+        if(!eraForm.reportValidity())return;
+        const inquiry={
+          record_type:'ERA_PUBLIC_INQUIRY_DRAFT',
+          execution_status:'NOT_EXECUTED',
+          question:eraQuestion.value.trim(),
+          domain:document.getElementById('eraDomain').value,
+          resolution_criteria:document.getElementById('eraResolution').value.trim()||'Not specified by submitter; ERA would need to operationalize candidate tests.',
+          sources_and_constraints:document.getElementById('eraSources').value.trim()||'None supplied.',
+          required_reporting:['Resolved findings with evidence and scope','Hypotheses tested and outcomes','Methods and reproducibility details','Failed or inconclusive tests','Competing explanations','Explicit unresolved questions','Limitations and next discriminating tests'],
+          integrity_rule:'Do not convert an untested hypothesis into a finding. Do not claim translation, proof, or resolution without reproducible support.'
+        };
+        preparedEraBrief=JSON.stringify(inquiry,null,2);
+        eraBrief.textContent=preparedEraBrief;
+        eraOutput.hidden=false;
+        eraOutput.scrollIntoView({behavior:reducedMotion?'auto':'smooth',block:'nearest'});
+      });
+      eraCopy?.addEventListener('click',async()=>{
+        if(!preparedEraBrief)return;
+        try{
+          await navigator.clipboard.writeText(preparedEraBrief);
+          eraCopy.textContent='COPIED';
+        }catch(error){
+          eraCopy.textContent='COPY UNAVAILABLE — SELECT THE RECORD';
+        }
+      });
 
       const soundButton=document.getElementById('soundToggle');
       let audio=null;
