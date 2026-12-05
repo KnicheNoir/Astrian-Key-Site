@@ -126,3 +126,14 @@ test("Commons provides four explicit local participation pathways without collec
   assert.match(home, /No personal information is collected/);
   assert.match(home, /function selectCommonsPath\(name\)/);
 });
+
+test("Observatory tabs expose linked tab and panel semantics with roving focus", () => {
+  for (let i = 1; i <= 5; i++) {
+    assert.match(home, new RegExp('id="era-tab-' + i + '"'));
+    assert.match(home, new RegExp('aria-controls="era-panel-' + i + '"'));
+    assert.match(home, new RegExp('id="era-panel-' + i + '"'));
+    assert.match(home, new RegExp('aria-labelledby="era-tab-' + i + '"'));
+  }
+  assert.match(home, /tabindex="0" data-step="0"/);
+  assert.match(home, /tabindex="0"\);/);
+});
