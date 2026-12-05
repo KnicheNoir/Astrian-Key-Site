@@ -554,6 +554,9 @@
       function setFaculty(name){
         if(!facultyDetails[name])return;
         document.body.dataset.faculty=name;
+        Object.entries(facultyTargets).forEach(([faculty,section])=>{
+          if(section)section.toggleAttribute('data-faculty-active',faculty===name);
+        });
         dockLinks.forEach(link=>{if(link.dataset.faculty===name)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')});
         launchNodes.forEach(link=>link.dataset.active=String(link.dataset.faculty===name));
         if(status)status.textContent=name?facultyNames[name]:'AES / ONE FABRIC';
