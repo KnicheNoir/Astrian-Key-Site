@@ -288,6 +288,28 @@
     @media(max-width:420px){.faculty-console{bottom:7%;width:70%;min-height:66px}.launch-node{z-index:5}.launch-core{z-index:2}}
     @media(prefers-reduced-motion:reduce){.launch-node:before{transition:none}}
 
+
+    /* Campus atmosphere: each faculty subtly changes the shared environment. */
+    body{--faculty-glow:rgba(138,208,200,.15);--faculty-edge:rgba(138,208,200,.30);--faculty-wash:rgba(138,208,200,.045)}
+    body:before{background:radial-gradient(ellipse at 76% 7%,var(--faculty-glow),transparent 38%),radial-gradient(ellipse at 5% 45%,var(--faculty-wash),transparent 38%);transition:background .7s ease}
+    body[data-faculty="institute"]{--faculty-glow:rgba(229,189,142,.17);--faculty-edge:rgba(229,189,142,.36);--faculty-wash:rgba(199,141,103,.06)}
+    body[data-faculty="observatory"]{--faculty-glow:rgba(105,194,203,.19);--faculty-edge:rgba(105,194,203,.38);--faculty-wash:rgba(82,139,190,.07)}
+    body[data-faculty="foundry"]{--faculty-glow:rgba(147,139,211,.18);--faculty-edge:rgba(147,139,211,.38);--faculty-wash:rgba(104,112,183,.07)}
+    body[data-faculty="exchange"]{--faculty-glow:rgba(211,151,103,.19);--faculty-edge:rgba(211,151,103,.38);--faculty-wash:rgba(173,103,67,.07)}
+    body[data-faculty="commons"]{--faculty-glow:rgba(126,183,145,.18);--faculty-edge:rgba(126,183,145,.38);--faculty-wash:rgba(84,145,116,.07)}
+    .topbar{border-bottom-color:var(--faculty-edge);transition:border-color .7s ease}
+    .faculty-dock{border-color:var(--faculty-edge);box-shadow:0 12px 38px rgba(0,0,0,.32),0 0 28px var(--faculty-wash);transition:border-color .7s,box-shadow .7s}
+    .faculty-dock a[aria-current="location"]{background:var(--faculty-wash);box-shadow:inset 0 0 0 1px var(--faculty-edge),0 0 20px var(--faculty-wash)}
+    .faculty-console{border-color:var(--faculty-edge);box-shadow:0 14px 35px rgba(0,0,0,.35),0 0 34px var(--faculty-wash),inset 0 1px rgba(255,255,255,.045);transition:border-color .7s,box-shadow .7s}
+    .faculty-console .console-kicker{color:var(--faculty-edge)}
+    .hub-card{transition:border-color .45s,transform .45s,box-shadow .45s}
+    body[data-faculty="institute"] #institute .hub-card,
+    body[data-faculty="observatory"] #experience .demo-shell,
+    body[data-faculty="foundry"] #research .evidence-list,
+    body[data-faculty="exchange"] #exchange .shop-card,
+    body[data-faculty="commons"] #participate .return-card{border-color:var(--faculty-edge);box-shadow:0 0 32px var(--faculty-wash)}
+    @media(prefers-reduced-motion:reduce){body:before{transition:none}.topbar,.faculty-dock,.faculty-console{transition:none}}
+
   </style>
 </head>
 <body>
@@ -501,6 +523,13 @@
         exchange:{code:'04',title:'The Exchange',description:'Curated instruments for research, creation, and discovery.'},
         commons:{code:'05',title:'The Commons',description:'Shared knowledge, participation, and public conversation.'}
       };
+      const facultyTargets={
+        institute:document.getElementById('institute'),
+        observatory:document.getElementById('experience'),
+        foundry:document.getElementById('research'),
+        exchange:document.getElementById('exchange'),
+        commons:document.getElementById('participate')
+      };
       const facultyCode=document.getElementById('facultyCode');
       const facultyTitle=document.getElementById('facultyTitle');
       const facultyDescription=document.getElementById('facultyDescription');
@@ -523,6 +552,11 @@
       const dockLinks=[...document.querySelectorAll('.faculty-dock [data-faculty]')];
       const launchNodes=[...document.querySelectorAll('.launch-node[data-faculty]')];
       function setFaculty(name){
+        if(!facultyDetails[name])return;
+        document.body.dataset.faculty=name;
+        Object.entries(facultyTargets).forEach(([faculty,section])=>{
+          if(section)section.toggleAttribute('data-faculty-active',faculty===name);
+        });
         dockLinks.forEach(link=>{if(link.dataset.faculty===name)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')});
         launchNodes.forEach(link=>link.dataset.active=String(link.dataset.faculty===name));
         if(status)status.textContent=name?facultyNames[name]:'AES / ONE FABRIC';

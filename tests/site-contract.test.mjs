@@ -80,3 +80,13 @@ test("orbital launcher includes a live faculty console with five bounded descrip
   assert.match(home, /aria-atomic="true"/);
   assert.match(home, /facultyDetails/);
 });
+
+test("faculty selection changes the shared campus atmosphere and focuses its environment", () => {
+  for (const name of ["institute", "observatory", "foundry", "exchange", "commons"]) {
+    assert.match(home, new RegExp('body\\[data-faculty="' + name + '"\\]'));
+    assert.ok(home.includes(name + ":document.getElementById("), "missing faculty environment target: " + name);
+  }
+  assert.match(home, /document.body.dataset.faculty=name/);
+  assert.match(home, /--faculty-glow/);
+  assert.match(home, /prefers-reduced-motion:reduce/);
+});
