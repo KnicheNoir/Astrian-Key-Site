@@ -83,6 +83,27 @@ The handoff should preserve:
 - Spatial workspace principles: summon, arrange, inspect, connect, dismiss.
 - Accessibility, clarity, and evidence-calibrated claims.
 
+## 6. IDEAs: the visible expression of deterministic intelligence
+
+The intended AES application model is expressed as **IDEAs**:
+
+- **I — Ignorance:** identify and expose what is unknown, incomplete, unverified, contradictory or unavailable.
+- **D — Deprecation:** withdraw current authority from information, assumptions, methods or conclusions that have been superseded or are no longer fit for use, while retaining their history and provenance.
+- **E — Elimination:** exclude claims or hypotheses that fail defined criteria, with the evidence, scope and reason for exclusion recorded. Elimination is not silent deletion; a prior conclusion and the reason it was rejected remain auditable.
+- **A — Applications:** apply deterministic, inspectable procedures to the available knowledge and communicate results with their conditions and limitations.
+
+IDEAs are the intended evolution of AES Omniapps. These four responsibilities are not necessarily a one-way sequence or four separate screens. They recur within an application and across the ecosystem: an application can expose ignorance; new evidence can supersede a deprecated conclusion; and an excluded hypothesis can be reconsidered if its evidence or exclusion criteria are corrected.
+
+### Deterministic interaction contract
+
+AES is intended to create the experience of an intelligent environment without depending on probabilistic text generation as the authority for its answers. Under the same question, evidence, context, rules and system version, the system should return the same result. Its response may be a substantive answer, a qualified answer, or an explicit statement that the available evidence is insufficient.
+
+An honest response such as *“I don't know enough to say. I can identify what is missing and investigate further”* is a valid operational result, not a failure to produce an answer. When investigation is deferred, the system should make the unresolved question and next required evidence or action traceable.
+
+If a result changes, the system should be able to account for the change—for example, new evidence, corrected source data, revised rules or a new system version. Conclusions should be traceable to their inputs, transformations, rules and supporting evidence.
+
+The interface may feel fluid, responsive and intelligent, but it must not imply that an AI model, autonomous agent, live investigation or deterministic substrate capability exists unless that capability has actually been implemented and validated. The design should make room for uncertainty, provenance, investigation status, superseded conclusions and explicit exclusions as first-class information states.
+
 ## 7. Design discipline
 
 Visual ambition does not relax the project's standards. Do not imply that a visual metaphor is an implemented substrate capability. Distinguish rendered demonstration, working interaction, design target and validated system behavior. Keep reduced-motion support, keyboard access, responsive layouts and legible contrast in scope from the beginning.
