@@ -135,5 +135,5 @@ test("Observatory tabs expose linked tab and panel semantics with roving focus",
     assert.match(home, new RegExp('aria-labelledby="era-tab-' + i + '"'));
   }
   assert.match(home, /tabindex="0" data-step="0"/);
-  assert.match(home, /tabindex="0"\);/);
+  assert.ok(home.includes("setAttribute('tabindex',i===current?'0':'-1')"));
 });
