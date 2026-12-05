@@ -111,7 +111,9 @@ test("Observatory presents the five ARERA traits as recursive facets, not a sequ
   assert.equal((home.match(/class="demo-tab"/g) ?? []).length, 5);
   assert.match(home, /TRAIT 01 OF 05/);
   assert.match(home, /event\.key==='ArrowRight'/);
-  assert.match(home, /Explore next trait/);\n  assert.match(home, /These traits are not sequential stages/);\n  assert.match(home, /ARERA trait \/ Curiosity/);
+  assert.match(home, /Explore next trait/);
+  assert.match(home, /These traits are not sequential stages/);
+  assert.match(home, /ARERA trait \/ Curiosity/);
   assert.match(home, /SIMULATED EXAMPLE/);
 });
 
