@@ -120,7 +120,7 @@ A JARVIS-inspired interaction is not evidence of an AI assistant, autonomous rea
 
 ## 8. ERA as the public research-resolution engine
 
-The public-facing research experience should let a visitor bring a difficult question to the Observatory. ERA is the governing research and test discipline for that inquiry. It should not be presented as a conversational answer generator whose success is measured by producing a confident-sounding conclusion.
+The public-facing research experience should let a visitor bring a difficult question to the Observatory. ERA is the architectural reasoning blueprint governing how that inquiry is framed, tested, evaluated and revised. It should not be presented as a conversational answer generator whose success is measured by producing a confident-sounding conclusion.
 
 The purpose is **research-grade resolution**: determine what can be established, test what can be tested, identify what the evidence does not establish, and return a record that accurately reflects the work completed. A question may be only partially resolved or remain unresolved while still producing valuable results.
 
