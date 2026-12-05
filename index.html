@@ -171,6 +171,49 @@
       .footer-inner{flex-direction:column}.footer-legal{text-align:left}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+    /* Astrian Institute redesign: destination constellations and responsive navigation */
+    .hub-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;perspective:1200px}
+    .hub-card{position:relative;isolation:isolate;min-height:350px;padding:23px;border:1px solid var(--line);background:linear-gradient(155deg,rgba(24,45,61,.94),rgba(8,17,27,.98));overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .3s,transform .3s,background .3s}
+    .hub-card:after{content:"";position:absolute;inset:0;z-index:-1;opacity:0;background:radial-gradient(circle at 78% 22%,rgba(138,208,200,.15),transparent 48%);transition:opacity .3s}
+    .hub-card:hover,.hub-card.expanded{border-color:rgba(138,208,200,.55);transform:translateY(-4px)}
+    .hub-card:hover:after,.hub-card.expanded:after{opacity:1}
+    .hub-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:2}
+    .hub-toggle{width:39px;height:39px;border-radius:50%;border:1px solid rgba(229,189,142,.55);background:rgba(8,14,23,.65);color:var(--gold);font-size:1.35rem;line-height:1;cursor:pointer;transition:transform .35s,background .2s,color .2s}
+    .hub-toggle:hover{background:var(--gold);color:var(--night)}
+    .hub-card.expanded .hub-toggle{transform:rotate(45deg);background:rgba(138,208,200,.14);border-color:var(--teal);color:var(--teal)}
+    .hub-main{position:relative;z-index:2;max-width:245px;margin-top:auto;padding:70px 0 8px}
+    .hub-main h3{font:500 clamp(1.45rem,2vw,1.9rem)/1.1 var(--display);letter-spacing:-.05em;margin:0 0 10px}
+    .hub-main p{font-size:.82rem;line-height:1.65;color:var(--muted);margin:0}
+    .hub-orbit{position:absolute;right:-30px;top:64px;width:180px;height:180px;border:1px solid rgba(138,208,200,.23);border-radius:50%;display:grid;place-items:center;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+    .hub-orbit:before,.hub-orbit:after{content:"";position:absolute;inset:18px;border:1px solid rgba(199,141,103,.25);border-radius:50%;transform:rotateX(62deg)}
+    .hub-orbit:after{inset:0;border-color:rgba(138,208,200,.15);transform:rotateY(64deg)}
+    .hub-orbit i{font:2.1rem serif;font-style:normal;color:var(--gold);text-shadow:0 0 25px rgba(229,189,142,.4)}
+    .hub-orbit b{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 13px var(--teal)}
+    .hub-orbit b:nth-of-type(1){top:9px;left:50%}.hub-orbit b:nth-of-type(2){right:14px;bottom:45px;background:var(--gold);box-shadow:0 0 13px var(--gold)}.hub-orbit b:nth-of-type(3){left:20px;bottom:23px}
+    .observatory-hub .hub-orbit{border-color:rgba(199,141,103,.3);transform:scale(.9)}
+    .foundry-hub .hub-orbit{transform:rotate(22deg) scale(.88);border-radius:35%}
+    .exchange-hub .hub-orbit{transform:scale(.82);border-style:dashed}
+    .hub-card.expanded .hub-orbit{transform:scale(1.12) rotate(22deg)}
+    .hub-index{position:absolute;right:22px;bottom:18px;color:rgba(237,242,242,.12);font:500 3.6rem/1 var(--display);letter-spacing:-.09em;pointer-events:none}
+    .hub-fan{position:absolute;z-index:5;left:17px;right:17px;bottom:16px;padding:12px;border:1px solid rgba(138,208,200,.32);background:rgba(5,12,20,.96);box-shadow:0 18px 45px rgba(0,0,0,.42);backdrop-filter:blur(14px);transform:translateY(12px);opacity:0;transition:opacity .22s,transform .22s}
+    .hub-fan:not([hidden]){display:grid;gap:3px;opacity:1;transform:translateY(0)}
+    .hub-fan a{display:flex;justify-content:space-between;gap:12px;padding:9px 8px;text-decoration:none;color:#c6d2d6;font-size:.72rem;border-bottom:1px solid rgba(196,216,224,.08)}
+    .hub-fan a:last-child{border:0}.hub-fan a:hover{color:var(--gold);background:rgba(255,255,255,.035)}
+    .hub-fan a span{color:var(--teal)}
+    .hub-instruction{margin:17px 0 0;color:var(--dim);font: .61rem var(--mono);letter-spacing:.09em;text-transform:uppercase}
+    .hub-instruction span{display:inline-grid;place-items:center;width:19px;height:19px;border:1px solid rgba(229,189,142,.5);border-radius:50%;color:var(--gold);font-size:.9rem;margin-right:8px}
+    .principle-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:35px;border:1px solid var(--line);background:var(--line)}
+    .principle-strip>div{padding:20px;background:var(--night2)}
+    .principle-strip span{display:block;color:var(--teal);font: .58rem var(--mono);letter-spacing:.13em;margin-bottom:12px}
+    .principle-strip b{display:block;font:600 .91rem var(--display);color:var(--white)}
+    .principle-strip small{display:block;color:var(--dim);font-size:.68rem;margin-top:6px}
+    .nav-menu-toggle{display:none;border:1px solid var(--line);background:transparent;color:var(--gold);padding:9px 12px;font: .62rem var(--mono);letter-spacing:.1em}
+    @media(max-width:1050px){.hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hub-card{min-height:320px}}
+    @media(max-width:680px){.hub-grid{gap:9px}.hub-card{min-height:275px;padding:16px}.hub-orbit{width:135px;height:135px;right:-30px;top:66px}.hub-main{padding-top:58px}.hub-main h3{font-size:1.3rem}.hub-main p{font-size:.73rem}.hub-toggle{width:34px;height:34px}.hub-fan{left:9px;right:9px;bottom:9px;padding:8px}.hub-fan a{font-size:.66rem;padding:8px 5px}.principle-strip{grid-template-columns:1fr}.principle-strip>div{padding:15px 17px}}
+    @media(max-width:390px){.hub-grid{grid-template-columns:1fr}.hub-card{min-height:240px}.hub-orbit{width:155px;height:155px}.hub-main{padding-top:45px}}
+    @media(prefers-reduced-motion:reduce){.hub-card,.hub-orbit,.hub-toggle,.hub-fan{transition:none!important}}
+
   </style>
 </head>
 <body>
@@ -181,7 +224,7 @@
         <span><strong>ASTRIAN ECOSYSTEM</strong><small>Research · Systems · Engineering</small></span>
       </a>
       <nav class="navlinks" aria-label="Primary navigation">
-        <a href="#institute">Institute</a><a href="#experience">Experience</a><a href="#research">Research</a><a href="#exchange">Exchange</a>
+        <a href="#institute">Institute</a><a href="#experience">Observatory</a><a href="semantic-substrate.html">Substrate</a><a href="#research">Research</a><a href="#exchange">Exchange</a>
         <a class="nav-cta" href="#participate">Enter the Commons</a>
         <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" title="Play a short optional sonic signature">SOUND OFF</button>
       </nav>
@@ -227,12 +270,37 @@
           <p class="section-intro">AES is not a single product page. It is a growing environment for research, engineering, demonstrations, tools and curated discoveries. Each destination has a purpose; together they form the public interface to the programme.</p></div>
           <a class="micro-link" href="#research">Read the research record ↗</a>
         </div>
-        <div class="destinations">
-          <a class="destination" href="#research"><span class="dest-no">01 / THE INSTITUTE</span><div><h3>Research & Ideas</h3><p>Explore the questions, principles and evidence shaping the AES programme.</p></div><span class="dest-arrow">↗</span></a>
-          <a class="destination" href="#experience"><span class="dest-no">02 / THE OBSERVATORY</span><div><h3>Experience AES</h3><p>Interact with the architecture. Follow an idea through discovery and verification.</p></div><span class="dest-arrow">↗</span></a>
-          <a class="destination" href="#research"><span class="dest-no">03 / THE FOUNDRY</span><div><h3>Systems & Omniapps</h3><p>See the engineering foundations, software modules and development direction.</p></div><span class="dest-arrow">↗</span></a>
-          <a class="destination" href="#exchange"><span class="dest-no">04 / THE EXCHANGE</span><div><h3>Objects & Instruments</h3><p>Discover considered tools, equipment and products for curious minds.</p></div><span class="dest-arrow">↗</span></a>
+        <div class="hub-grid" aria-label="Explore the Astrian destinations">
+          <article class="hub-card institute-hub">
+            <div class="hub-orbit" aria-hidden="true"><i>א</i><b></b><b></b><b></b></div>
+            <div class="hub-top"><span class="dest-no">01 / THE INSTITUTE</span><button class="hub-toggle" type="button" aria-expanded="false" aria-controls="hub-institute" aria-label="Expand Institute destinations">＋</button></div>
+            <div class="hub-main"><h3>The Institute</h3><p>Research, principles, and the living record of discovery.</p></div>
+            <nav class="hub-fan" id="hub-institute" aria-label="Institute destinations" hidden><a href="#research">Research record <span>↗</span></a><a href="semantic-substrate.html">Semantic substrate <span>↗</span></a><a href="#participate">About the programme <span>↗</span></a></nav>
+            <span class="hub-index">01</span>
+          </article>
+          <article class="hub-card observatory-hub">
+            <div class="hub-orbit" aria-hidden="true"><i>◉</i><b></b><b></b><b></b></div>
+            <div class="hub-top"><span class="dest-no">02 / THE OBSERVATORY</span><button class="hub-toggle" type="button" aria-expanded="false" aria-controls="hub-observatory" aria-label="Expand Observatory destinations">＋</button></div>
+            <div class="hub-main"><h3>The Observatory</h3><p>Interactive experiences, instruments, and explorations.</p></div>
+            <nav class="hub-fan" id="hub-observatory" aria-label="Observatory destinations" hidden><a href="#experience">ERA walkthrough <span>↗</span></a><a href="semantic-substrate.html#addressing">88-address explorer <span>↗</span></a><a href="semantic-substrate.html#multimodal">Faculty model <span>↗</span></a></nav>
+            <span class="hub-index">02</span>
+          </article>
+          <article class="hub-card foundry-hub">
+            <div class="hub-orbit" aria-hidden="true"><i>⌘</i><b></b><b></b><b></b></div>
+            <div class="hub-top"><span class="dest-no">03 / THE FOUNDRY</span><button class="hub-toggle" type="button" aria-expanded="false" aria-controls="hub-foundry" aria-label="Expand Foundry destinations">＋</button></div>
+            <div class="hub-main"><h3>The Foundry</h3><p>Engineering, Omniapps, and the systems under construction.</p></div>
+            <nav class="hub-fan" id="hub-foundry" aria-label="Foundry destinations" hidden><a href="https://github.com/KnicheNoir/Astrian-Ecosystem" target="_blank" rel="noopener noreferrer">Engineering repository <span>↗</span></a><a href="#research">Implementation status <span>↗</span></a><a href="semantic-substrate.html#operations">Operation model <span>↗</span></a></nav>
+            <span class="hub-index">03</span>
+          </article>
+          <article class="hub-card exchange-hub">
+            <div class="hub-orbit" aria-hidden="true"><i>✳</i><b></b><b></b><b></b></div>
+            <div class="hub-top"><span class="dest-no">04 / THE EXCHANGE</span><button class="hub-toggle" type="button" aria-expanded="false" aria-controls="hub-exchange" aria-label="Expand Exchange destinations">＋</button></div>
+            <div class="hub-main"><h3>The Exchange</h3><p>Curated tools, instruments, books, and useful objects.</p></div>
+            <nav class="hub-fan" id="hub-exchange" aria-label="Exchange destinations" hidden><a href="#exchange">Collections <span>↗</span></a><a href="#exchange">Compute & creation <span>↗</span></a><a href="#exchange">Signal & sound <span>↗</span></a></nav>
+            <span class="hub-index">04</span>
+          </article>
         </div>
+        <p class="hub-instruction"><span>＋</span> Open a destination to reveal its paths. Each instrument has its own place in the constellation.</p>
       </div>
     </section>
 
@@ -269,12 +337,12 @@
           <h2>Ambition, with receipts.</h2>
           <p>AES distinguishes design intent, implemented code, CI-tested behavior, independent validation and demonstrated advantage. A passing test suite establishes only the behavior exercised by those tests.</p>
           <p>That discipline is not a limitation on ambition. It is how ambitious engineering becomes credible.</p>
-          <div class="metric-strip">
-            <div class="metric"><strong>167</strong><span>Tests passed in latest recorded Node.js CI run · Dec 3, 2026</span></div>
-            <div class="metric"><strong>39</strong><span>Frozen v2.1.10 rc5 reference-core baseline tests</span></div>
-            <div class="metric"><strong>2</strong><span>Supported generic observation envelope versions in CF-06</span></div>
+          <div class="principle-strip">
+            <div><span>01</span><b>Identity before similarity</b><small>Provenance and continuity remain explicit.</small></div>
+            <div><span>02</span><b>Evidence before assertion</b><small>Claims retain scope, support, and uncertainty.</small></div>
+            <div><span>03</span><b>One source, many faculties</b><small>Representations remain traceable to meaning.</small></div>
           </div>
-          <p class="hero-foot">REPOSITORY RECORD · 03 DEC 2026 · SEE LINKED SOURCE FOR SCOPE</p>
+          <p class="hero-foot">RESEARCH STATUS IS VERSIONED · CLAIMS ARE BOUNDED BY EVIDENCE</p>
         </div>
         <div class="evidence-list">
           <div class="evidence-row"><div class="evidence-state">Implemented</div><div><h3>Evidence and workflow foundations</h3><p>AES v2.1.10 rc5 reference core, bounded ERA/Hemisync cycle protocol, append-only JSONL ledger, content-addressed artifact store and restart/reconciliation tests.</p></div></div>
@@ -320,6 +388,37 @@
 
   <script>
     (function(){
+
+      document.querySelectorAll('.hub-toggle').forEach((button)=>{
+        button.addEventListener('click',()=>{
+          const card=button.closest('.hub-card');
+          const panel=document.getElementById(button.getAttribute('aria-controls'));
+          const opening=button.getAttribute('aria-expanded')!=='true';
+          document.querySelectorAll('.hub-card').forEach(other=>{
+            const trigger=other.querySelector('.hub-toggle');
+            const menu=document.getElementById(trigger.getAttribute('aria-controls'));
+            trigger.setAttribute('aria-expanded','false');
+            other.classList.remove('expanded');
+            menu.hidden=true;
+          });
+          if(opening){
+            button.setAttribute('aria-expanded','true');
+            card.classList.add('expanded');
+            panel.hidden=false;
+          }
+        });
+      });
+      document.addEventListener('keydown',(event)=>{
+        if(event.key==='Escape'){
+          document.querySelectorAll('.hub-card').forEach(card=>{
+            const trigger=card.querySelector('.hub-toggle');
+            const panel=document.getElementById(trigger.getAttribute('aria-controls'));
+            trigger.setAttribute('aria-expanded','false');
+            card.classList.remove('expanded');
+            panel.hidden=true;
+          });
+        }
+      });
       const tabs=[...document.querySelectorAll('.demo-tab')];
       const panels=[...document.querySelectorAll('.demo-step')];
       const count=document.getElementById('demoCount');
