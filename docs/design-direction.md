@@ -117,3 +117,73 @@ The homepage may present the IDEA identity and the three muses as part of the As
 Visual ambition does not relax the project's standards. Do not imply that a visual metaphor is an implemented substrate capability. Distinguish rendered demonstration, working interaction, design target and validated system behavior. Keep reduced-motion support, keyboard access, responsive layouts and legible contrast in scope from the beginning.
 
 A JARVIS-inspired interaction is not evidence of an AI assistant, autonomous reasoning, live sensing or system-level intelligence. Do not imply those capabilities unless they are separately implemented, tested and accurately described.
+
+## 8. ERA as the public research-resolution engine
+
+The public-facing research experience should let a visitor bring a difficult question to the Observatory. ERA is the governing research and test discipline for that inquiry. It should not be presented as a conversational answer generator whose success is measured by producing a confident-sounding conclusion.
+
+The purpose is **research-grade resolution**: determine what can be established, test what can be tested, identify what the evidence does not establish, and return a record that accurately reflects the work completed. A question may be only partially resolved or remain unresolved while still producing valuable results.
+
+### Public inquiry lifecycle
+
+A future live implementation should support the following inspectable progression:
+
+1. **Intake and framing** — preserve the submitter's question, identify its domain and scope, distinguish observations from assumptions, and clarify what would count as resolution.
+2. **Decomposition** — break the question into claims, subquestions, definitions, constraints and testable predictions. Keep interpretive hypotheses separate from observations.
+3. **Hypothesis register** — record competing explanations, including null or conventional explanations where appropriate. Do not privilege an attractive hypothesis merely because it is novel.
+4. **Test design** — specify methods, data requirements, controls, baselines, falsification conditions and expected discriminating results before interpreting outcomes.
+5. **Execution and challenge** — run only tests for which the required evidence, tools and resources are available. Seek counterexamples and independent verification. Record failures and resource limits.
+6. **Grounding and review** — tie each finding to sources, datasets, artifacts, code, calculations or reproducible procedures. Distinguish source authenticity from the truth of a source's claims.
+7. **Resolution report** — return the resolved findings, unresolved claims, tested and untested hypotheses, negative results, limitations, provenance and next useful tests.
+
+The five ERA instruments—Curiosity, Skepticism, Judgment, Grounding and Reflection—remain recursive throughout this work. They are not five decorative progress labels or a one-pass checklist. Hemisync may coordinate complementary discovery and verification responsibilities, but agreement between agents is not itself evidence.
+
+### Result vocabulary
+
+The system must distinguish the disposition of a claim from the execution status of a test.
+
+Claim dispositions may include:
+- **SUPPORTED** — the specified evidence supports the claim within stated scope.
+- **REFUTED** — a valid test or evidence contradicts the claim within stated scope.
+- **UNRESOLVED** — available evidence does not discriminate sufficiently.
+- **DEFERRED** — the question is retained for later work, with the reason recorded.
+
+Test execution states may include:
+- **PASS** — the test met its predeclared criterion.
+- **FAIL** — the test did not meet its predeclared criterion.
+- **INCONCLUSIVE** — the result does not discriminate among the relevant possibilities.
+- **NOT_EXECUTED** — no run occurred.
+- **BLOCKED** — execution could not proceed because a stated dependency, permission, resource or evidence requirement was unavailable.
+
+A failed test does not automatically refute the broad hypothesis; the test may be poorly designed or out of scope. A passing test does not automatically prove a hypothesis; its assumptions, controls and alternatives still require scrutiny.
+
+### Required research record
+
+A completed inquiry should expose, at minimum:
+- The original question and its versioned framing.
+- Claims and subquestions, each with scope and status.
+- Competing hypotheses and their predictions.
+- Sources and artifacts, with provenance and retrieval dates where relevant.
+- Methods, controls, baselines, code or calculations, and exact test criteria.
+- Test outcomes, including failed, inconclusive, blocked and unexecuted work.
+- Findings supported by specific evidence.
+- What was not established and why.
+- Known limitations, unresolved disputes and next discriminating experiments.
+- The ERA rules, tools, model or code versions, and execution environment used.
+
+Do not collapse this record into one confidence score or a binary solved/unsolved badge. Preserve the difference between evidence quality, test execution, claim disposition and overall inquiry maturity.
+
+### Voynich example and anti-fabrication rule
+
+A public visitor might ask whether the Voynich Manuscript could encode a computational machine language. ERA should turn that into competing, testable hypotheses and examine observable properties—such as token and sequence distributions, repetition, positional structure, page organization, and the relationship between text and illustrations—against appropriate controls and alternative explanations.
+
+The system must not announce a translation unless a reproducible decipherment is established and independently checked. It may report meaningful partial findings about structure, constraints or failed hypotheses without claiming that the manuscript has been translated. If the evidence cannot distinguish a computational encoding from other explanations, the honest result is unresolved, accompanied by the tests that were completed and the evidence needed next.
+
+### Static-site boundary and implementation contract
+
+The current Astrian Key page may provide a public inquiry-intake prototype and demonstrate the shape of the eventual research record. A local form that prepares an inquiry is not a live ERA execution. It must say when no server request, evidence retrieval or test run has occurred.
+
+A live service requires a separately implemented and secured backend for identity and authorization, request validation, queueing, source retrieval, test execution, resource limits, artifact retention, provenance, audit logging and result delivery. Do not invent an endpoint or imply that this infrastructure exists until it is implemented and verified. The browser must never be treated as the trusted execution boundary for research claims.
+
+The future interface should make the inquiry and its evolving evidence record feel like a first-class spatial workspace: summon the question, inspect its claims, follow evidence and relationships, compare hypotheses, and return to unresolved branches without losing history. Its visual status indicators must reflect actual recorded states, not animation or simulated progress.
+
