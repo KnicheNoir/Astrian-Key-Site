@@ -32,6 +32,12 @@ The letter-plus-perspective pair identifies an address, not the identity of the 
 
 The explorer is an interactive presentation of the addressing model. It is not, by itself, an implemented semantic database, resolver, or deterministic execution engine.
 
+## ERA and ARERA terminology
+
+ERA is the architectural reasoning blueprint applied recursively throughout AES. ARERA expresses its epistemic character through five defining traits: **Curiosity, Skepticism, Judgment, Grounding, and Reflection**. These traits are not sequential stages or separate agents; they operate together across components, features, and substrates. The site's interactive presentation lets visitors inspect each trait, but it is an architecture walkthrough rather than a live research execution.
+
+Current product terminology uses **IDEA / IDEAs** for modular applications. The older Omniapp term belongs to historical records, not current public-facing labels.
+
 ## Architectural principles represented here
 
 The site presents several important distinctions in the AES design direction:
