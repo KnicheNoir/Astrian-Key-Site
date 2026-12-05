@@ -311,6 +311,16 @@
     @media(prefers-reduced-motion:reduce){body:before{transition:none}.topbar,.faculty-dock,.faculty-console{transition:none}}
 
 
+    /* Exchange collection browser: category navigation only; no unverified offers. */
+    .exchange-controls{margin:0 0 16px;padding:16px;border:1px solid var(--faculty-edge,var(--line));background:rgba(8,14,23,.34)}
+    .exchange-filter-label{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:12px}
+    .exchange-filter-label #collectionCount{font:.57rem var(--mono);letter-spacing:.12em;color:var(--muted)}
+    .exchange-filters{display:flex;flex-wrap:wrap;gap:8px}
+    .exchange-filter{border:1px solid var(--line);background:transparent;color:var(--muted);padding:8px 11px;font:.62rem var(--mono);letter-spacing:.04em;cursor:pointer}
+    .exchange-filter[aria-pressed="true"]{border-color:var(--faculty-edge,var(--teal));color:var(--white);background:var(--faculty-wash,rgba(138,208,200,.07))}
+    .shop-card[hidden]{display:none}
+    @media(max-width:560px){.exchange-controls{padding:12px}.exchange-filter{flex:1 1 calc(50% - 8px)}}
+
     /* Observatory instrument selector and Commons participation navigator. */
     .demo-tabs{display:flex;flex-wrap:wrap;gap:6px}
     .demo-tab{flex:1 1 auto;min-width:104px}
@@ -519,10 +529,19 @@
           <div><div class="eyebrow">The Exchange / Curated instruments</div><h2>Tools for people who build what comes next.</h2><p class="section-intro">A considered catalogue of technology, equipment, books and instruments selected for research, creative work and everyday discovery. Product collections are being prepared; live offers and affiliate links will appear here as they are verified.</p></div>
           <span class="micro-link">Curated, not cluttered</span>
         </div>
-        <div class="shop-grid">
-          <article class="shop-card"><div class="shop-art"></div><div class="shop-content"><div class="shop-label">01 / Compute & creation</div><h3>Workstations & compute</h3><p>High-performance systems, displays and tools for demanding creative and technical work.</p></div><div class="shop-foot"><span>Collection in development</span><span>↗</span></div></article>
-          <article class="shop-card"><div class="shop-art"></div><div class="shop-content"><div class="shop-label">02 / Signal & sound</div><h3>Audio & visual instruments</h3><p>Listening environments, imaging tools and equipment for focused creation.</p></div><div class="shop-foot"><span>Collection in development</span><span>↗</span></div></article>
-          <article class="shop-card"><div class="shop-art"></div><div class="shop-content"><div class="shop-label">03 / Field & reference</div><h3>Field equipment & library</h3><p>Measurement tools, useful objects, books and reference material.</p></div><div class="shop-foot"><span>Collection in development</span><span>↗</span></div></article>
+        <div class="exchange-controls" aria-label="Browse Exchange collections">
+          <div class="exchange-filter-label"><span class="eyebrow">Collection index</span><span id="collectionCount" role="status" aria-live="polite">3 COLLECTIONS</span></div>
+          <div class="exchange-filters" role="group" aria-label="Filter collections">
+            <button class="exchange-filter" type="button" data-collection-filter="all" aria-pressed="true">All collections</button>
+            <button class="exchange-filter" type="button" data-collection-filter="compute" aria-pressed="false">Compute</button>
+            <button class="exchange-filter" type="button" data-collection-filter="signal" aria-pressed="false">Signal & sound</button>
+            <button class="exchange-filter" type="button" data-collection-filter="field" aria-pressed="false">Field & reference</button>
+          </div>
+        </div>
+        <div class="shop-grid" id="exchangeCollections" aria-live="polite">
+          <article class="shop-card" data-collection="compute"><div class="shop-art"></div><div class="shop-content"><div class="shop-label">01 / Compute & creation</div><h3>Workstations & compute</h3><p>High-performance systems, displays and tools for demanding creative and technical work.</p></div><div class="shop-foot"><span>Collection in development</span><span>↗</span></div></article>
+          <article class="shop-card" data-collection="signal"><div class="shop-art"></div><div class="shop-content"><div class="shop-label">02 / Signal & sound</div><h3>Audio & visual instruments</h3><p>Listening environments, imaging tools and equipment for focused creation.</p></div><div class="shop-foot"><span>Collection in development</span><span>↗</span></div></article>
+          <article class="shop-card" data-collection="field"><div class="shop-art"></div><div class="shop-content"><div class="shop-label">03 / Field & reference</div><h3>Field equipment & library</h3><p>Measurement tools, useful objects, books and reference material.</p></div><div class="shop-foot"><span>Collection in development</span><span>↗</span></div></article>
         </div>
         <p class="disclosure">Affiliate transparency: Some future product links may be affiliate links. If you purchase through them, Astrian Ecosystem may earn a commission at no additional cost to you. Affiliate relationships will not determine research findings or technical recommendations. Individual placements will be identified clearly.</p>
       </div>
@@ -755,6 +774,23 @@
       }
       evidenceFilters.forEach(button=>button.addEventListener('click',()=>filterEvidence(button.dataset.evidenceFilter)));
       filterEvidence('all');
+      // Exchange collection browser: filters editorial categories, not product availability.
+      const collectionFilters=[...document.querySelectorAll('[data-collection-filter]')];
+      const collectionCards=[...document.querySelectorAll('[data-collection]')];
+      const collectionCount=document.getElementById('collectionCount');
+      function filterCollections(category){
+        let shown=0;
+        collectionCards.forEach(card=>{
+          const visible=category==='all'||card.dataset.collection===category;
+          card.hidden=!visible;
+          if(visible)shown++;
+        });
+        collectionFilters.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.collectionFilter===category)));
+        if(collectionCount)collectionCount.textContent=shown+' OF '+collectionCards.length+' COLLECTIONS';
+      }
+      collectionFilters.forEach(button=>button.addEventListener('click',()=>filterCollections(button.dataset.collectionFilter)));
+      filterCollections('all');
+
       const soundButton=document.getElementById('soundToggle');
       let audio=null;
       soundButton.addEventListener('click',()=>{

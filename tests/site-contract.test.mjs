@@ -137,3 +137,16 @@ test("Observatory tabs expose linked tab and panel semantics with roving focus",
   assert.match(home, /tabindex="0" data-step="0"/);
   assert.ok(home.includes("setAttribute('tabindex',i===current?'0':'-1')"));
 });
+
+test("Exchange collection browser filters its three declared editorial categories", () => {
+  for (const category of ["all", "compute", "signal", "field"]) {
+    assert.ok(home.includes('data-collection-filter="' + category + '"'), "missing Exchange filter: " + category);
+  }
+  for (const category of ["compute", "signal", "field"]) {
+    assert.ok(home.includes('data-collection="' + category + '"'), "missing Exchange collection: " + category);
+  }
+  assert.match(home, /function filterCollections\(category\)/);
+  assert.match(home, /card\.hidden=!visible/);
+  assert.match(home, /collectionCount/);
+  assert.match(home, /Collection in development/);
+});
