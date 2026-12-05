@@ -104,14 +104,14 @@ test("Foundry evidence index filters implemented, pilot, and target records", ()
   assert.match(home, /row.hidden=!visible/);
 });
 
-test("Observatory exposes the five ERA instruments as a keyboard-operable cycle", () => {
+test("Observatory presents the five ARERA traits as recursive facets, not a sequence", () => {
   for (const stage of ["Curiosity", "Skepticism", "Judgment", "Grounding", "Reflection"]) {
-    assert.ok(home.includes(stage), "missing ERA instrument: " + stage);
+    assert.ok(home.includes(stage), "missing ARERA trait: " + stage);
   }
   assert.equal((home.match(/class="demo-tab"/g) ?? []).length, 5);
-  assert.match(home, /INSTRUMENT 01 OF 05/);
+  assert.match(home, /TRAIT 01 OF 05/);
   assert.match(home, /event\.key==='ArrowRight'/);
-  assert.match(home, /Return to Curiosity/);
+  assert.match(home, /Explore next trait/);\n  assert.match(home, /These traits are not sequential stages/);\n  assert.match(home, /ARERA trait \/ Curiosity/);
   assert.match(home, /SIMULATED EXAMPLE/);
 });
 
@@ -174,7 +174,7 @@ test("spatial workspace can be summoned and dismissed as an accessible local nav
 
 
 test("homepage presents Omniapps as IDEAs with four distinct terms", () => {
-  assert.match(home, /Every Omniapp is an IDEA/);
+  assert.match(home, /Every modular application is an IDEA/);
   for (const term of ["Ignorance", "Deprecation", "Elimination", "Applications"]) {
     assert.ok(home.includes(term), "missing IDEA term: " + term);
   }
