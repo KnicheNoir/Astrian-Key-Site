@@ -90,3 +90,16 @@ test("faculty selection changes the shared campus atmosphere and focuses its env
   assert.match(home, /--faculty-glow/);
   assert.match(home, /prefers-reduced-motion:reduce/);
 });
+
+test("Foundry evidence index filters implemented, pilot, and target records", () => {
+  for (const status of ["all", "implemented", "pilot", "target"]) {
+    assert.ok(home.includes('data-evidence-filter="' + status + '"'));
+  }
+  for (const status of ["implemented", "pilot", "target"]) {
+    assert.ok(home.includes('data-evidence-status="' + status + '"'));
+  }
+  assert.match(home, /function filterEvidence(status)/);
+  assert.match(home, /aria-pressed/);
+  assert.match(home, /evidenceCount/);
+  assert.match(home, /row.hidden=!visible/);
+});
