@@ -39,7 +39,37 @@ Next Launcher is the user's reference for elegance, feature richness, spatial in
 
 Astrian should develop its own visual grammar, iconography, spatial metaphors, motion curves, sound language and faculty identities.
 
-## 5. Static-site boundary and IONOS handoff
+## 5. JARVIS as a spatial-interface reference
+
+The JARVIS interface in the Iron Man films is a second experiential reference. The relevant inspiration is not a particular screen, color scheme or holographic graphic. It is the feeling of working inside an intelligent spatial environment: information can be brought into view, rearranged, examined, related to other information, and dismissed without the environment losing coherence.
+
+Astrian should translate that quality into its own visual language rather than reproduce the film interface.
+
+### Spatial workspace behavior
+
+The interface should progressively move beyond a collection of fixed web cards toward a workspace of contextual instruments:
+
+- **Summon:** bring a relevant faculty, instrument, record or view into the active workspace.
+- **Arrange:** allow panels to expand, collapse, dock, reposition or layer where the implementation supports it.
+- **Inspect:** expose useful detail without forcing the visitor to abandon the current context.
+- **Connect:** make meaningful relationships visible through linked nodes, paths, shared context or temporal traces.
+- **Dismiss and restore:** let transient panels leave the foreground while preserving a clear way back to their source.
+
+These are interaction goals, not assertions that every behavior is already available on the static site. Implement each behavior only when it has a clear purpose and can be made reliable across pointer, touch and keyboard input.
+
+### Context, presence and visual hierarchy
+
+A spatial interface must remain intelligible. The active task or faculty should have visual priority; supporting instruments should remain available without competing for attention. Panels should communicate their role, current state and relationship to the active context.
+
+Use restrained cyan, violet, amber and champagne accents within the dark architectural environment. Color and illumination should encode focus, faculty identity, connection, activity or status consistently. Avoid turning every surface into a glowing hologram.
+
+The intended effect is an interface that feels like an extension of an organized, responsive system—not a dashboard covered in science-fiction decoration.
+
+### Multimodal presence
+
+Visual, acoustic and eventually other modality-specific expressions should feel like different presentations of a shared semantic source. Sound should have a functional role—such as orientation, confirmation or transition—and should remain optional, controllable and respectful of the user's environment. Do not add sound merely to make the interface seem futuristic.
+
+## 6. Static-site boundary and IONOS handoff
 
 Astrian Key is the first expression and proving ground for the faculty model, navigation, information hierarchy and interaction principles. A static site can demonstrate selected spatial behaviors, but it is not the final ceiling for the experience.
 
@@ -50,8 +80,11 @@ The handoff should preserve:
 - Constellation as a relational and spatio-temporal architectural concept.
 - The dark, spacious, glass-layered visual language.
 - Meaningful neon illumination and motion.
+- Spatial workspace principles: summon, arrange, inspect, connect, dismiss.
 - Accessibility, clarity, and evidence-calibrated claims.
 
-## 6. Design discipline
+## 7. Design discipline
 
 Visual ambition does not relax the project's standards. Do not imply that a visual metaphor is an implemented substrate capability. Distinguish rendered demonstration, working interaction, design target and validated system behavior. Keep reduced-motion support, keyboard access, responsive layouts and legible contrast in scope from the beginning.
+
+A JARVIS-inspired interaction is not evidence of an AI assistant, autonomous reasoning, live sensing or system-level intelligence. Do not imply those capabilities unless they are separately implemented, tested and accurately described.
