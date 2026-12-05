@@ -98,7 +98,7 @@ test("Foundry evidence index filters implemented, pilot, and target records", ()
   for (const status of ["implemented", "pilot", "target"]) {
     assert.ok(home.includes('data-evidence-status="' + status + '"'));
   }
-  assert.match(home, /function filterEvidence(status)/);
+  assert.ok(home.includes("function filterEvidence(status)"));
   assert.match(home, /aria-pressed/);
   assert.match(home, /evidenceCount/);
   assert.match(home, /row.hidden=!visible/);
