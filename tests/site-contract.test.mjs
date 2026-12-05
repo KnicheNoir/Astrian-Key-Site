@@ -165,7 +165,7 @@ test("spatial workspace can be summoned and dismissed as an accessible local nav
   }
   assert.match(home, /aria-controls="workspacePanel"/);
   assert.match(home, /aria-expanded="false"/);
-  assert.match(home, /function setWorkspaceOpen\(open\)/);
+  assert.match(home, /function setWorkspaceOpen\(open(?:,restoreFocus=false)?\)/);
   assert.match(home, /event\.key==='Escape'&&workspacePanel/);
   assert.match(home, /workspacePanel\.hidden=!open/);
   assert.match(home, /LOCAL NAVIGATION \/ NO ASSISTANT OR REMOTE SERVICE/);
