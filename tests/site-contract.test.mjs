@@ -150,3 +150,11 @@ test("Exchange collection browser filters its three declared editorial categorie
   assert.match(home, /collectionCount/);
   assert.match(home, /Collection in development/);
 });
+
+test("spatial visual system defines dimensional surfaces and launcher dock behavior", () => {
+  for (const token of ["--depth-shadow", "--surface-glint", ".launch-node[data-active=\"true\"]", ".faculty-dock:has(", ".hub-card:hover", ".shop-card:hover"]) {
+    assert.ok(home.includes(token), "missing spatial design token or behavior: " + token);
+  }
+  assert.match(home, /prefers-reduced-motion:reduce/);
+  assert.match(home, /backdrop-filter:blur/);
+});
