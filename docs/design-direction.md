@@ -83,9 +83,9 @@ The handoff should preserve:
 - Spatial workspace principles: summon, arrange, inspect, connect, dismiss.
 - Accessibility, clarity, and evidence-calibrated claims.
 
-## 6. IDEAs: the identity of Omniapps
+## 6. IDEAs: the modular application identity
 
-**Omniapps are IDEAs.** IDEA is not a separate layer added to an Omniapp after the fact; it is the identity of the modular application concept.
+**IDEAs are the modular applications of AES.** IDEA is the current product term, not a layer added to an older Omniapp concept. Older Omniapp wording belongs to historical records; current public-facing language should use IDEA / IDEAs.
 
 The acronym is deliberately expressed as four distinct terms:
 
@@ -100,7 +100,7 @@ An IDEA is a purchasable, modular application built to inhabit the AES substrate
 
 ### The three architectural muses
 
-The original Omniapp architecture was inspired by three aspirational identities and their geometric expressions:
+The original IDEA architecture was inspired by three aspirational identities and their geometric expressions:
 
 - **I Am Omnipotent — Point:** the point, kernel, trust zone, boot sequence and Kether.
 - **I Am Omniscient — Line:** the line, Android Init Script analogy, speed-of-thought computation, Unimatics and Chokmah.
@@ -120,7 +120,7 @@ A JARVIS-inspired interaction is not evidence of an AI assistant, autonomous rea
 
 ## 8. ERA as the public research-resolution engine
 
-The public-facing research experience should let a visitor bring a difficult question to the Observatory. ERA is the governing research and test discipline for that inquiry. It should not be presented as a conversational answer generator whose success is measured by producing a confident-sounding conclusion.
+The public-facing research experience should let a visitor bring a difficult question to the Observatory. ERA is the architectural reasoning blueprint governing how that inquiry is framed, tested, evaluated and revised. It should not be presented as a conversational answer generator whose success is measured by producing a confident-sounding conclusion.
 
 The purpose is **research-grade resolution**: determine what can be established, test what can be tested, identify what the evidence does not establish, and return a record that accurately reflects the work completed. A question may be only partially resolved or remain unresolved while still producing valuable results.
 
@@ -136,7 +136,7 @@ A future live implementation should support the following inspectable progressio
 6. **Grounding and review** — tie each finding to sources, datasets, artifacts, code, calculations or reproducible procedures. Distinguish source authenticity from the truth of a source's claims.
 7. **Resolution report** — return the resolved findings, unresolved claims, tested and untested hypotheses, negative results, limitations, provenance and next useful tests.
 
-The five ERA instruments—Curiosity, Skepticism, Judgment, Grounding and Reflection—remain recursive throughout this work. They are not five decorative progress labels or a one-pass checklist. Hemisync may coordinate complementary discovery and verification responsibilities, but agreement between agents is not itself evidence.
+ARERA's five defining traits—Curiosity, Skepticism, Judgment, Grounding and Reflection—remain recursive throughout this work. They are not sequential stages, five separate agents, decorative progress labels or a one-pass checklist. ERA is the architectural reasoning blueprint; ARERA names its epistemic character. Hemisync may coordinate complementary discovery and verification responsibilities, but agreement between agents is not itself evidence.
 
 ### Result vocabulary
 
