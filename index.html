@@ -457,6 +457,33 @@
       .faculty-dock:has(a:hover) a{transform:none}
     }
 
+   
+    /* Spatial workspace: a real, local navigation instrument rather than a simulated assistant. */
+    .workspace-panel{position:fixed;z-index:39;right:clamp(18px,5vw,72px);bottom:104px;width:min(420px,calc(100vw - 30px));padding:22px;border:1px solid rgba(138,208,200,.34);background:linear-gradient(145deg,rgba(16,31,45,.96),rgba(5,12,20,.97));backdrop-filter:blur(24px);box-shadow:0 28px 90px rgba(0,0,0,.58),inset 0 1px rgba(255,255,255,.06);transform-origin:bottom right;animation:workspace-arrive .24s cubic-bezier(.2,.7,.2,1)}
+    .workspace-panel[hidden]{display:none}
+    @keyframes workspace-arrive{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+    .workspace-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}
+    .workspace-panel-head h2{font:500 1.55rem/1.15 var(--display);letter-spacing:-.045em;margin:8px 0 0}
+    .workspace-close{width:34px;height:34px;flex:0 0 auto;border:1px solid var(--line);background:rgba(255,255,255,.035);color:var(--muted);font-size:1.35rem;cursor:pointer}
+    .workspace-context{margin:13px 0 17px;color:var(--muted);font-size:.77rem;line-height:1.65}
+    .workspace-context strong{color:var(--gold);font-weight:600}
+    .workspace-links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .workspace-links a{min-height:72px;display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;align-content:center;column-gap:10px;padding:10px;border:1px solid rgba(196,216,224,.11);background:rgba(255,255,255,.025);text-decoration:none;transition:border-color .2s,background .2s,transform .2s}
+    .workspace-links a:hover,.workspace-links a:focus-visible{border-color:var(--faculty-edge);background:var(--faculty-wash);transform:translateY(-2px)}
+    .workspace-links a>span{grid-row:1/3;align-self:center;display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--faculty-edge);border-radius:50%;color:var(--gold);font:1.05rem Georgia,serif}
+    .workspace-links b{font:600 .76rem var(--display);color:var(--white)}
+    .workspace-links small{font-size:.62rem;color:var(--dim)}
+    .workspace-foot{display:flex;align-items:center;gap:8px;margin-top:17px;color:var(--dim);font: .52rem var(--mono);letter-spacing:.09em}
+    .workspace-pulse{width:6px;height:6px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal)}
+    .workspace-toggle{width:58px;min-height:54px;border:0;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:rgba(138,208,200,.08);color:var(--muted);cursor:pointer;transition:transform .22s,color .22s,background .22s}
+    .workspace-toggle>span{font:1.25rem/1.1 Georgia,serif;color:var(--gold)}
+    .workspace-toggle small{font:.43rem var(--mono);letter-spacing:.04em}
+    .workspace-toggle:hover,.workspace-toggle[aria-expanded="true"]{transform:translateY(-5px);background:rgba(138,208,200,.17);color:var(--white)}
+    .workspace-toggle[aria-expanded="true"]{box-shadow:0 0 0 1px var(--faculty-edge),0 0 24px var(--faculty-wash)}
+    @media(max-width:760px){.workspace-panel{right:10px;bottom:86px;padding:17px}.workspace-links a{min-height:66px}.workspace-toggle{width:48px;min-height:48px}}
+    @media(max-width:390px){.workspace-panel{right:8px;width:calc(100vw - 16px)}.workspace-links{gap:6px}.workspace-links a{padding:8px;grid-template-columns:28px 1fr}.workspace-links a>span{width:27px;height:27px}}
+    @media(prefers-reduced-motion:reduce){.workspace-panel{animation:none}.workspace-links a,.workspace-toggle{transition:none}}
+
   </style>
 </head>
 <body>
@@ -678,12 +705,28 @@
     </section>
   </main>
 
+  <section class="workspace-panel" id="workspacePanel" aria-labelledby="workspaceTitle" hidden>
+    <div class="workspace-panel-head">
+      <div><span class="eyebrow">Astrian / Spatial workspace</span><h2 id="workspaceTitle">Choose an instrument.</h2></div>
+      <button class="workspace-close" id="workspaceClose" type="button" aria-label="Close spatial workspace">×</button>
+    </div>
+    <p class="workspace-context">The active faculty is <strong id="workspaceActive">The Institute</strong>. Open a destination while keeping this navigation surface available.</p>
+    <div class="workspace-links" aria-label="Summon a faculty">
+      <a data-faculty="institute" href="#institute"><span>א</span><b>Institute</b><small>Principles & research</small></a>
+      <a data-faculty="observatory" href="#experience"><span>◉</span><b>Observatory</b><small>Experiments & ERA</small></a>
+      <a data-faculty="foundry" href="#research"><span>⌘</span><b>Foundry</b><small>Engineering record</small></a>
+      <a data-faculty="exchange" href="#exchange"><span>✳</span><b>Exchange</b><small>Curated instruments</small></a>
+      <a data-faculty="commons" href="#participate"><span>⌂</span><b>Commons</b><small>Participation & access</small></a>
+    </div>
+    <div class="workspace-foot"><span class="workspace-pulse"></span> LOCAL NAVIGATION / NO ASSISTANT OR REMOTE SERVICE</div>
+  </section>
   <nav class="faculty-dock" aria-label="Faculty quick navigation">
     <a data-faculty="institute" href="#institute" aria-label="Institute"><span>א</span><small>Institute</small></a>
     <a data-faculty="observatory" href="#experience" aria-label="Observatory"><span>◉</span><small>Observatory</small></a>
     <a data-faculty="foundry" href="#research" aria-label="Foundry research record"><span>⌘</span><small>Foundry</small></a>
     <a data-faculty="exchange" href="#exchange" aria-label="Exchange"><span>✳</span><small>Exchange</small></a>
     <a data-faculty="commons" href="#commons" aria-label="Commons"><span>⌂</span><small>Commons</small></a>
+    <button class="workspace-toggle" id="workspaceToggle" type="button" aria-expanded="false" aria-controls="workspacePanel"><span>⌘</span><small>Workspace</small></button>
   </nav>
 
   <footer>
@@ -750,6 +793,8 @@
         if(facultyCode)facultyCode.textContent=detail?detail.code:'00';
         if(facultyTitle)facultyTitle.textContent=detail?detail.title:'One connected fabric';
         if(facultyDescription)facultyDescription.textContent=detail?detail.description:'Five faculties. Shared foundations. Distinct instruments.';
+        const workspaceActive=document.getElementById('workspaceActive');
+        if(workspaceActive)workspaceActive.textContent=detail?detail.title:'One connected fabric';
       }
       const facultySections=[
         ['institute',document.getElementById('institute')],
@@ -771,6 +816,29 @@
       dockLinks.forEach(link=>link.addEventListener('click',()=>setFaculty(link.dataset.faculty)));
       launchNodes.forEach(link=>link.addEventListener('click',()=>setFaculty(link.dataset.faculty)));
       setFaculty('institute');
+
+      // Spatial workspace panel: local navigation only; no AI, network call or data collection.
+      const workspaceToggle=document.getElementById('workspaceToggle');
+      const workspacePanel=document.getElementById('workspacePanel');
+      const workspaceClose=document.getElementById('workspaceClose');
+      function setWorkspaceOpen(open,restoreFocus=false){
+        if(!workspaceToggle||!workspacePanel)return;
+        workspacePanel.hidden=!open;
+        workspaceToggle.setAttribute('aria-expanded',String(open));
+        if(open)workspaceClose?.focus();
+        else if(restoreFocus)workspaceToggle.focus();
+      }
+      workspaceToggle?.addEventListener('click',()=>setWorkspaceOpen(workspacePanel.hidden));
+      workspaceClose?.addEventListener('click',()=>setWorkspaceOpen(false,true));
+      workspacePanel?.querySelectorAll('a[data-faculty]').forEach(link=>{
+        link.addEventListener('click',()=>setWorkspaceOpen(false));
+      });
+      document.addEventListener('click',event=>{
+        if(workspacePanel&&!workspacePanel.hidden&&!workspacePanel.contains(event.target)&&workspaceToggle&&!workspaceToggle.contains(event.target))setWorkspaceOpen(false);
+      });
+      document.addEventListener('keydown',event=>{
+        if(event.key==='Escape'&&workspacePanel&&!workspacePanel.hidden)setWorkspaceOpen(false,true);
+      });
 
       document.querySelectorAll('.hub-toggle').forEach((button)=>{
         button.addEventListener('click',()=>{
