@@ -266,6 +266,28 @@
     @media(hover:none){.launch-orbit{transform:none!important;transition:none}.launch-rings{transform:none}}
     @media(prefers-reduced-motion:reduce){.launch-orbit{transform:none!important;transition:none}.launch-rings{transform:none!important}}
 
+
+    /* Faculty console: a compact live instrument panel within the orbital campus */
+    .launch-orbit{filter:drop-shadow(0 18px 38px rgba(0,0,0,.22))}
+    .launch-rings:after{content:"";position:absolute;inset:7%;border-radius:50%;background:conic-gradient(from 35deg,transparent 0 18%,rgba(138,208,200,.16) 19%,transparent 21% 52%,rgba(229,189,142,.16) 53%,transparent 56% 100%);mask:radial-gradient(transparent 62%,#000 63% 64%,transparent 65%)}
+    .launch-node{overflow:visible}
+    .launch-node:before{content:"";position:absolute;inset:-8px;border:1px solid rgba(138,208,200,.12);border-radius:50%;transform:scale(.92);opacity:0;transition:transform .3s,opacity .3s}
+    .launch-node:hover:before,.launch-node:focus-visible:before,.launch-node[data-active="true"]:before{opacity:1;transform:scale(1.08)}
+    .faculty-console{position:absolute;z-index:4;left:50%;bottom:9%;width:min(70%,320px);min-height:82px;transform:translateX(-50%);padding:12px 16px 13px;border:1px solid rgba(138,208,200,.22);border-radius:14px;background:linear-gradient(120deg,rgba(5,13,21,.92),rgba(15,31,41,.82));box-shadow:0 14px 35px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.045);backdrop-filter:blur(14px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;pointer-events:none}
+    .console-kicker{font: .47rem var(--mono);letter-spacing:.15em;color:var(--teal)}
+    .console-kicker b{color:var(--gold);font-weight:500}
+    .faculty-console strong{font:500 .88rem var(--display);letter-spacing:.025em;color:var(--white)}
+    .faculty-console>span:last-child{font: .58rem/1.45 var(--sans);color:#aebfc4;max-width:34ch}
+    .launch-node[data-faculty="institute"]{--node-accent:rgba(229,189,142,.4)}
+    .launch-node[data-faculty="observatory"]{--node-accent:rgba(138,208,200,.4)}
+    .launch-node[data-faculty="foundry"]{--node-accent:rgba(164,164,220,.4)}
+    .launch-node[data-faculty="exchange"]{--node-accent:rgba(220,171,120,.4)}
+    .launch-node[data-faculty="commons"]{--node-accent:rgba(158,198,155,.4)}
+    .launch-node[data-active="true"]{box-shadow:0 0 0 5px var(--node-accent),0 0 38px var(--node-accent),inset 0 0 24px rgba(229,189,142,.1)}
+    @media(max-width:760px){.faculty-console{bottom:8%;width:68%;min-height:70px;padding:9px 11px}.faculty-console strong{font-size:.76rem}.faculty-console>span:last-child{font-size:.52rem}}
+    @media(max-width:420px){.faculty-console{bottom:7%;width:70%;min-height:66px}.launch-node{z-index:5}.launch-core{z-index:2}}
+    @media(prefers-reduced-motion:reduce){.launch-node:before{transition:none}}
+
   </style>
 </head>
 <body>
@@ -301,6 +323,11 @@
           <div class="launch-orbit" aria-label="Astrian faculty launcher">
             <div class="launch-rings" aria-hidden="true"><span></span><span></span><span></span></div>
             <div class="launch-core" aria-hidden="true"><span class="launch-sigil">א</span><small id="facultyStatus" aria-live="polite">AES / ONE FABRIC</small></div>
+            <div class="faculty-console" aria-live="polite" aria-atomic="true">
+              <span class="console-kicker">ACTIVE FACULTY / <b id="facultyCode">00</b></span>
+              <strong id="facultyTitle">One connected fabric</strong>
+              <span id="facultyDescription">Five faculties. Shared foundations. Distinct instruments.</span>
+            </div>
             <a class="launch-node node-institute" data-faculty="institute" href="#institute" aria-label="Open the Institute"><span>א</span><small>INSTITUTE</small></a>
             <a class="launch-node node-observatory" data-faculty="observatory" href="#experience" aria-label="Open the Observatory"><span>◉</span><small>OBSERVATORY</small></a>
             <a class="launch-node node-foundry" data-faculty="foundry" href="https://github.com/KnicheNoir/Astrian-Ecosystem" target="_blank" rel="noopener noreferrer" aria-label="Open the Foundry engineering repository"><span>⌘</span><small>FOUNDRY</small></a>
@@ -467,6 +494,16 @@
       const heroArt=document.querySelector('.hero-art');
       const status=document.getElementById('facultyStatus');
       const facultyNames={institute:'INSTITUTE',observatory:'OBSERVATORY',foundry:'FOUNDRY',exchange:'EXCHANGE',commons:'COMMONS'};
+      const facultyDetails={
+        institute:{code:'01',title:'The Institute',description:'The vision, principles, and architecture behind Astrian.'},
+        observatory:{code:'02',title:'The Observatory',description:'Research, experiments, evidence, and the ERA cycle.'},
+        foundry:{code:'03',title:'The Foundry',description:'Engineering records, Omniapps, and working demonstrations.'},
+        exchange:{code:'04',title:'The Exchange',description:'Curated instruments for research, creation, and discovery.'},
+        commons:{code:'05',title:'The Commons',description:'Shared knowledge, participation, and public conversation.'}
+      };
+      const facultyCode=document.getElementById('facultyCode');
+      const facultyTitle=document.getElementById('facultyTitle');
+      const facultyDescription=document.getElementById('facultyDescription');
       const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if(orbit&&heroArt&&!reducedMotion&&window.matchMedia('(hover: hover) and (pointer: fine)').matches){
         heroArt.addEventListener('pointermove',(event)=>{
@@ -489,6 +526,10 @@
         dockLinks.forEach(link=>{if(link.dataset.faculty===name)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')});
         launchNodes.forEach(link=>link.dataset.active=String(link.dataset.faculty===name));
         if(status)status.textContent=name?facultyNames[name]:'AES / ONE FABRIC';
+        const detail=facultyDetails[name];
+        if(facultyCode)facultyCode.textContent=detail?detail.code:'00';
+        if(facultyTitle)facultyTitle.textContent=detail?detail.title:'One connected fabric';
+        if(facultyDescription)facultyDescription.textContent=detail?detail.description:'Five faculties. Shared foundations. Distinct instruments.';
       }
       const facultySections=[
         ['institute',document.getElementById('institute')],
