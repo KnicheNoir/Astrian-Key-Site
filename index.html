@@ -821,23 +821,23 @@
       const workspaceToggle=document.getElementById('workspaceToggle');
       const workspacePanel=document.getElementById('workspacePanel');
       const workspaceClose=document.getElementById('workspaceClose');
-      function setWorkspaceOpen(open){
+      function setWorkspaceOpen(open,restoreFocus=false){
         if(!workspaceToggle||!workspacePanel)return;
         workspacePanel.hidden=!open;
         workspaceToggle.setAttribute('aria-expanded',String(open));
         if(open)workspaceClose?.focus();
-        else workspaceToggle.focus();
+        else if(restoreFocus)workspaceToggle.focus();
       }
       workspaceToggle?.addEventListener('click',()=>setWorkspaceOpen(workspacePanel.hidden));
-      workspaceClose?.addEventListener('click',()=>setWorkspaceOpen(false));
+      workspaceClose?.addEventListener('click',()=>setWorkspaceOpen(false,true));
       workspacePanel?.querySelectorAll('a[data-faculty]').forEach(link=>{
         link.addEventListener('click',()=>setWorkspaceOpen(false));
       });
       document.addEventListener('click',event=>{
-        if(workspacePanel&&!workspacePanel.hidden&&!workspacePanel.contains(event.target)&&!workspaceToggle.contains(event.target))setWorkspaceOpen(false);
+        if(workspacePanel&&!workspacePanel.hidden&&!workspacePanel.contains(event.target)&&workspaceToggle&&!workspaceToggle.contains(event.target))setWorkspaceOpen(false);
       });
       document.addEventListener('keydown',event=>{
-        if(event.key==='Escape'&&workspacePanel&&!workspacePanel.hidden)setWorkspaceOpen(false);
+        if(event.key==='Escape'&&workspacePanel&&!workspacePanel.hidden)setWorkspaceOpen(false,true);
       });
 
       document.querySelectorAll('.hub-toggle').forEach((button)=>{
