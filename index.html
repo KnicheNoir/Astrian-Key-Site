@@ -311,6 +311,29 @@
     @media(prefers-reduced-motion:reduce){body:before{transition:none}.topbar,.faculty-dock,.faculty-console{transition:none}}
 
 
+    /* Observatory instrument selector and Commons participation navigator. */
+    .demo-tabs{display:flex;flex-wrap:wrap;gap:6px}
+    .demo-tab{flex:1 1 auto;min-width:104px}
+    .demo-tab:focus-visible,.commons-path:focus-visible{outline:2px solid var(--faculty-edge,var(--teal));outline-offset:3px}
+    .demo-step[hidden]{display:none}
+    .commons-layout{display:grid;gap:18px}
+    .commons-instrument{border:1px solid var(--faculty-edge,var(--line));background:rgba(8,14,23,.34);padding:20px}
+    .commons-instrument-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+    #commonsSelection{font:.57rem var(--mono);letter-spacing:.12em;color:var(--muted)}
+    .commons-paths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+    .commons-path{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:112px;padding:14px;border:1px solid var(--line);background:transparent;color:var(--muted);text-align:left;cursor:pointer}
+    .commons-path>span{font:.58rem var(--mono);color:var(--faculty-edge,var(--teal))}
+    .commons-path b{font-size:.88rem;color:var(--white)}
+    .commons-path small{font-size:.68rem;line-height:1.5}
+    .commons-path[aria-pressed="true"]{border-color:var(--faculty-edge,var(--teal));background:var(--faculty-wash,rgba(138,208,200,.07))}
+    .commons-guidance{margin-top:12px;padding:18px;border-left:2px solid var(--faculty-edge,var(--teal));background:rgba(255,255,255,.025)}
+    .commons-guidance h3{margin:0 0 8px;font-size:1rem}
+    .commons-guidance p{max-width:68ch;margin:0 0 12px;color:var(--muted);font-size:.83rem;line-height:1.7}
+    .commons-guidance a{font:.65rem var(--mono);letter-spacing:.04em;color:var(--white);text-decoration:none;border-bottom:1px solid var(--faculty-edge,var(--teal));padding-bottom:3px}
+    .commons-note{margin:12px 0 0;color:var(--muted);font-size:.68rem;line-height:1.6}
+    @media(max-width:760px){.commons-paths{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:420px){.commons-instrument{padding:13px}.commons-path{min-height:100px;padding:10px}.commons-instrument-head{align-items:flex-start;flex-direction:column}}
+
     /* Foundry evidence index controls: functional first, visual treatment intentionally restrained. */
     .evidence-controls{margin:0 0 16px;padding:16px;border:1px solid var(--faculty-edge, var(--line));background:rgba(8,14,23,.34)}
     .evidence-filter-label{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:12px}
@@ -439,17 +462,21 @@
         </div>
         <div class="demo-shell">
           <div class="demo-head"><span><i class="live-dot"></i> ERA / Protocol walkthrough</span><span>SIMULATED EXAMPLE</span></div>
-          <div class="demo-tabs" role="tablist" aria-label="ERA walkthrough stages">
-            <button class="demo-tab" type="button" role="tab" aria-selected="true" data-step="0">01 / Discover</button>
-            <button class="demo-tab" type="button" role="tab" aria-selected="false" data-step="1">02 / Challenge</button>
-            <button class="demo-tab" type="button" role="tab" aria-selected="false" data-step="2">03 / Ground</button>
+          <div class="demo-tabs" role="tablist" aria-label="ERA cycle instruments">
+            <button class="demo-tab" type="button" role="tab" aria-selected="true" data-step="0">01 / Curiosity</button>
+            <button class="demo-tab" type="button" role="tab" aria-selected="false" data-step="1">02 / Skepticism</button>
+            <button class="demo-tab" type="button" role="tab" aria-selected="false" data-step="2">03 / Judgment</button>
+            <button class="demo-tab" type="button" role="tab" aria-selected="false" data-step="3">04 / Grounding</button>
+            <button class="demo-tab" type="button" role="tab" aria-selected="false" data-step="4">05 / Reflection</button>
           </div>
-          <div class="demo-body">
-            <div class="demo-step active" data-panel="0"><div class="demo-kicker">Discovery role / proposal</div><h3>A signal is observed.</h3><p>A participating application publishes a structured observation. The proposal states exactly what is claimed, what is assumed, and what would count against it.</p><div class="data-line"><span class="data-chip">CLAIM / bounded</span><span class="data-chip">SOURCE / identified</span><span class="data-chip">SCOPE / declared</span></div></div>
-            <div class="demo-step" data-panel="1"><div class="demo-kicker">Verification role / challenge</div><h3>Assumptions are tested.</h3><p>An independent review examines provenance, schema, alternatives, edge cases and adversarial inputs. A revision does not erase an unresolved objection.</p><div class="data-line"><span class="data-chip">NULL / registered</span><span class="data-chip">COUNTEREXAMPLE / sought</span><span class="data-chip">REVIEW / independent</span></div></div>
-            <div class="demo-step" data-panel="2"><div class="demo-kicker">Evidence record / disposition</div><h3>The result is bounded by evidence.</h3><p>Artifacts, tests and decisions are recorded. The outcome may converge within scope, be rejected, remain unresolved, or exhaust its declared resources.</p><div class="data-line"><span class="data-chip good">EVIDENCE / linked</span><span class="data-chip good">HISTORY / retained</span><span class="data-chip">CLAIM / scoped</span></div></div>
+          <div class="demo-body" aria-live="polite" aria-atomic="true">
+            <div class="demo-step active" data-panel="0"><div class="demo-kicker">ERA instrument / Curiosity</div><h3>Define what is worth asking.</h3><p>Frame a question, identify the phenomenon, separate direct observations from assumptions, and state the scope of inquiry. Curiosity opens the investigation; it does not pre-approve an answer.</p><div class="data-line"><span class="data-chip">QUESTION / framed</span><span class="data-chip">OBSERVATION / separated</span><span class="data-chip">SCOPE / declared</span></div></div>
+            <div class="demo-step" data-panel="1"><div class="demo-kicker">ERA instrument / Skepticism</div><h3>Try to break the explanation.</h3><p>Seek counterexamples, alternative causes, null expectations, adversarial inputs and missing provenance. Preserve objections that remain unresolved rather than smoothing them away.</p><div class="data-line"><span class="data-chip">NULL / considered</span><span class="data-chip">COUNTEREXAMPLE / sought</span><span class="data-chip">OBJECTIONS / retained</span></div></div>
+            <div class="demo-step" data-panel="2"><div class="demo-kicker">ERA instrument / Judgment</div><h3>Decide only within the evidence.</h3><p>Weigh the quality, independence and relevance of evidence against the declared question. Record whether the claim is supported, rejected, deferred or still unresolved—and why.</p><div class="data-line"><span class="data-chip">EVIDENCE / weighed</span><span class="data-chip">UNCERTAINTY / explicit</span><span class="data-chip">DISPOSITION / bounded</span></div></div>
+            <div class="demo-step" data-panel="3"><div class="demo-kicker">ERA instrument / Grounding</div><h3>Anchor the record to inspectable reality.</h3><p>Connect claims to identifiable sources, artifacts, reproducible procedures and external constraints. A persuasive explanation is not a substitute for a traceable anchor.</p><div class="data-line"><span class="data-chip good">SOURCE / identified</span><span class="data-chip good">ARTIFACT / inspectable</span><span class="data-chip">TRACE / preserved</span></div></div>
+            <div class="demo-step" data-panel="4"><div class="demo-kicker">ERA instrument / Reflection</div><h3>Let the result change the next question.</h3><p>Retain failures, corrections and newly discovered limits. Revisit earlier assumptions when warranted. Reflection closes no door permanently; it feeds the next cycle of curiosity.</p><div class="data-line"><span class="data-chip">HISTORY / retained</span><span class="data-chip">CORRECTION / visible</span><span class="data-chip">NEXT CYCLE / informed</span></div></div>
           </div>
-          <div class="demo-controls"><small id="demoCount">STAGE 01 OF 03</small><button class="demo-next" id="demoNext" type="button">Next stage →</button></div>
+          <div class="demo-controls"><small id="demoCount">INSTRUMENT 01 OF 05</small><button class="demo-next" id="demoNext" type="button">Next instrument →</button></div>
         </div>
       </div>
     </section>
@@ -502,11 +529,28 @@
     </section>
 
     <section class="return-section" id="participate"><span id="commons" class="anchor-marker" aria-hidden="true"></span>
-      <div class="wrap return-card">
-        <div><div class="eyebrow">The Commons / Early participation</div><h2>Stay close to the work.</h2><p>Follow the research as it develops: new demonstrations, technical releases, research notes and opportunities to participate. A founding programme is being designed; benefits, pricing and participation terms will be published once they are formally defined.</p></div>
-        <div class="return-actions">
-          <a class="btn" href="https://github.com/KnicheNoir/Astrian-Ecosystem" target="_blank" rel="noopener noreferrer">Follow the engineering record ↗</a>
-          <a class="btn ghost" href="https://astrianecosystem.com/" target="_blank" rel="noopener noreferrer">Visit the IONOS site ↗</a>
+      <div class="wrap commons-layout">
+        <div class="return-card">
+          <div><div class="eyebrow">The Commons / Early participation</div><h2>Stay close to the work.</h2><p>Choose a way to engage with the programme. These pathways organize public participation; they do not create membership, promise access, or submit an application.</p></div>
+          <div class="return-actions">
+            <a class="btn" href="https://github.com/KnicheNoir/Astrian-Ecosystem" target="_blank" rel="noopener noreferrer">Follow the engineering record ↗</a>
+            <a class="btn ghost" href="https://astrianecosystem.com/" target="_blank" rel="noopener noreferrer">Visit the IONOS site ↗</a>
+          </div>
+        </div>
+        <div class="commons-instrument">
+          <div class="commons-instrument-head"><span class="eyebrow">Participation navigator</span><span id="commonsSelection" role="status" aria-live="polite">PATH 01 / OBSERVE</span></div>
+          <div class="commons-paths" role="group" aria-label="Choose a participation pathway">
+            <button class="commons-path" type="button" data-path="observe" aria-pressed="true"><span>01</span><b>Observe</b><small>Follow releases and demonstrations</small></button>
+            <button class="commons-path" type="button" data-path="study" aria-pressed="false"><span>02</span><b>Study</b><small>Examine methods and evidence</small></button>
+            <button class="commons-path" type="button" data-path="build" aria-pressed="false"><span>03</span><b>Build</b><small>Explore the engineering record</small></button>
+            <button class="commons-path" type="button" data-path="contribute" aria-pressed="false"><span>04</span><b>Contribute</b><small>Identify a useful public contribution</small></button>
+          </div>
+          <div class="commons-guidance" aria-live="polite" aria-atomic="true">
+            <h3 id="commonsGuidanceTitle">Observe the programme</h3>
+            <p id="commonsGuidanceText">Start with the public site and follow the repository for new releases, demonstrations and research notes. This is the lowest-commitment way to stay informed.</p>
+            <a id="commonsGuidanceLink" href="https://github.com/KnicheNoir/Astrian-Ecosystem" target="_blank" rel="noopener noreferrer">Follow updates on GitHub ↗</a>
+          </div>
+          <p class="commons-note">No personal information is collected by this navigator. Formal participation terms and any founding programme will be published separately once defined.</p>
         </div>
       </div>
     </section>
@@ -643,13 +687,57 @@
       let current=0;
       function showStep(n){
         current=(n+tabs.length)%tabs.length;
-        tabs.forEach((tab,i)=>tab.setAttribute('aria-selected',String(i===current)));
+        tabs.forEach((tab,i)=>{
+          tab.setAttribute('aria-selected',String(i===current));
+          tab.setAttribute('tabindex',i===current?'0':'-1');
+        });
         panels.forEach((panel,i)=>panel.classList.toggle('active',i===current));
-        count.textContent='STAGE 0'+(current+1)+' OF 03';
-        next.textContent=current===2?'Restart walkthrough ↺':'Next stage →';
+        count.textContent='INSTRUMENT 0'+(current+1)+' OF 05';
+        next.textContent=current===tabs.length-1?'Return to Curiosity ↺':'Next instrument →';
       }
       tabs.forEach((tab,i)=>tab.addEventListener('click',()=>showStep(i)));
-      next.addEventListener('click',()=>showStep(current===2?0:current+1));
+      next.addEventListener('click',()=>showStep(current+1));
+      tabs.forEach((tab,i)=>tab.addEventListener('keydown',event=>{
+        if(event.key==='ArrowRight'){event.preventDefault();tabs[(i+1)%tabs.length].focus();showStep(i+1)}
+        if(event.key==='ArrowLeft'){event.preventDefault();tabs[(i+tabs.length-1)%tabs.length].focus();showStep(i-1)}
+        if(event.key==='Home'){event.preventDefault();tabs[0].focus();showStep(0)}
+        if(event.key==='End'){event.preventDefault();tabs[tabs.length-1].focus();showStep(tabs.length-1)}
+      }));
+      showStep(0);
+
+      // Commons pathway navigator: local guidance only; it does not collect or submit data.
+      const commonsPaths=[...document.querySelectorAll('[data-path]')];
+      const commonsSelection=document.getElementById('commonsSelection');
+      const commonsGuidanceTitle=document.getElementById('commonsGuidanceTitle');
+      const commonsGuidanceText=document.getElementById('commonsGuidanceText');
+      const commonsGuidanceLink=document.getElementById('commonsGuidanceLink');
+      const commonsGuidance={
+        observe:{code:'01',label:'OBSERVE',title:'Observe the programme',text:'Start with the public site and follow the repository for new releases, demonstrations and research notes. This is the lowest-commitment way to stay informed.',link:'Follow updates on GitHub',url:'https://github.com/KnicheNoir/Astrian-Ecosystem'},
+        study:{code:'02',label:'STUDY',title:'Examine the research',text:'Read the research record and distinguish implemented work, research pilots and design targets. Review the scope and limitations before drawing conclusions.',link:'Open the research record',url:'#research'},
+        build:{code:'03',label:'BUILD',title:'Explore the engineering',text:'Inspect the repository, its documentation and test history. Reproduce a documented behavior before proposing an extension or reporting a defect.',link:'Open the engineering repository',url:'https://github.com/KnicheNoir/Astrian-Ecosystem'},
+        contribute:{code:'04',label:'CONTRIBUTE',title:'Find a concrete contribution',text:'Look for a reproducible issue, a documentation gap or a testable improvement in the public engineering record. Contribution routes and review expectations remain subject to the repository.',link:'Review the contribution record',url:'https://github.com/KnicheNoir/Astrian-Ecosystem'}
+      };
+      function selectCommonsPath(name){
+        const item=commonsGuidance[name];
+        if(!item)return;
+        commonsPaths.forEach(button=>{
+          const active=button.dataset.path===name;
+          button.setAttribute('aria-pressed',String(active));
+          button.setAttribute('tabindex',active?'0':'-1');
+        });
+        commonsSelection.textContent='PATH '+item.code+' / '+item.label;
+        commonsGuidanceTitle.textContent=item.title;
+        commonsGuidanceText.textContent=item.text;
+        commonsGuidanceLink.textContent=item.link+' ↗';
+        commonsGuidanceLink.href=item.url;
+      }
+      commonsPaths.forEach((button,i)=>{
+        button.addEventListener('click',()=>selectCommonsPath(button.dataset.path));
+        button.addEventListener('keydown',event=>{
+          if(event.key==='ArrowRight'||event.key==='ArrowDown'){event.preventDefault();commonsPaths[(i+1)%commonsPaths.length].focus();selectCommonsPath(commonsPaths[(i+1)%commonsPaths.length].dataset.path)}
+          if(event.key==='ArrowLeft'||event.key==='ArrowUp'){event.preventDefault();commonsPaths[(i+commonsPaths.length-1)%commonsPaths.length].focus();selectCommonsPath(commonsPaths[(i+commonsPaths.length-1)%commonsPaths.length].dataset.path)}
+        });
+      });
 
       // Foundry evidence index: filters the published record without changing its claims.
       const evidenceFilters=[...document.querySelectorAll('[data-evidence-filter]')];
