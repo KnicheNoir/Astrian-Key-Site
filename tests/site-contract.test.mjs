@@ -1,0 +1,53 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const home = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+const substrate = readFileSync(new URL("../semantic-substrate.html", import.meta.url), "utf8");
+
+test("homepage presents the four institutional destinations", () => {
+  for (const name of ["The Institute", "The Observatory", "The Foundry", "The Exchange"]) {
+    assert.ok(home.includes(name), "missing destination: " + name);
+  }
+});
+test("each destination has an accessible expandable menu", () => {
+  const ids = ["hub-institute", "hub-observatory", "hub-foundry", "hub-exchange"];
+  for (const id of ids) {
+    assert.match(home, new RegExp('id="' + id + '"'));
+    assert.match(home, new RegExp('aria-controls="' + id + '"'));
+  }
+  assert.equal((home.match(/class="hub-toggle"/g) ?? []).length, 4);
+  assert.match(home, /event\.key==='Escape'/);
+});
+test("homepage links directly to the semantic substrate experience", () => {
+  assert.match(home, /href="semantic-substrate\.html"/);
+  assert.match(home, /semantic-substrate\.html#addressing/);
+});
+test("homepage avoids stale hard-coded test-count claims", () => {
+  assert.doesNotMatch(home, /Tests passed in latest recorded Node\.js CI run/);
+  assert.match(home, /Identity before similarity/);
+  assert.match(home, /Evidence before assertion/);
+});
+test("homepage HTML IDs are unique", () => {
+  const ids = [...home.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(ids.length, new Set(ids).size, "duplicate homepage id");
+});
+test("semantic explorer retains 22-letter sequence and four perspectives", () => {
+  const expected = ["Aleph","Bet","Gimel","Dalet","He","Vav","Zayin","Chet","Tet","Yod","Kaf","Lamed","Mem","Nun","Samekh","Ayin","Pe","Tsadi","Qof","Resh","Shin","Tav"];
+  const source = substrate.match(/const letters = \[([\s\S]*?)\n  \];/);
+  assert.ok(source, "letter catalogue missing");
+  const actual = [...source[1].matchAll(/\["[^"]+","([^"]+)"\]/g)].map(m => m[1]);
+  assert.deepEqual(actual, expected);
+  for (const p of ["Observation","Inference","Genesis","Continuity"]) assert.ok(substrate.includes(p));
+  assert.match(substrate, /22 \× 4 = 88/);
+});
+test("explorer controls expose selected state and reset/copy behavior", () => {
+  for (const token of ["aria-pressed", "reset-explorer", "copy-address", "letter-search", "visible-count"]) {
+    assert.ok(substrate.includes(token), "missing explorer contract: " + token);
+  }
+});
+test("semantic substrate keeps design claims separate from implementation claims", () => {
+  assert.match(substrate, /does not claim that the semantic substrate/);
+  assert.match(substrate, /not finalized opcodes/);
+  assert.match(substrate, /ERA, EIL, and EML retain their established/);
+});
