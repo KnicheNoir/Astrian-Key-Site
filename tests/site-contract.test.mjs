@@ -60,3 +60,12 @@ test("launcher presents five navigable faculty nodes and persistent dock", () =>
   assert.match(home, /class="faculty-dock"/);
   assert.match(home, /id="commons"/);
 });
+
+test("launcher provides reduced-motion-aware spatial feedback and active faculty state", () => {
+  assert.match(home, /prefers-reduced-motion: reduce/);
+  assert.match(home, /IntersectionObserver/);
+  assert.match(home, /setFaculty\(name\)/);
+  assert.match(home, /aria-current','location'/);
+  assert.match(home, /pointermove/);
+  assert.match(home, /data-active="true"/);
+});
