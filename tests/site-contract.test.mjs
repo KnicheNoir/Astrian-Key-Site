@@ -171,3 +171,21 @@ test("spatial workspace can be summoned and dismissed as an accessible local nav
   assert.match(home, /LOCAL NAVIGATION \/ NO ASSISTANT OR REMOTE SERVICE/);
   assert.match(home, /prefers-reduced-motion:reduce\)\{\.workspace-panel\{animation:none\}/);
 });
+
+
+test("homepage presents Omniapps as IDEAs with four distinct terms", () => {
+  assert.match(home, /Every Omniapp is an IDEA/);
+  for (const term of ["Ignorance", "Deprecation", "Elimination", "Applications"]) {
+    assert.ok(home.includes(term), "missing IDEA term: " + term);
+  }
+  assert.match(home, /id="ideas"/);
+  assert.equal((home.match(/class="idea-card"/g) ?? []).length, 4, "each IDEA term has its own card");
+});
+
+test("homepage presents the three muses as inspiration, not validated capability claims", () => {
+  for (const muse of ["I Am Omnipotent", "I Am Omniscient", "I Am Omnipresent"]) {
+    assert.ok(home.includes(muse), "missing architectural muse: " + muse);
+  }
+  assert.match(home, /These three muses record the inspirations and ambitions/);
+  assert.match(home, /not a prescribed runtime sequence/);
+});

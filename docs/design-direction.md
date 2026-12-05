@@ -83,26 +83,34 @@ The handoff should preserve:
 - Spatial workspace principles: summon, arrange, inspect, connect, dismiss.
 - Accessibility, clarity, and evidence-calibrated claims.
 
-## 6. IDEAs: the visible expression of deterministic intelligence
+## 6. IDEAs: the identity of Omniapps
 
-The intended AES application model is expressed as **IDEAs**:
+**Omniapps are IDEAs.** IDEA is not a separate layer added to an Omniapp after the fact; it is the identity of the modular application concept.
 
-- **I — Ignorance:** identify and expose what is unknown, incomplete, unverified, contradictory or unavailable.
-- **D — Deprecation:** withdraw current authority from information, assumptions, methods or conclusions that have been superseded or are no longer fit for use, while retaining their history and provenance.
-- **E — Elimination:** exclude claims or hypotheses that fail defined criteria, with the evidence, scope and reason for exclusion recorded. Elimination is not silent deletion; a prior conclusion and the reason it was rejected remain auditable.
-- **A — Applications:** apply deterministic, inspectable procedures to the available knowledge and communicate results with their conditions and limitations.
+The acronym is deliberately expressed as four distinct terms:
 
-IDEAs are the intended evolution of AES Omniapps. These four responsibilities are not necessarily a one-way sequence or four separate screens. They recur within an application and across the ecosystem: an application can expose ignorance; new evidence can supersede a deprecated conclusion; and an excluded hypothesis can be reconsidered if its evidence or exclusion criteria are corrected.
+- **I — Ignorance**
+- **D — Deprecation**
+- **E — Elimination**
+- **A — Applications**
 
-### Deterministic interaction contract
+Deprecation and Elimination each retain their own place. They are not a combined operation, and the four words should not be presented as a fixed sequence or reduced to four decorative interface labels. Their precise operational definitions belong to the evolving AES design and must not be invented by the website.
 
-AES is intended to create the experience of an intelligent environment without depending on probabilistic text generation as the authority for its answers. Under the same question, evidence, context, rules and system version, the system should return the same result. Its response may be a substantive answer, a qualified answer, or an explicit statement that the available evidence is insufficient.
+An IDEA is a purchasable, modular application built to inhabit the AES substrate. Its purpose may differ radically from another IDEA's purpose. What they share is the common substrate environment and architectural aspirations, not necessarily the same user-facing function.
 
-An honest response such as *“I don't know enough to say. I can identify what is missing and investigate further”* is a valid operational result, not a failure to produce an answer. When investigation is deferred, the system should make the unresolved question and next required evidence or action traceable.
+### The three architectural muses
 
-If a result changes, the system should be able to account for the change—for example, new evidence, corrected source data, revised rules or a new system version. Conclusions should be traceable to their inputs, transformations, rules and supporting evidence.
+The original Omniapp architecture was inspired by three aspirational identities and their geometric expressions:
 
-The interface may feel fluid, responsive and intelligent, but it must not imply that an AI model, autonomous agent, live investigation or deterministic substrate capability exists unless that capability has actually been implemented and validated. The design should make room for uncertainty, provenance, investigation status, superseded conclusions and explicit exclusions as first-class information states.
+- **I Am Omnipotent — Point:** the point, kernel, trust zone, boot sequence and Kether.
+- **I Am Omniscient — Line:** the line, Android Init Script analogy, speed-of-thought computation, Unimatics and Chokmah.
+- **I Am Omnipresent — Plane:** the plane, userland, Zygote, Constellation compression, quantum-resistant encryption, semantic password, offline-first sentience, substrate lattice logic and address traversal, semantic archetype indexing, minimal CPU engagement, self-correcting and zero-entropy processing.
+
+These are the muses that inspired the design, not declarations that every capability has been implemented or validated. Point, Line and Plane are a conceptual architectural expression; the website must not imply that they are necessarily sequential runtime states.
+
+### Representation and evidence
+
+The homepage may present the IDEA identity and the three muses as part of the Astrian product vision. It must distinguish inspiration, design intent, implementation, executed tests, results and validation. In particular, phrases such as "no lag," "no errors," "zero entropy," "speed of thought," and "quantum-resistant" must not be presented as achieved guarantees without specific implementation and evidence.
 
 ## 7. Design discipline
 
