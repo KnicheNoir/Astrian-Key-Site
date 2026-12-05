@@ -210,3 +210,24 @@ test("ERA inquiry prototype never represents local preparation as a live researc
   assert.match(home, /NOT_EXECUTED/);
   assert.match(home, /prepared locally/i);
 });
+
+
+test("ERA explains its non-AI computational proposition without claiming infallibility", () => {
+  assert.match(home, /Intelligent work\. Without a trained model/);
+  assert.match(home, /explicit rules, structured knowledge, deterministic procedures and evidence-bound state changes/);
+  assert.match(home, /Fewer opaque failure modes, not infallibility/);
+  assert.match(home, /deterministic software can still contain bugs, bad rules and incomplete knowledge/);
+  assert.match(home, /Machine learning is commonly classified within the broader field of AI/);
+});
+
+test("ERA method walkthrough is interactive but clearly not a live research run", () => {
+  for (const id of ["era-method", "eraMethodKicker", "eraMethodTitle", "eraMethodText", "eraMethodRecord"]) {
+    assert.ok(home.includes('id="' + id + '"'), "missing ERA method element: " + id);
+  }
+  for (const stage of ["Frame the question", "Register hypotheses", "Design discriminating tests", "Evaluate outcomes", "Publish the resolution"]) {
+    assert.ok(home.includes(stage), "missing ERA stage: " + stage);
+  }
+  assert.match(home, /ARCHITECTURE DEMONSTRATION · NOT A LIVE RESEARCH RUN/);
+  assert.match(home, /no hypothesis is being tested and no research result is being simulated/);
+  assert.match(home, /Interactive explanation of the intended ERA method/);
+});
