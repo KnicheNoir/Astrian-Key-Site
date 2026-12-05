@@ -310,6 +310,17 @@
     body[data-faculty="commons"] #participate .return-card{border-color:var(--faculty-edge);box-shadow:0 0 32px var(--faculty-wash)}
     @media(prefers-reduced-motion:reduce){body:before{transition:none}.topbar,.faculty-dock,.faculty-console{transition:none}}
 
+
+    /* Foundry evidence index controls: functional first, visual treatment intentionally restrained. */
+    .evidence-controls{margin:0 0 16px;padding:16px;border:1px solid var(--faculty-edge, var(--line));background:rgba(8,14,23,.34)}
+    .evidence-filter-label{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:12px}
+    .evidence-filter-label #evidenceCount{font: .57rem var(--mono);letter-spacing:.12em;color:var(--muted)}
+    .evidence-filters{display:flex;flex-wrap:wrap;gap:8px}
+    .evidence-filter{border:1px solid var(--line);background:transparent;color:var(--muted);padding:8px 11px;font: .62rem var(--mono);letter-spacing:.04em;cursor:pointer}
+    .evidence-filter[aria-pressed="true"]{border-color:var(--faculty-edge,var(--teal));color:var(--white);background:var(--faculty-wash,rgba(138,208,200,.07))}
+    .evidence-row[hidden]{display:none}
+    @media(max-width:560px){.evidence-controls{padding:12px}.evidence-filter{flex:1 1 calc(50% - 8px)}}
+
   </style>
 </head>
 <body>
@@ -457,11 +468,20 @@
           </div>
           <p class="hero-foot">RESEARCH STATUS IS VERSIONED · CLAIMS ARE BOUNDED BY EVIDENCE</p>
         </div>
-        <div class="evidence-list">
-          <div class="evidence-row"><div class="evidence-state">Implemented</div><div><h3>Evidence and workflow foundations</h3><p>AES v2.1.10 rc5 reference core, bounded ERA/Hemisync cycle protocol, append-only JSONL ledger, content-addressed artifact store and restart/reconciliation tests.</p></div></div>
+        <div class="evidence-controls" aria-label="Filter research records">
+          <div class="evidence-filter-label"><span class="eyebrow">Foundry / Evidence index</span><span id="evidenceCount" role="status" aria-live="polite">4 RECORDS</span></div>
+          <div class="evidence-filters" role="group" aria-label="Filter records by maturity">
+            <button type="button" class="evidence-filter" data-evidence-filter="all" aria-pressed="true">All records</button>
+            <button type="button" class="evidence-filter" data-evidence-filter="implemented" aria-pressed="false">Implemented</button>
+            <button type="button" class="evidence-filter" data-evidence-filter="pilot" aria-pressed="false">Research pilot</button>
+            <button type="button" class="evidence-filter" data-evidence-filter="target" aria-pressed="false">Design target</button>
+          </div>
+        </div>
+        <div class="evidence-list" id="evidenceRecords" aria-live="polite">
+          <div class="evidence-row" data-evidence-status="implemented"><div class="evidence-state">Implemented</div><div><h3>Evidence and workflow foundations</h3><p>AES v2.1.10 rc5 reference core, bounded ERA/Hemisync cycle protocol, append-only JSONL ledger, content-addressed artifact store and restart/reconciliation tests.</p></div></div>
           <div class="evidence-row"><div class="evidence-state">Implemented</div><div><h3>Semantic interoperability foundations</h3><p>CF-06 exact descriptor resolver, rational unit conversions, local Ed25519 publisher-attestation verifier and synthetic Omniapp fixtures.</p></div></div>
-          <div class="evidence-row"><div class="evidence-state pilot">Research pilot</div><div><h3>CF-07 research-cycle pilot</h3><p>Exact-oracle pilot and adversarial verifier challenge exercised. Autonomous model-driven discovery and production isolation are not implemented.</p></div></div>
-          <div class="evidence-row"><div class="evidence-state target">Design target</div><div><h3>Constellation cooperative fabric</h3><p>Distributed storage, consensus, production trust infrastructure and the full cooperative computation fabric remain future work.</p></div></div>
+          <div class="evidence-row" data-evidence-status="pilot"><div class="evidence-state pilot">Research pilot</div><div><h3>CF-07 research-cycle pilot</h3><p>Exact-oracle pilot and adversarial verifier challenge exercised. Autonomous model-driven discovery and production isolation are not implemented.</p></div></div>
+          <div class="evidence-row" data-evidence-status="target"><div class="evidence-state target">Design target</div><div><h3>Constellation cooperative fabric</h3><p>Distributed storage, consensus, production trust infrastructure and the full cooperative computation fabric remain future work.</p></div></div>
         </div>
       </div>
     </section>
@@ -630,6 +650,23 @@
       }
       tabs.forEach((tab,i)=>tab.addEventListener('click',()=>showStep(i)));
       next.addEventListener('click',()=>showStep(current===2?0:current+1));
+
+      // Foundry evidence index: filters the published record without changing its claims.
+      const evidenceFilters=[...document.querySelectorAll('[data-evidence-filter]')];
+      const evidenceRows=[...document.querySelectorAll('[data-evidence-status]')];
+      const evidenceCount=document.getElementById('evidenceCount');
+      function filterEvidence(status){
+        let shown=0;
+        evidenceRows.forEach(row=>{
+          const visible=status==='all'||row.dataset.evidenceStatus===status;
+          row.hidden=!visible;
+          if(visible)shown++;
+        });
+        evidenceFilters.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.evidenceFilter===status)));
+        if(evidenceCount)evidenceCount.textContent=shown+' OF '+evidenceRows.length+' RECORDS';
+      }
+      evidenceFilters.forEach(button=>button.addEventListener('click',()=>filterEvidence(button.dataset.evidenceFilter)));
+      filterEvidence('all');
       const soundButton=document.getElementById('soundToggle');
       let audio=null;
       soundButton.addEventListener('click',()=>{
