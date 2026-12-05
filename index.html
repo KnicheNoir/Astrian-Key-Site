@@ -508,6 +508,37 @@
     @media(max-width:390px){.idea-grid,.muse-grid{grid-template-columns:1fr}.idea-card{min-height:145px}}
 
 
+
+    /* ERA: explicit computational intelligence, not a generated-answer interface. */
+    .era-thesis{padding:84px 0;background:linear-gradient(180deg,#09131d,#0c1924);border-top:1px solid rgba(138,208,200,.14)}
+    .era-thesis-intro{max-width:820px;margin-bottom:32px}
+    .era-thesis-intro h2{font-size:clamp(2.2rem,4vw,3.8rem);max-width:760px}
+    .era-thesis-intro p{max-width:720px;color:var(--muted);line-height:1.85}
+    .era-contrast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .era-contrast article{padding:22px;border:1px solid rgba(138,208,200,.18);background:linear-gradient(155deg,rgba(23,43,57,.72),rgba(7,15,24,.86));min-height:205px}
+    .era-contrast small{font:.58rem var(--mono);letter-spacing:.13em;color:var(--teal);text-transform:uppercase}
+    .era-contrast h3{font:500 1.18rem var(--display);margin:13px 0 9px}
+    .era-contrast p{color:var(--muted);font-size:.78rem;line-height:1.75;margin:0}
+    .era-contrast .era-warning small{color:var(--gold)}
+    .era-method{margin-top:52px;border:1px solid rgba(138,208,200,.2);background:rgba(4,12,20,.58)}
+    .era-method-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 21px;border-bottom:1px solid var(--line)}
+    .era-method-head strong{font:.62rem var(--mono);letter-spacing:.12em;color:var(--teal)}
+    .era-method-head span{font:.56rem var(--mono);letter-spacing:.08em;color:var(--gold)}
+    .era-method-body{display:grid;grid-template-columns:.82fr 1.18fr;min-height:270px}
+    .era-method-steps{display:grid;align-content:start;border-right:1px solid var(--line)}
+    .era-method-step{display:flex;align-items:center;gap:13px;text-align:left;padding:16px 19px;background:transparent;border:0;border-bottom:1px solid rgba(196,216,224,.08);color:var(--muted);cursor:pointer;font:.7rem var(--mono);letter-spacing:.035em}
+    .era-method-step b{color:var(--dim);font-size:.58rem}
+    .era-method-step[aria-pressed="true"]{background:rgba(138,208,200,.08);color:var(--white);box-shadow:inset 2px 0 var(--teal)}
+    .era-method-step[aria-pressed="true"] b{color:var(--teal)}
+    .era-method-detail{padding:26px 30px}
+    .era-method-detail small{font:.57rem var(--mono);letter-spacing:.13em;color:var(--gold);text-transform:uppercase}
+    .era-method-detail h3{font:500 1.45rem var(--display);margin:12px 0}
+    .era-method-detail p{font-size:.82rem;color:var(--muted);line-height:1.8;max-width:650px}
+    .era-method-record{margin-top:18px;padding:13px 15px;border-left:2px solid var(--teal);background:rgba(138,208,200,.055);font:.67rem/1.7 var(--mono);color:#c5d4d8}
+    .era-method-foot{padding:13px 20px;border-top:1px solid var(--line);font-size:.66rem;color:var(--dim);line-height:1.6}
+    @media(max-width:850px){.era-contrast{grid-template-columns:1fr}.era-contrast article{min-height:auto}.era-method-body{grid-template-columns:1fr}.era-method-steps{grid-template-columns:repeat(2,minmax(0,1fr));border-right:0;border-bottom:1px solid var(--line)}.era-method-step{padding:13px}}
+    @media(max-width:600px){.era-thesis{padding:62px 0}.era-method-head{align-items:flex-start;flex-direction:column}.era-method-detail{padding:21px}.era-method-steps{grid-template-columns:1fr 1fr}.era-method-step{font-size:.6rem}}
+
     /* ERA public inquiry console: a truthful intake prototype, not a live research run. */
     .era-inquiry{position:relative;overflow:hidden;background:linear-gradient(145deg,#0b1722,#101f2c 58%,#0a131d);border-block:1px solid rgba(138,208,200,.18)}
     .era-inquiry:before{content:"";position:absolute;width:560px;height:560px;right:-260px;top:-260px;border:1px solid rgba(138,208,200,.12);border-radius:50%;box-shadow:0 0 0 45px rgba(138,208,200,.018),0 0 0 100px rgba(138,208,200,.012);pointer-events:none}
@@ -556,7 +587,7 @@
         <span><strong>ASTRIAN ECOSYSTEM</strong><small>Research · Systems · Engineering</small></span>
       </a>
       <nav class="navlinks" aria-label="Primary navigation">
-        <a href="#institute">Institute</a><a href="#experience">Observatory</a><a href="semantic-substrate.html">Substrate</a><a href="#research">Research</a><a href="#ask-era">Ask ERA</a><a href="#exchange">Exchange</a><a href="#commons">Commons</a>
+        <a href="#institute">Institute</a><a href="#experience">Observatory</a><a href="semantic-substrate.html">Substrate</a><a href="#research">Research</a><a href="#era-method">ERA Method</a><a href="#ask-era">Ask ERA</a><a href="#exchange">Exchange</a><a href="#commons">Commons</a>
         <a class="nav-cta" href="#participate">Enter the Commons</a>
         <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" title="Play a short optional sonic signature">SOUND OFF</button>
       </nav>
@@ -710,6 +741,53 @@
       </div>
     </section>
 
+
+
+    <section class="era-thesis" id="era-method">
+      <div class="wrap">
+        <div class="era-thesis-intro">
+          <div class="eyebrow">The Observatory / A different computational approach</div>
+          <h2>Intelligent work. Without a trained model.</h2>
+          <p>ERA is designed to perform work people increasingly associate with AI: investigate unfamiliar questions, form competing hypotheses, select tests, evaluate outcomes and refine a research record. Its intended mechanism is different: explicit rules, structured knowledge, deterministic procedures and evidence-bound state changes—not a generative model producing the conclusion.</p>
+        </div>
+        <div class="era-contrast">
+          <article>
+            <small>What may look familiar</small>
+            <h3>Capabilities, not conversation</h3>
+            <p>Question decomposition, hypothesis formation, experiment selection, counterexample search, result comparison and iterative refinement. The value is in the work performed and the record it leaves behind.</p>
+          </article>
+          <article>
+            <small>What is different</small>
+            <h3>Inspectable mechanisms</h3>
+            <p>Rules and procedures are explicit. Tests have declared criteria. Evidence is linked to findings. Identical inputs, rules and versions should produce reproducible outcomes. A changed conclusion must have a traceable reason.</p>
+          </article>
+          <article class="era-warning">
+            <small>What this does—and does not—promise</small>
+            <h3>Fewer opaque failure modes, not infallibility</h3>
+            <p>No generated answer is treated as evidence. But deterministic software can still contain bugs, bad rules and incomplete knowledge. ERA must expose those limits rather than claim immunity from error.</p>
+          </article>
+        </div>
+        <div class="era-method">
+          <div class="era-method-head"><strong>ERA / METHOD WALKTHROUGH</strong><span>ARCHITECTURE DEMONSTRATION · NOT A LIVE RESEARCH RUN</span></div>
+          <div class="era-method-body">
+            <div class="era-method-steps" role="group" aria-label="ERA method stages">
+              <button class="era-method-step" type="button" data-era-step="0" aria-pressed="true"><b>01</b> Frame the question</button>
+              <button class="era-method-step" type="button" data-era-step="1" aria-pressed="false"><b>02</b> Register hypotheses</button>
+              <button class="era-method-step" type="button" data-era-step="2" aria-pressed="false"><b>03</b> Design discriminating tests</button>
+              <button class="era-method-step" type="button" data-era-step="3" aria-pressed="false"><b>04</b> Evaluate outcomes</button>
+              <button class="era-method-step" type="button" data-era-step="4" aria-pressed="false"><b>05</b> Publish the resolution</button>
+            </div>
+            <div class="era-method-detail" aria-live="polite">
+              <small id="eraMethodKicker">STAGE 01 / FRAMING</small>
+              <h3 id="eraMethodTitle">Turn a question into claims that can be examined.</h3>
+              <p id="eraMethodText">For the Voynich example, ERA would separate the broad question from its assumptions: what is meant by “computational machine language,” which observable manuscript properties could support that interpretation, and what competing explanations must be considered?</p>
+              <div class="era-method-record" id="eraMethodRecord">RECORD: original question · definitions · scope · assumptions · unknowns</div>
+            </div>
+          </div>
+          <div class="era-method-foot">This walkthrough describes the intended ERA procedure. Selecting stages changes this explanatory view only; no hypothesis is being tested and no research result is being simulated. Live execution will require a connected, independently validated ERA engine.</div>
+        </div>
+      </div>
+    </section>
 
     <section class="era-inquiry" id="ask-era">
       <div class="wrap era-inquiry-grid">
@@ -1109,6 +1187,26 @@
       collectionFilters.forEach(button=>button.addEventListener('click',()=>filterCollections(button.dataset.collectionFilter)));
       filterCollections('all');
 
+
+
+      // Interactive explanation of the intended ERA method; it does not execute research.
+      const eraMethodSteps=[
+        {kicker:'STAGE 01 / FRAMING',title:'Turn a question into claims that can be examined.',text:'For the Voynich example, ERA would separate the broad question from its assumptions: what is meant by “computational machine language,” which observable manuscript properties could support that interpretation, and what competing explanations must be considered?',record:'RECORD: original question · definitions · scope · assumptions · unknowns'},
+        {kicker:'STAGE 02 / HYPOTHESES',title:'Keep competing explanations alive until evidence distinguishes them.',text:'A computational encoding is one hypothesis, not the default answer. Other possibilities might include natural language, constructed language, shorthand, encipherment, mixed systems, or non-linguistic notation. Each candidate needs explicit predictions.',record:'RECORD: hypothesis register · predictions · null explanations · dependencies'},
+        {kicker:'STAGE 03 / TEST DESIGN',title:'Choose tests that could separate the hypotheses.',text:'Tests might examine token distributions, positional constraints, repetition, sequence transitions, page-level variation and relationships between text and illustrations. Controls and falsification criteria must be specified before results are interpreted.',record:'RECORD: method · data · controls · baseline · acceptance and falsification criteria'},
+        {kicker:'STAGE 04 / EVALUATION',title:'Treat outcomes as evidence about a test—not automatic proof.',text:'A test can pass, fail, be inconclusive, be blocked or remain unexecuted. A failed test does not necessarily refute the hypothesis; a passing test does not prove it. The system must inspect assumptions, controls and alternative explanations.',record:'RECORD: execution status · observed result · deviations · counterexamples · review'},
+        {kicker:'STAGE 05 / RESOLUTION',title:'Publish what survived, what did not, and what remains unknown.',text:'A research-grade report may resolve some structural questions while leaving decipherment unresolved. It must identify exactly which claims are supported, refuted or unresolved, cite the evidence, preserve failed approaches and specify the next discriminating test.',record:'RECORD: supported claims · refuted claims · unresolved claims · provenance · limitations · next tests'}
+      ];
+      const eraMethodButtons=[...document.querySelectorAll('[data-era-step]')];
+      eraMethodButtons.forEach(button=>button.addEventListener('click',()=>{
+        const step=eraMethodSteps[Number(button.dataset.eraStep)];
+        if(!step)return;
+        eraMethodButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+        document.getElementById('eraMethodKicker').textContent=step.kicker;
+        document.getElementById('eraMethodTitle').textContent=step.title;
+        document.getElementById('eraMethodText').textContent=step.text;
+        document.getElementById('eraMethodRecord').textContent=step.record;
+      }));
 
       // ERA public inquiry intake prototype. This prepares a local brief; it does not execute or transmit research.
       const eraForm=document.getElementById('eraInquiryForm');
