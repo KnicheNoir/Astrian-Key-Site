@@ -18,7 +18,7 @@ The current homepage organizes the experience around five connected faculties, p
 
 The homepage also links to the **Semantic Substrate** explainer and its interactive 88-address explorer.
 
-The Observatory now includes an **ERA public inquiry-intake prototype**. Visitors can compose a difficult research question and prepare a structured local inquiry brief, including the question, domain, resolution criteria, supplied sources and required reporting boundaries. This is not a live ERA run: the static site does not submit the inquiry, retrieve evidence or execute research. The intended research-resolution model and its anti-fabrication rules are documented in [docs/design-direction.md](./docs/design-direction.md#8-era-as-the-public-research-resolution-engine).
+The Observatory now presents ERA as a **non-AI research engine concept**: it is designed to perform machine-intelligence-like research operations through explicit rules, structured knowledge, deterministic procedures and evidence-bound state changes rather than a trained generative model. An interactive method walkthrough explains the intended process; it is explicitly an architecture demonstration, not a live research run. an **ERA public inquiry-intake prototype**. Visitors can compose a difficult research question and prepare a structured local inquiry brief, including the question, domain, resolution criteria, supplied sources and required reporting boundaries. This is not a live ERA run: the static site does not submit the inquiry, retrieve evidence or execute research. The intended research-resolution model and its anti-fabrication rules are documented in [docs/design-direction.md](./docs/design-direction.md#8-era-as-the-public-research-resolution-engine).
 
 ### Semantic Substrate
 
