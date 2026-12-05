@@ -189,3 +189,24 @@ test("homepage presents the three muses as inspiration, not validated capability
   assert.match(home, /These three muses record the inspirations and ambitions/);
   assert.match(home, /not a prescribed runtime sequence/);
 });
+
+
+test("public ERA inquiry console accepts hard questions and prepares a transparent local brief", () => {
+  for (const id of ["ask-era", "eraInquiryForm", "eraQuestion", "eraDomain", "eraResolution", "eraSources", "eraInquiryOutput", "eraInquiryBrief", "eraCopyBrief"]) {
+    assert.ok(home.includes('id="' + id + '"'), "missing ERA inquiry control: " + id);
+  }
+  assert.match(home, /Bring ERA a hard question/);
+  assert.match(home, /Prepare research inquiry/);
+  assert.match(home, /Load example: Could the Voynich Manuscript encode a computational machine language/);
+  assert.match(home, /execution_status:'NOT_EXECUTED'/);
+  assert.match(home, /Do not convert an untested hypothesis into a finding/);
+  assert.match(home, /no research engine has run and no request has been sent to a server/i);
+  assert.match(home, /does not execute or transmit research/);
+});
+
+test("ERA inquiry prototype never represents local preparation as a live research run", () => {
+  assert.match(home, /LOCAL INTAKE PROTOTYPE/);
+  assert.match(home, /live ERA execution, evidence retrieval, test orchestration/i);
+  assert.match(home, /NOT_EXECUTED/);
+  assert.match(home, /prepared locally/i);
+});
