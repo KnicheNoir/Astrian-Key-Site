@@ -6,17 +6,17 @@ const home = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const substrate = readFileSync(new URL("../semantic-substrate.html", import.meta.url), "utf8");
 
 test("homepage presents the four institutional destinations", () => {
-  for (const name of ["The Institute", "The Observatory", "The Foundry", "The Exchange"]) {
+  for (const name of ["The Institute", "The Observatory", "The Foundry", "The Exchange", "The Commons"]) {
     assert.ok(home.includes(name), "missing destination: " + name);
   }
 });
 test("each destination has an accessible expandable menu", () => {
-  const ids = ["hub-institute", "hub-observatory", "hub-foundry", "hub-exchange"];
+  const ids = ["hub-institute", "hub-observatory", "hub-foundry", "hub-exchange", "hub-commons"];
   for (const id of ids) {
     assert.match(home, new RegExp('id="' + id + '"'));
     assert.match(home, new RegExp('aria-controls="' + id + '"'));
   }
-  assert.equal((home.match(/class="hub-toggle"/g) ?? []).length, 4);
+  assert.equal((home.match(/class="hub-toggle"/g) ?? []).length, 5);
   assert.match(home, /event\.key==='Escape'/);
 });
 test("homepage links directly to the semantic substrate experience", () => {
@@ -50,4 +50,13 @@ test("semantic substrate keeps design claims separate from implementation claims
   assert.match(substrate, /does not claim that the semantic substrate/);
   assert.match(substrate, /not finalized opcodes/);
   assert.match(substrate, /ERA, EIL, and EML retain their established/);
+});
+
+test("launcher presents five navigable faculty nodes and persistent dock", () => {
+  for (const label of ["INSTITUTE", "OBSERVATORY", "FOUNDRY", "EXCHANGE", "COMMONS"]) {
+    assert.ok(home.includes(label), "missing launcher faculty: " + label);
+  }
+  assert.match(home, /class="launch-orbit"/);
+  assert.match(home, /class="faculty-dock"/);
+  assert.match(home, /id="commons"/);
 });

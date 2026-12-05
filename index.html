@@ -214,6 +214,40 @@
     @media(max-width:390px){.hub-grid{grid-template-columns:1fr}.hub-card{min-height:240px}.hub-orbit{width:155px;height:155px}.hub-main{padding-top:45px}}
     @media(prefers-reduced-motion:reduce){.hub-card,.hub-orbit,.hub-toggle,.hub-fan{transition:none!important}}
 
+
+    /* Launcher-inspired spatial interface: five faculty nodes and a persistent dock */
+    .launch-orbit{position:relative;width:min(100%,510px);aspect-ratio:1;display:grid;place-items:center;isolation:isolate}
+    .launch-rings{position:absolute;inset:5%;border:1px solid rgba(138,208,200,.22);border-radius:50%;box-shadow:0 0 0 34px rgba(138,208,200,.025),0 0 0 78px rgba(138,208,200,.018),0 0 0 125px rgba(138,208,200,.012);animation:launch-turn 90s linear infinite}
+    .launch-rings span{position:absolute;inset:12%;border:1px dashed rgba(199,141,103,.35);border-radius:50%;transform:rotateX(64deg)}
+    .launch-rings span:nth-child(2){inset:0;transform:rotateY(66deg);border-style:solid;border-color:rgba(138,208,200,.18)}
+    .launch-rings span:nth-child(3){inset:24%;border-color:rgba(229,189,142,.32);transform:rotate(35deg)}
+    @keyframes launch-turn{to{transform:rotate(360deg)}}
+    .launch-core{position:absolute;z-index:2;width:27%;aspect-ratio:1;border:1px solid rgba(229,189,142,.7);background:radial-gradient(circle,rgba(229,189,142,.18),rgba(8,14,23,.94) 68%);box-shadow:0 0 55px rgba(138,208,200,.16),inset 0 0 35px rgba(229,189,142,.1);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+    .launch-sigil{font:2.5rem/1 Georgia,serif;color:var(--gold);text-shadow:0 0 24px rgba(229,189,142,.5)}
+    .launch-core small{font: .48rem var(--mono);letter-spacing:.13em;color:var(--teal)}
+    .launch-node{position:absolute;z-index:3;width:23%;aspect-ratio:1;border:1px solid rgba(138,208,200,.38);border-radius:50%;background:linear-gradient(145deg,rgba(22,43,58,.97),rgba(5,12,20,.97));box-shadow:0 12px 32px rgba(0,0,0,.35),inset 0 0 22px rgba(138,208,200,.06);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;transition:transform .35s,border-color .35s,box-shadow .35s,background .35s}
+    .launch-node span{font:2rem/1 Georgia,serif;color:var(--gold);text-shadow:0 0 22px rgba(229,189,142,.3)}
+    .launch-node small{font: .49rem var(--mono);letter-spacing:.11em;color:#b8c8ce}
+    .launch-node:hover,.launch-node:focus-visible{transform:scale(1.12);border-color:var(--gold);box-shadow:0 0 34px rgba(138,208,200,.2),0 16px 40px rgba(0,0,0,.45);background:linear-gradient(145deg,#203c4b,#0a1722)}
+    .node-institute{top:1%;left:39%}.node-observatory{right:1%;top:35%}.node-foundry{right:21%;bottom:2%}.node-exchange{left:12%;bottom:7%}.node-commons{left:0;top:27%}
+    .launch-orbit .art-caption{bottom:-1%;left:10%;right:10%}
+    .faculty-dock{position:fixed;z-index:40;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid rgba(138,208,200,.25);border-radius:22px;background:rgba(5,12,20,.78);backdrop-filter:blur(22px);box-shadow:0 15px 50px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.05)}
+    .faculty-dock a{width:54px;min-height:54px;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:var(--muted);transition:transform .22s,color .22s,background .22s}
+    .faculty-dock a span{font:1.25rem/1.1 Georgia,serif;color:var(--gold)}
+    .faculty-dock a small{font: .43rem var(--mono);letter-spacing:.04em}
+    .faculty-dock a:hover,.faculty-dock a:focus-visible{transform:translateY(-7px) scale(1.08);background:rgba(138,208,200,.1);color:var(--white)}
+    .faculty-dock a:hover span{color:var(--teal)}
+    .anchor-marker{display:block;position:relative;top:-100px;visibility:hidden}
+    .hub-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+    .hub-card{min-height:330px}
+    .commons-hub .hub-orbit{border-color:rgba(229,189,142,.35);transform:scale(.88);border-style:dotted}
+    .commons-hub .hub-orbit i{font-size:2.4rem}
+    .commons-hub .hub-orbit:before{transform:rotateX(48deg) rotate(30deg)}
+    @media(max-width:1100px){.hub-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:760px){.hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.launch-orbit{width:min(100%,410px);margin:auto}.launch-node{width:25%}.launch-node small{font-size:.42rem}.launch-core{width:29%}.faculty-dock{bottom:9px;gap:2px;padding:7px 8px;border-radius:19px}.faculty-dock a{width:49px;min-height:48px}.faculty-dock a small{font-size:.39rem}body{padding-bottom:82px}}
+    @media(max-width:420px){.hub-grid{grid-template-columns:1fr}.hub-card{min-height:240px}.launch-orbit{width:100%;}.launch-node{width:27%}.node-institute{top:0;left:36%}.node-observatory{right:0;top:34%}.node-foundry{right:17%;bottom:0}.node-exchange{left:10%;bottom:4%}.node-commons{left:0;top:28%}.faculty-dock a{width:43px}.faculty-dock a small{font-size:.36rem}}
+    @media(prefers-reduced-motion:reduce){.launch-rings{animation:none}.launch-node,.faculty-dock a{transition:none!important}}
+
   </style>
 </head>
 <body>
@@ -224,7 +258,7 @@
         <span><strong>ASTRIAN ECOSYSTEM</strong><small>Research · Systems · Engineering</small></span>
       </a>
       <nav class="navlinks" aria-label="Primary navigation">
-        <a href="#institute">Institute</a><a href="#experience">Observatory</a><a href="semantic-substrate.html">Substrate</a><a href="#research">Research</a><a href="#exchange">Exchange</a>
+        <a href="#institute">Institute</a><a href="#experience">Observatory</a><a href="semantic-substrate.html">Substrate</a><a href="#research">Research</a><a href="#exchange">Exchange</a><a href="#commons">Commons</a>
         <a class="nav-cta" href="#participate">Enter the Commons</a>
         <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" title="Play a short optional sonic signature">SOUND OFF</button>
       </nav>
@@ -246,9 +280,15 @@
         </div>
         <div class="hero-art" aria-label="Abstract orbital visualization of an interconnected system">
           <div class="art-grid"></div>
-          <div class="core-visual" aria-hidden="true">
-            <div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div><div class="ring r4"></div><div class="ring r5"></div>
-            <div class="core"></div><span class="orbit-node a"></span><span class="orbit-node b"></span><span class="orbit-node c"></span><span class="orbit-node d"></span>
+          <div class="launch-orbit" aria-label="Astrian faculty launcher">
+            <div class="launch-rings" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="launch-core" aria-hidden="true"><span class="launch-sigil">א</span><small>AES / ONE FABRIC</small></div>
+            <a class="launch-node node-institute" href="#institute" aria-label="Open the Institute"><span>א</span><small>INSTITUTE</small></a>
+            <a class="launch-node node-observatory" href="#experience" aria-label="Open the Observatory"><span>◉</span><small>OBSERVATORY</small></a>
+            <a class="launch-node node-foundry" href="https://github.com/KnicheNoir/Astrian-Ecosystem" target="_blank" rel="noopener noreferrer" aria-label="Open the Foundry engineering repository"><span>⌘</span><small>FOUNDRY</small></a>
+            <a class="launch-node node-exchange" href="#exchange" aria-label="Open the Exchange"><span>✳</span><small>EXCHANGE</small></a>
+            <a class="launch-node node-commons" href="#participate" aria-label="Open the Commons"><span>⌂</span><small>COMMONS</small></a>
+            <div class="art-caption"><span>01 / Shared substrate</span><span>Five faculties · One fabric</span></div>
           </div>
           <div class="art-caption"><span>01 / Shared substrate</span><span>Many instruments · One fabric</span></div>
         </div>
@@ -298,6 +338,13 @@
             <div class="hub-main"><h3>The Exchange</h3><p>Curated tools, instruments, books, and useful objects.</p></div>
             <nav class="hub-fan" id="hub-exchange" aria-label="Exchange destinations" hidden><a href="#exchange">Collections <span>↗</span></a><a href="#exchange">Compute & creation <span>↗</span></a><a href="#exchange">Signal & sound <span>↗</span></a></nav>
             <span class="hub-index">04</span>
+          </article>
+          <article class="hub-card commons-hub">
+            <div class="hub-orbit" aria-hidden="true"><i>⌂</i><b></b><b></b><b></b></div>
+            <div class="hub-top"><span class="dest-no">05 / THE COMMONS</span><button class="hub-toggle" type="button" aria-expanded="false" aria-controls="hub-commons" aria-label="Expand Commons destinations">＋</button></div>
+            <div class="hub-main"><h3>The Commons</h3><p>Shared knowledge, participation, and the public conversation.</p></div>
+            <nav class="hub-fan" id="hub-commons" aria-label="Commons destinations" hidden><a href="#participate">Participate <span>↗</span></a><a href="https://github.com/KnicheNoir/Astrian-Ecosystem" target="_blank" rel="noopener noreferrer">Open research record <span>↗</span></a><a href="#research">Research principles <span>↗</span></a></nav>
+            <span class="hub-index">05</span>
           </article>
         </div>
         <p class="hub-instruction"><span>＋</span> Open a destination to reveal its paths. Each instrument has its own place in the constellation.</p>
@@ -368,7 +415,7 @@
       </div>
     </section>
 
-    <section class="return-section" id="participate">
+    <section class="return-section" id="participate"><span id="commons" class="anchor-marker" aria-hidden="true"></span>
       <div class="wrap return-card">
         <div><div class="eyebrow">The Commons / Early participation</div><h2>Stay close to the work.</h2><p>Follow the research as it develops: new demonstrations, technical releases, research notes and opportunities to participate. A founding programme is being designed; benefits, pricing and participation terms will be published once they are formally defined.</p></div>
         <div class="return-actions">
@@ -378,6 +425,14 @@
       </div>
     </section>
   </main>
+
+  <nav class="faculty-dock" aria-label="Faculty quick navigation">
+    <a href="#institute" aria-label="Institute"><span>א</span><small>Institute</small></a>
+    <a href="#experience" aria-label="Observatory"><span>◉</span><small>Observatory</small></a>
+    <a href="https://github.com/KnicheNoir/Astrian-Ecosystem" target="_blank" rel="noopener noreferrer" aria-label="Foundry"><span>⌘</span><small>Foundry</small></a>
+    <a href="#exchange" aria-label="Exchange"><span>✳</span><small>Exchange</small></a>
+    <a href="#commons" aria-label="Commons"><span>⌂</span><small>Commons</small></a>
+  </nav>
 
   <footer>
     <div class="wrap footer-inner">
