@@ -248,6 +248,24 @@
     @media(max-width:420px){.hub-grid{grid-template-columns:1fr}.hub-card{min-height:240px}.launch-orbit{width:100%;}.launch-node{width:27%}.node-institute{top:0;left:36%}.node-observatory{right:0;top:34%}.node-foundry{right:17%;bottom:0}.node-exchange{left:10%;bottom:4%}.node-commons{left:0;top:28%}.faculty-dock a{width:43px}.faculty-dock a small{font-size:.36rem}}
     @media(prefers-reduced-motion:reduce){.launch-rings{animation:none}.launch-node,.faculty-dock a{transition:none!important}}
 
+
+    /* Second interaction pass: depth, pointer-responsive orbital field, and active faculty feedback */
+    .launch-orbit{--tilt-x:0deg;--tilt-y:0deg;--pointer-x:0px;--pointer-y:0px;transform:perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));transition:transform .28s ease-out;will-change:transform}
+    .launch-rings{transform:translate3d(var(--pointer-x),var(--pointer-y),0)}
+    .launch-node{transform:translateZ(0);transform-style:preserve-3d}
+    .launch-node:after{content:"";position:absolute;inset:7px;border:1px solid rgba(255,255,255,.07);border-radius:50%;pointer-events:none}
+    .launch-node[data-active="true"]{border-color:var(--gold);background:radial-gradient(circle at 35% 25%,rgba(138,208,200,.22),rgba(8,18,28,.98) 70%);box-shadow:0 0 0 5px rgba(229,189,142,.07),0 0 34px rgba(138,208,200,.22),inset 0 0 24px rgba(229,189,142,.1)}
+    .launch-node[data-active="true"] span{color:var(--teal)}
+    .faculty-dock a[aria-current="location"]{background:rgba(138,208,200,.12);color:var(--white);box-shadow:inset 0 0 0 1px rgba(138,208,200,.22)}
+    .faculty-dock a[aria-current="location"] span{color:var(--teal);text-shadow:0 0 16px rgba(138,208,200,.5)}
+    .faculty-dock a{position:relative}
+    .faculty-dock a:before{content:"";position:absolute;inset:-5px;border-radius:18px;background:radial-gradient(circle,rgba(138,208,200,.13),transparent 68%);opacity:0;transition:opacity .2s;pointer-events:none}
+    .faculty-dock a:hover:before,.faculty-dock a[aria-current="location"]:before{opacity:1}
+    .faculty-dock a:hover{transform:translateY(-9px) scale(1.13)}
+    .faculty-dock a:active{transform:translateY(-3px) scale(.97)}
+    @media(hover:none){.launch-orbit{transform:none!important;transition:none}.launch-rings{transform:none}}
+    @media(prefers-reduced-motion:reduce){.launch-orbit{transform:none!important;transition:none}.launch-rings{transform:none!important}}
+
   </style>
 </head>
 <body>
@@ -282,13 +300,12 @@
           <div class="art-grid"></div>
           <div class="launch-orbit" aria-label="Astrian faculty launcher">
             <div class="launch-rings" aria-hidden="true"><span></span><span></span><span></span></div>
-            <div class="launch-core" aria-hidden="true"><span class="launch-sigil">א</span><small>AES / ONE FABRIC</small></div>
-            <a class="launch-node node-institute" href="#institute" aria-label="Open the Institute"><span>א</span><small>INSTITUTE</small></a>
-            <a class="launch-node node-observatory" href="#experience" aria-label="Open the Observatory"><span>◉</span><small>OBSERVATORY</small></a>
-            <a class="launch-node node-foundry" href="https://github.com/KnicheNoir/Astrian-Ecosystem" target="_blank" rel="noopener noreferrer" aria-label="Open the Foundry engineering repository"><span>⌘</span><small>FOUNDRY</small></a>
-            <a class="launch-node node-exchange" href="#exchange" aria-label="Open the Exchange"><span>✳</span><small>EXCHANGE</small></a>
-            <a class="launch-node node-commons" href="#participate" aria-label="Open the Commons"><span>⌂</span><small>COMMONS</small></a>
-            <div class="art-caption"><span>01 / Shared substrate</span><span>Five faculties · One fabric</span></div>
+            <div class="launch-core" aria-hidden="true"><span class="launch-sigil">א</span><small id="facultyStatus" aria-live="polite">AES / ONE FABRIC</small></div>
+            <a class="launch-node node-institute" data-faculty="institute" href="#institute" aria-label="Open the Institute"><span>א</span><small>INSTITUTE</small></a>
+            <a class="launch-node node-observatory" data-faculty="observatory" href="#experience" aria-label="Open the Observatory"><span>◉</span><small>OBSERVATORY</small></a>
+            <a class="launch-node node-foundry" data-faculty="foundry" href="https://github.com/KnicheNoir/Astrian-Ecosystem" target="_blank" rel="noopener noreferrer" aria-label="Open the Foundry engineering repository"><span>⌘</span><small>FOUNDRY</small></a>
+            <a class="launch-node node-exchange" data-faculty="exchange" href="#exchange" aria-label="Open the Exchange"><span>✳</span><small>EXCHANGE</small></a>
+            <a class="launch-node node-commons" data-faculty="commons" href="#participate" aria-label="Open the Commons"><span>⌂</span><small>COMMONS</small></a>
           </div>
           <div class="art-caption"><span>01 / Shared substrate</span><span>Many instruments · One fabric</span></div>
         </div>
@@ -427,11 +444,11 @@
   </main>
 
   <nav class="faculty-dock" aria-label="Faculty quick navigation">
-    <a href="#institute" aria-label="Institute"><span>א</span><small>Institute</small></a>
-    <a href="#experience" aria-label="Observatory"><span>◉</span><small>Observatory</small></a>
-    <a href="https://github.com/KnicheNoir/Astrian-Ecosystem" target="_blank" rel="noopener noreferrer" aria-label="Foundry"><span>⌘</span><small>Foundry</small></a>
-    <a href="#exchange" aria-label="Exchange"><span>✳</span><small>Exchange</small></a>
-    <a href="#commons" aria-label="Commons"><span>⌂</span><small>Commons</small></a>
+    <a data-faculty="institute" href="#institute" aria-label="Institute"><span>א</span><small>Institute</small></a>
+    <a data-faculty="observatory" href="#experience" aria-label="Observatory"><span>◉</span><small>Observatory</small></a>
+    <a data-faculty="foundry" href="#research" aria-label="Foundry research record"><span>⌘</span><small>Foundry</small></a>
+    <a data-faculty="exchange" href="#exchange" aria-label="Exchange"><span>✳</span><small>Exchange</small></a>
+    <a data-faculty="commons" href="#commons" aria-label="Commons"><span>⌂</span><small>Commons</small></a>
   </nav>
 
   <footer>
@@ -443,6 +460,56 @@
 
   <script>
     (function(){
+
+
+      // Spatial launcher response. Motion is decorative; navigation remains ordinary links.
+      const orbit=document.querySelector('.launch-orbit');
+      const heroArt=document.querySelector('.hero-art');
+      const status=document.getElementById('facultyStatus');
+      const facultyNames={institute:'INSTITUTE',observatory:'OBSERVATORY',foundry:'FOUNDRY',exchange:'EXCHANGE',commons:'COMMONS'};
+      const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(orbit&&heroArt&&!reducedMotion&&window.matchMedia('(hover: hover) and (pointer: fine)').matches){
+        heroArt.addEventListener('pointermove',(event)=>{
+          const rect=orbit.getBoundingClientRect();
+          const x=(event.clientX-(rect.left+rect.width/2))/(rect.width/2);
+          const y=(event.clientY-(rect.top+rect.height/2))/(rect.height/2);
+          orbit.style.setProperty('--tilt-x',(-y*4).toFixed(2)+'deg');
+          orbit.style.setProperty('--tilt-y',(x*5).toFixed(2)+'deg');
+          orbit.style.setProperty('--pointer-x',(x*7).toFixed(1)+'px');
+          orbit.style.setProperty('--pointer-y',(y*7).toFixed(1)+'px');
+        });
+        heroArt.addEventListener('pointerleave',()=>{
+          orbit.style.setProperty('--tilt-x','0deg');orbit.style.setProperty('--tilt-y','0deg');
+          orbit.style.setProperty('--pointer-x','0px');orbit.style.setProperty('--pointer-y','0px');
+        });
+      }
+      const dockLinks=[...document.querySelectorAll('.faculty-dock [data-faculty]')];
+      const launchNodes=[...document.querySelectorAll('.launch-node[data-faculty]')];
+      function setFaculty(name){
+        dockLinks.forEach(link=>{if(link.dataset.faculty===name)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')});
+        launchNodes.forEach(link=>link.dataset.active=String(link.dataset.faculty===name));
+        if(status)status.textContent=name?facultyNames[name]:'AES / ONE FABRIC';
+      }
+      const facultySections=[
+        ['institute',document.getElementById('institute')],
+        ['observatory',document.getElementById('experience')],
+        ['foundry',document.getElementById('research')],
+        ['exchange',document.getElementById('exchange')],
+        ['commons',document.getElementById('participate')]
+      ].filter(([,section])=>section);
+      if('IntersectionObserver' in window){
+        const visible=new Map();
+        const observer=new IntersectionObserver(entries=>{
+          entries.forEach(entry=>visible.set(entry.target,entry.isIntersecting?entry.intersectionRatio:0));
+          let current=null,score=0;
+          facultySections.forEach(([name,section])=>{const ratio=visible.get(section)||0;if(ratio>score){score=ratio;current=name}});
+          if(current)setFaculty(current);
+        },{rootMargin:'-22% 0px -48% 0px',threshold:[0,.1,.25,.5,.75]});
+        facultySections.forEach(([,section])=>observer.observe(section));
+      }
+      dockLinks.forEach(link=>link.addEventListener('click',()=>setFaculty(link.dataset.faculty)));
+      launchNodes.forEach(link=>link.addEventListener('click',()=>setFaculty(link.dataset.faculty)));
+      setFaculty('institute');
 
       document.querySelectorAll('.hub-toggle').forEach((button)=>{
         button.addEventListener('click',()=>{
