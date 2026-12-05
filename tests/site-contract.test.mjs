@@ -158,3 +158,16 @@ test("spatial visual system defines dimensional surfaces and launcher dock behav
   assert.match(home, /prefers-reduced-motion:reduce/);
   assert.match(home, /backdrop-filter:blur/);
 });
+
+test("spatial workspace can be summoned and dismissed as an accessible local navigation panel", () => {
+  for (const id of ["workspacePanel", "workspaceTitle", "workspaceActive", "workspaceToggle", "workspaceClose"]) {
+    assert.match(home, new RegExp('id="' + id + '"'));
+  }
+  assert.match(home, /aria-controls="workspacePanel"/);
+  assert.match(home, /aria-expanded="false"/);
+  assert.match(home, /function setWorkspaceOpen\(open\)/);
+  assert.match(home, /event\.key==='Escape'&&workspacePanel/);
+  assert.match(home, /workspacePanel\.hidden=!open/);
+  assert.match(home, /LOCAL NAVIGATION \/ NO ASSISTANT OR REMOTE SERVICE/);
+  assert.match(home, /prefers-reduced-motion:reduce\)\{\.workspace-panel\{animation:none\}/);
+});
