@@ -206,7 +206,7 @@ test("public ERA inquiry console accepts hard questions and prepares a transpare
 
 test("ERA inquiry prototype never represents local preparation as a live research run", () => {
   assert.match(home, /LOCAL INTAKE PROTOTYPE/);
-  assert.match(home, /LIVE ERA EXECUTION, EVIDENCE RETRIEVAL, TEST ORCHESTRATION/);
+  assert.match(home, /live ERA execution, evidence retrieval, test orchestration/i);
   assert.match(home, /NOT_EXECUTED/);
   assert.match(home, /prepared locally/);
 });
