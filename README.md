@@ -4,16 +4,17 @@
 
 This repository contains the static website for Astrian: an institute-style environment for presenting the ecosystem's vision, research direction, semantic architecture, and developing applications. It is the website and presentation layer—not the AES runtime, a complete implementation of the proposed substrate, or proof that every described capability is operational.
 
-The design uses a dark architectural palette, orbital geometry, restrained copper and teal accents, and expandable destination navigation. The aim is to make a complex research ecosystem legible without turning the homepage into a technical manual.
+The design uses a dark architectural palette, orbital geometry, restrained copper and teal accents, launcher-inspired spatial navigation, expandable destination pathways, and a persistent five-faculty dock. The aim is to make a complex research ecosystem legible without turning the homepage into a technical manual.
 
 ## Explore the site
 
-The current homepage organizes the experience around four destinations:
+The current homepage organizes the experience around five connected faculties, presented through an orbital launcher, expandable destination pathways, and a persistent quick-navigation dock:
 
 - **The Institute** — the ecosystem's purpose, principles, and architectural orientation.
 - **The Observatory** — research, inquiry, evidence, and developing ideas.
 - **The Foundry** — applications, tools, demonstrations, and implementation work.
 - **The Exchange** — the product and participation-facing side of the ecosystem.
+- **The Commons** — shared knowledge, public engagement, and ways to participate.
 
 The homepage also links to the **Semantic Substrate** explainer and its interactive 88-address explorer.
 
