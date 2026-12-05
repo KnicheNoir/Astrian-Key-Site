@@ -103,3 +103,26 @@ test("Foundry evidence index filters implemented, pilot, and target records", ()
   assert.match(home, /evidenceCount/);
   assert.match(home, /row.hidden=!visible/);
 });
+
+test("Observatory exposes the five ERA instruments as a keyboard-operable cycle", () => {
+  for (const stage of ["Curiosity", "Skepticism", "Judgment", "Grounding", "Reflection"]) {
+    assert.ok(home.includes(stage), "missing ERA instrument: " + stage);
+  }
+  assert.equal((home.match(/class="demo-tab"/g) ?? []).length, 5);
+  assert.match(home, /INSTRUMENT 01 OF 05/);
+  assert.match(home, /event\.key==='ArrowRight'/);
+  assert.match(home, /Return to Curiosity/);
+  assert.match(home, /SIMULATED EXAMPLE/);
+});
+
+test("Commons provides four explicit local participation pathways without collecting data", () => {
+  for (const path of ["observe", "study", "build", "contribute"]) {
+    assert.ok(home.includes('data-path="' + path + '"'), "missing Commons pathway: " + path);
+  }
+  for (const id of ["commonsSelection", "commonsGuidanceTitle", "commonsGuidanceText", "commonsGuidanceLink"]) {
+    assert.match(home, new RegExp('id="' + id + '"'));
+  }
+  assert.match(home, /does not collect or submit data/);
+  assert.match(home, /No personal information is collected/);
+  assert.match(home, /function selectCommonsPath\(name\)/);
+});
