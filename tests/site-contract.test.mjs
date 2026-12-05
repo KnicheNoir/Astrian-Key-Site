@@ -69,3 +69,14 @@ test("launcher provides reduced-motion-aware spatial feedback and active faculty
   assert.match(home, /pointermove/);
   assert.match(home, /data-active="true"/);
 });
+
+test("orbital launcher includes a live faculty console with five bounded descriptions", () => {
+  for (const id of ["facultyCode", "facultyTitle", "facultyDescription"]) {
+    assert.match(home, new RegExp('id="' + id + '"'));
+  }
+  for (const name of ["The Institute", "The Observatory", "The Foundry", "The Exchange", "The Commons"]) {
+    assert.ok(home.includes(name), "missing faculty description: " + name);
+  }
+  assert.match(home, /aria-atomic="true"/);
+  assert.match(home, /facultyDetails/);
+});
