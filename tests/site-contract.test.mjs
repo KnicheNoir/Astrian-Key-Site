@@ -175,7 +175,7 @@ test("spatial workspace can be summoned and dismissed as an accessible local nav
 });
 
 
-test("homepage presents Omniapps as IDEAs with four distinct terms", () => {
+test("homepage presents IDEAs as modular applications with four distinct terms", () => {
   assert.match(home, /Every modular application is an IDEA/);
   for (const term of ["Ignorance", "Deprecation", "Elimination", "Applications"]) {
     assert.ok(home.includes(term), "missing IDEA term: " + term);
