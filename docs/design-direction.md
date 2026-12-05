@@ -187,3 +187,44 @@ A live service requires a separately implemented and secured backend for identit
 
 The future interface should make the inquiry and its evolving evidence record feel like a first-class spatial workspace: summon the question, inspect its claims, follow evidence and relationships, compare hypotheses, and return to unresolved branches without losing history. Its visual status indicators must reflect actual recorded states, not animation or simulated progress.
 
+## 9. ERA's non-AI computational intelligence proposition
+
+The public proposition is not that ERA is a chatbot with a different label, nor that it can answer questions more confidently than an AI model. The proposition is that ERA can perform demanding research activities commonly associated with machine intelligence—question decomposition, hypothesis management, test selection, counterexample evaluation, iterative refinement and research reporting—through an explicitly specified computational architecture that does not rely on a trained AI model to generate its conclusions.
+
+Use precise language. Machine learning is commonly classified within the broader field of AI; do not market ERA as "machine learning but not AI." The intended distinction is **machine-intelligence-like work through non-AI mechanisms**: deterministic rules, symbolic/structured representations, explicit procedures, bounded computation, evidence records and traceable state transitions. Whether the final implementation meets that description must be demonstrated by inspecting its dependencies and execution path, not by a slogan.
+
+### The demonstration must show operations, not a talking interface
+
+A visitor should be able to see the intended system behavior:
+- Turn a broad question into definitions, claims, assumptions and unknowns.
+- Maintain competing hypotheses rather than selecting the most attractive story.
+- Derive tests from explicit predictions and declared criteria.
+- Execute bounded tests and preserve their exact outcomes.
+- Use counterexamples and failed tests to revise or narrow the working state.
+- Distinguish test execution status from the epistemic disposition of a claim.
+- Produce a research record that shows what changed, why it changed, and what remains unresolved.
+
+The system's state refinement may resemble learning from the outside, but should not be described as statistical model training unless that is actually what the implementation does. A changed state must be attributable to new evidence, a specified rule, a test result, a policy decision or a version change. The prior state and transition must remain inspectable.
+
+### Why a non-AI mechanism matters
+
+The architecture is intended to reduce reliance on certain failure-prone mechanisms associated with generative systems: plausible text being mistaken for evidence, opaque learned parameters being treated as explanations, and unconstrained generation filling gaps in knowledge. It does not eliminate epistemic or software risk. Incorrect rules, flawed data, missing evidence, faulty code, biased assumptions and incomplete models can still produce incorrect results.
+
+The site must not claim that ERA is infallible, conscious, universally intelligent, or immune to the risks of AI. It may present a potential alternative path for some classes of research and decision support, where reproducibility, bounded operations, inspectability and human accountability are valuable. Any wider societal benefit is a proposition to examine, not a guaranteed outcome.
+
+### Public-facing language
+
+Preferred:
+- "Intelligent research behavior through explicit, inspectable computation."
+- "A research engine, not an answer generator."
+- "Machine-intelligence-like work without a trained generative model."
+- "Every conclusion must point to the evidence and procedure that support it."
+
+Avoid:
+- "AI without the downsides."
+- "No hallucinations," "no errors," or "guaranteed truth."
+- "Machine learning without AI."
+- Any claim of autonomous discovery, adaptive learning, or live execution that has not been implemented and tested.
+
+The interactive method walkthrough on the static site is an explanatory architecture demonstration only. It must remain visibly distinct from a live research run. The inquiry form prepares a local brief; it does not execute the ERA engine. The actual public demo milestone is reached only when a connected implementation can accept a question, execute declared tests, preserve artifacts and provenance, and return an independently inspectable resolution record.
+
