@@ -117,6 +117,12 @@ Keep these states distinct:
 
 Preserve failures, corrections, scope limits, and unresolved questions. Do not describe a proposed capability as operational, claim a test passed when it has not been run, or claim a performance advantage without comparative evidence.
 
+## Semantic Substrate experience
+
+The public `semantic-substrate.html` page presents the LiFE (Form–Essence) identity principle, the canonical 22 × 4 addressing structure, first-class relationships, inherited history, multimodal expression, and the distinction between design specification and implemented capability. Its interactive explorer exposes 88 letter/perspective addresses. The explorer presents the proposed addressing model; it is not a running AES semantic-substrate engine.
+
+The page's contract tests are maintained in `tests/test_semantic_substrate.py`. The existing Node.js site contract workflow also checks the semantic-substrate page and homepage integration.
+
 ## Contributing
 
 For changes to the public site:
