@@ -233,3 +233,60 @@ test("ERA method walkthrough is interactive but clearly not a live research run"
   assert.match(home, /no hypothesis is being tested and no research result is being simulated/);
   assert.match(home, /Interactive explanation of the intended ERA method/);
 });
+
+
+const statusSnapshot = JSON.parse(readFileSync(new URL("../research-status.json", import.meta.url), "utf8"));
+
+test("public research status is a dated static snapshot, not a live-service claim", () => {
+  assert.equal(statusSnapshot.schema, "aes.public-status-index/1");
+  assert.equal(statusSnapshot.snapshot_type, "STATIC");
+  assert.equal(statusSnapshot.freshness, "unknown");
+  assert.ok(Number.isFinite(Date.parse(statusSnapshot.generated_at)));
+  assert.match(statusSnapshot.refresh_policy, /Manual publication/);
+  assert.equal(statusSnapshot.source_repository, "KnicheNoir/Astrian-Key-Site");
+  assert.equal(statusSnapshot.items.length, 4);
+});
+
+test("each public status entry uses independent, recognized status dimensions", () => {
+  const allowed = {
+    implementation_state: ["not_implemented", "prototype", "implemented", "production"],
+    execution_state: ["not_run", "queued", "running", "completed", "failed", "unavailable"],
+    evidence_state: ["none", "captured", "reproduced", "reviewed", "verified"],
+    freshness: ["current", "stale", "unknown"]
+  };
+  for (const entry of statusSnapshot.items) {
+    assert.equal(entry.schema, "aes.public-status/1");
+    assert.equal(entry.status.publication_state, "public");
+    for (const [field, values] of Object.entries(allowed)) {
+      assert.ok(values.includes(entry.status[field]), "invalid " + field + " for " + entry.item.item_id);
+    }
+    assert.equal(entry.status.freshness, "unknown");
+    assert.ok(entry.limitations.length > 0);
+    assert.match(entry.source.public_ref, /^https:\/\//);
+  }
+});
+
+test("snapshot keeps absent live and visitor services explicitly unavailable", () => {
+  const live = statusSnapshot.items.find(entry => entry.item.item_id === "aes.shared-live-research-service");
+  const visitor = statusSnapshot.items.find(entry => entry.item.item_id === "aes.visitor-submission-service");
+  assert.ok(live);
+  assert.ok(visitor);
+  for (const entry of [live, visitor]) {
+    assert.equal(entry.status.implementation_state, "not_implemented");
+    assert.equal(entry.status.execution_state, "unavailable");
+    assert.equal(entry.status.evidence_state, "none");
+  }
+  assert.match(visitor.item.summary, /local JSON draft only/);
+});
+
+test("static research status panel loads an allowlisted JSON projection safely", () => {
+  for (const id of ["status-snapshot", "statusSnapshotKind", "statusSnapshotMeta", "researchStatusList"]) {
+    assert.ok(home.includes('id="' + id + '"'), "missing status panel element: " + id);
+  }
+  assert.match(home, /STATIC SNAPSHOT/);
+  assert.match(home, /does not query a live service/);
+  assert.match(home, /fetch\(new URL\('research-status\.json'/);
+  assert.match(home, /snapshot\.schema!=='aes\.public-status-index\/1'/);
+  assert.match(home, /detail\.textContent=/);
+  assert.doesNotMatch(home, /researchStatusList\.innerHTML/);
+});
