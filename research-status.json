@@ -1,0 +1,139 @@
+{
+  "schema": "aes.public-status-index/1",
+  "snapshot_type": "STATIC",
+  "generated_at": "2026-12-10T16:59:58.010Z",
+  "source_repository": "KnicheNoir/Astrian-Key-Site",
+  "source_revision": "bd7ba845eb4747b5ba40bb8442d3837f07387037",
+  "freshness": "unknown",
+  "refresh_policy": "Manual publication. No automatic polling or production status API is connected.",
+  "items": [
+    {
+      "schema": "aes.public-status/1",
+      "projection_version": 1,
+      "item": {
+        "item_id": "aes.public-research-interface",
+        "slug": "public-research-interface",
+        "title": "Public research interface",
+        "kind": "demonstration",
+        "summary": "The public site presents AES information, interactive explainers, evidence filters, and browser-local inquiry preparation. The inquiry form does not execute ERA research or transmit the prepared draft.",
+        "lifecycle": "active",
+        "public_urls": [
+          "https://knichenoir.github.io/Astrian-Key-Site/#research"
+        ]
+      },
+      "status": {
+        "publication_state": "public",
+        "implementation_state": "implemented",
+        "execution_state": "not_run",
+        "evidence_state": "captured",
+        "freshness": "unknown",
+        "observed_at": "2026-12-10T16:59:58.010Z",
+        "source_updated_at": "2026-12-06T13:27:57Z"
+      },
+      "source": {
+        "public_ref": "https://github.com/KnicheNoir/Astrian-Key-Site/commit/bd7ba845eb4747b5ba40bb8442d3837f07387037",
+        "revision": "bd7ba845eb4747b5ba40bb8442d3837f07387037"
+      },
+      "limitations": [
+        "Static site content; no automatic status refresh.",
+        "Browser-local inquiry preparation only; no server-side research execution."
+      ]
+    },
+    {
+      "schema": "aes.public-status/1",
+      "projection_version": 1,
+      "item": {
+        "item_id": "aes.shared-live-research-service",
+        "slug": "shared-live-research-service",
+        "title": "Shared live research service",
+        "kind": "research_area",
+        "summary": "A production status API, shared service database, external-feed ingestion service, and backend job monitor are not currently connected to the public site.",
+        "lifecycle": "active",
+        "public_urls": [
+          "https://knichenoir.github.io/Astrian-Key-Site/#research"
+        ]
+      },
+      "status": {
+        "publication_state": "public",
+        "implementation_state": "not_implemented",
+        "execution_state": "unavailable",
+        "evidence_state": "none",
+        "freshness": "unknown",
+        "observed_at": "2026-12-10T16:59:58.010Z",
+        "source_updated_at": "2026-12-06T13:27:57Z"
+      },
+      "source": {
+        "public_ref": "https://github.com/KnicheNoir/Astrian-Key-Site/commit/bd7ba845eb4747b5ba40bb8442d3837f07387037",
+        "revision": "bd7ba845eb4747b5ba40bb8442d3837f07387037"
+      },
+      "limitations": [
+        "No production read API or shared live-state backend is claimed.",
+        "This record is a static publication and must not be interpreted as a live service."
+      ]
+    },
+    {
+      "schema": "aes.public-status/1",
+      "projection_version": 1,
+      "item": {
+        "item_id": "aes.visitor-submission-service",
+        "slug": "visitor-submission-service",
+        "title": "Visitor submissions and bounded execution",
+        "kind": "research_area",
+        "summary": "The public ERA inquiry interface prepares a local JSON draft only. There is no server-side visitor submission endpoint or isolated bounded execution service connected.",
+        "lifecycle": "active",
+        "public_urls": [
+          "https://knichenoir.github.io/Astrian-Key-Site/#research"
+        ]
+      },
+      "status": {
+        "publication_state": "public",
+        "implementation_state": "not_implemented",
+        "execution_state": "unavailable",
+        "evidence_state": "none",
+        "freshness": "unknown",
+        "observed_at": "2026-12-10T16:59:58.010Z",
+        "source_updated_at": "2026-12-06T13:27:57Z"
+      },
+      "source": {
+        "public_ref": "https://github.com/KnicheNoir/Astrian-Key-Site/commit/bd7ba845eb4747b5ba40bb8442d3837f07387037",
+        "revision": "bd7ba845eb4747b5ba40bb8442d3837f07387037"
+      },
+      "limitations": [
+        "Prepared local inquiry drafts are not transmitted or executed.",
+        "Arbitrary visitor code is not accepted and visitor workloads do not run on Termux."
+      ]
+    },
+    {
+      "schema": "aes.public-status/1",
+      "projection_version": 1,
+      "item": {
+        "item_id": "aes.termux-operator-verification",
+        "slug": "termux-operator-verification",
+        "title": "Termux operator verification",
+        "kind": "demonstration",
+        "summary": "A guarded operator verification script is prepared in the canonical engineering repository. An execution report from the actual Android Termux device has not yet been recorded.",
+        "lifecycle": "active",
+        "public_urls": [
+          "https://knichenoir.github.io/Astrian-Key-Site/#research"
+        ]
+      },
+      "status": {
+        "publication_state": "public",
+        "implementation_state": "prototype",
+        "execution_state": "not_run",
+        "evidence_state": "captured",
+        "freshness": "unknown",
+        "observed_at": "2026-12-10T16:59:58.010Z",
+        "source_updated_at": "2026-12-06T13:27:57Z"
+      },
+      "source": {
+        "public_ref": "https://github.com/KnicheNoir/Astrian-Key-Site/commit/bd7ba845eb4747b5ba40bb8442d3837f07387037",
+        "revision": "bd7ba845eb4747b5ba40bb8442d3837f07387037"
+      },
+      "limitations": [
+        "Device inventory and test results remain pending actual execution on the operator's Termux installation.",
+        "This operator-only workflow is not a public visitor execution target."
+      ]
+    }
+  ]
+}
