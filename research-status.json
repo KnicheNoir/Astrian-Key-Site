@@ -1,7 +1,7 @@
 {
   "schema": "aes.public-status-index/1",
   "snapshot_type": "STATIC",
-  "generated_at": "2026-12-10T16:59:58.010Z",
+  "generated_at": "2026-12-10T22:19:50Z",
   "source_repository": "KnicheNoir/Astrian-Key-Site",
   "source_revision": "bd7ba845eb4747b5ba40bb8442d3837f07387037",
   "freshness": "unknown",
@@ -111,7 +111,7 @@
         "slug": "termux-operator-verification",
         "title": "Termux operator verification",
         "kind": "demonstration",
-        "summary": "A guarded operator verification script is prepared in the canonical engineering repository. An execution report from the actual Android Termux device has not yet been recorded.",
+        "summary": "The guarded operator verification workflow is implemented in the canonical engineering repository and has passed all four declared check groups on the operator's Android/Termux device for commit 949064f99317b614ff9b96df80ab658fb129fc8d. The result is an operator-reported device execution; the raw local log is not publicly published.",
         "lifecycle": "active",
         "public_urls": [
           "https://knichenoir.github.io/Astrian-Key-Site/#research"
@@ -119,20 +119,21 @@
       },
       "status": {
         "publication_state": "public",
-        "implementation_state": "prototype",
-        "execution_state": "not_run",
+        "implementation_state": "implemented",
+        "execution_state": "completed",
         "evidence_state": "captured",
         "freshness": "unknown",
-        "observed_at": "2026-12-10T16:59:58.010Z",
+        "observed_at": "2026-12-10T22:19:50Z",
         "source_updated_at": "2026-12-06T13:27:57Z"
       },
       "source": {
-        "public_ref": "https://github.com/KnicheNoir/Astrian-Key-Site/commit/bd7ba845eb4747b5ba40bb8442d3837f07387037",
-        "revision": "bd7ba845eb4747b5ba40bb8442d3837f07387037"
+        "public_ref": "https://github.com/KnicheNoir/Astrian-Ecosystem/commit/4a3b290990b819aded845a60dfe533b69d5545e0",
+        "revision": "4a3b290990b819aded845a60dfe533b69d5545e0"
       },
       "limitations": [
-        "Device inventory and test results remain pending actual execution on the operator's Termux installation.",
-        "This operator-only workflow is not a public visitor execution target."
+        "The recorded result is an operator-reported summary; the raw device log remains local and has not been independently inspected.",
+        "This operator-only workflow is not a public visitor execution target.",
+        "The status snapshot is static and manually published; freshness is not automatically monitored."
       ]
     }
   ]
