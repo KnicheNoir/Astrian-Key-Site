@@ -577,6 +577,30 @@
     @media(max-width:600px){.era-form{padding:17px}.era-form-row{grid-template-columns:1fr;gap:0}.era-console-head{align-items:flex-start;flex-direction:column}.era-output{margin:0 17px 17px}.era-boundary{margin-inline:17px}.era-principles{grid-template-columns:1fr}}
     @media(prefers-reduced-motion:reduce){.era-submit{transition:none}}
 
+  
+    /* Public research status snapshot: static, provenance-labelled, and intentionally non-live. */
+    .status-atlas{margin-top:34px;padding:24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(17,34,48,.82),rgba(6,15,25,.92));box-shadow:var(--depth-shadow),var(--surface-glint)}
+    .status-atlas-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+    .status-atlas-head h3{font:500 clamp(1.35rem,2.6vw,2rem)/1.2 var(--display);letter-spacing:-.045em;margin:9px 0}
+    .status-atlas-head p{max-width:66ch;color:var(--muted);font-size:.78rem;line-height:1.7;margin:0}
+    .status-snapshot-meta{display:flex;flex-direction:column;align-items:flex-end;gap:12px;min-width:170px}
+    .status-snapshot-label{font:.58rem var(--mono);letter-spacing:.12em;color:var(--gold);border:1px solid rgba(229,189,142,.35);padding:7px 9px}
+    .status-snapshot-meta a{font:.6rem var(--mono);letter-spacing:.05em;color:var(--teal);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px}
+    .status-snapshot-stamp{font:.58rem var(--mono);letter-spacing:.045em;color:var(--dim);margin:18px 0 14px}
+    .status-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+    .status-card{min-width:0;padding:17px;border:1px solid var(--line);background:rgba(255,255,255,.018)}
+    .status-card h4{font:600 .95rem var(--display);margin:0 0 7px;color:var(--white)}
+    .status-card>p{font-size:.76rem;line-height:1.7;color:var(--muted);margin:0 0 14px}
+    .status-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .status-facts div{padding:8px 9px;border:1px solid rgba(196,216,224,.09);min-width:0}
+    .status-facts span{display:block;font:.52rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+    .status-facts strong{display:block;font:.63rem var(--mono);overflow-wrap:anywhere;color:#d5e0e2;font-weight:500}
+    .status-card ul{margin:12px 0 0;padding-left:17px;color:var(--dim);font-size:.68rem;line-height:1.65}
+    .status-atlas-note{margin:15px 0 0;color:var(--dim);font-size:.66rem;line-height:1.65}
+    .status-grid a{color:var(--teal);font:.58rem var(--mono);text-decoration:none;overflow-wrap:anywhere}
+    @media(max-width:700px){.status-atlas{padding:17px}.status-atlas-head{flex-direction:column}.status-snapshot-meta{align-items:flex-start}.status-grid{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){.status-atlas *{scroll-behavior:auto}}
+
   </style>
 </head>
 <body>
@@ -875,6 +899,25 @@
           <div class="evidence-row" data-evidence-status="pilot"><div class="evidence-state pilot">Research pilot</div><div><h3>CF-07 research-cycle pilot</h3><p>Exact-oracle pilot and adversarial verifier challenge exercised. Autonomous model-driven discovery and production isolation are not implemented.</p></div></div>
           <div class="evidence-row" data-evidence-status="target"><div class="evidence-state target">Design target</div><div><h3>Constellation cooperative fabric</h3><p>Distributed storage, consensus, production trust infrastructure and the full cooperative computation fabric remain future work.</p></div></div>
         </div>
+        <section class="status-atlas" id="status-snapshot" aria-labelledby="statusAtlasTitle">
+          <div class="status-atlas-head">
+            <div>
+              <div class="eyebrow">Operating record / Public status</div>
+              <h3 id="statusAtlasTitle">What is available, and what is not.</h3>
+              <p>This is a published snapshot of the public-facing research environment. It does not query a live service. Execution, evidence, implementation, and freshness are reported separately.</p>
+            </div>
+            <div class="status-snapshot-meta">
+              <span class="status-snapshot-label" id="statusSnapshotKind">STATIC SNAPSHOT</span>
+              <a href="research-status.json">Open structured record ↗</a>
+            </div>
+          </div>
+          <p class="status-snapshot-stamp" id="statusSnapshotMeta">Loading the published status record…</p>
+          <div class="status-grid" id="researchStatusList" aria-live="polite" aria-busy="true">
+            <p>Loading published status entries. The structured record is also available through the JSON link.</p>
+          </div>
+          <p class="status-atlas-note">Static publication only. No automatic polling, public research execution, or visitor submission service is implied. A missing or stale record is not treated as current.</p>
+          <noscript><p class="status-atlas-note">JavaScript is disabled. Open the structured JSON record to inspect the published status entries.</p></noscript>
+        </section>
       </div>
     </section>
 
@@ -1170,6 +1213,82 @@
       }
       evidenceFilters.forEach(button=>button.addEventListener('click',()=>filterEvidence(button.dataset.evidenceFilter)));
       filterEvidence('all');
+
+      // Static public research status snapshot. It never invokes research execution.
+      const researchStatusList=document.getElementById('researchStatusList');
+      const researchStatusMeta=document.getElementById('statusSnapshotMeta');
+      const researchStatusKind=document.getElementById('statusSnapshotKind');
+      async function loadResearchStatusSnapshot(){
+        if(!researchStatusList)return;
+        try{
+          const response=await fetch(new URL('research-status.json',document.baseURI),{cache:'no-store',credentials:'same-origin'});
+          if(!response.ok)throw new Error('HTTP '+response.status);
+          const snapshot=await response.json();
+          if(snapshot.schema!=='aes.public-status-index/1'||snapshot.snapshot_type!=='STATIC'||!Array.isArray(snapshot.items)){
+            throw new Error('Unsupported public status snapshot');
+          }
+          researchStatusList.replaceChildren();
+          snapshot.items.forEach(entry=>{
+            if(!entry||entry.schema!=='aes.public-status/1'||!entry.item||!entry.status)return;
+            const card=document.createElement('article');
+            card.className='status-card';
+            const title=document.createElement('h4');
+            title.textContent=entry.item.title||'Untitled status record';
+            const summary=document.createElement('p');
+            summary.textContent=entry.item.summary||'No summary supplied.';
+            const facts=document.createElement('div');
+            facts.className='status-facts';
+            [
+              ['Implementation',entry.status.implementation_state],
+              ['Execution',entry.status.execution_state],
+              ['Evidence',entry.status.evidence_state],
+              ['Freshness',entry.status.freshness]
+            ].forEach(([label,value])=>{
+              const cell=document.createElement('div');
+              const term=document.createElement('span');
+              term.textContent=label;
+              const detail=document.createElement('strong');
+              detail.textContent=String(value||'unknown').replaceAll('_',' ').toUpperCase();
+              cell.append(term,detail);
+              facts.append(cell);
+            });
+            card.append(title,summary,facts);
+            if(Array.isArray(entry.limitations)&&entry.limitations.length){
+              const list=document.createElement('ul');
+              entry.limitations.forEach(note=>{
+                const li=document.createElement('li');
+                li.textContent=String(note);
+                list.append(li);
+              });
+              card.append(list);
+            }
+            if(entry.source&&entry.source.public_ref){
+              const link=document.createElement('a');
+              link.href=entry.source.public_ref;
+              link.target='_blank';
+              link.rel='noopener noreferrer';
+              link.textContent='Inspect public source ↗';
+              card.append(link);
+            }
+            researchStatusList.append(card);
+          });
+          if(!researchStatusList.children.length)throw new Error('No valid public status entries');
+          const generated=new Date(snapshot.generated_at);
+          const stamp=Number.isNaN(generated.getTime())?'unknown date':generated.toISOString();
+          researchStatusMeta.textContent='Snapshot generated '+stamp+' · Freshness: '+String(snapshot.freshness||'unknown').toUpperCase()+' · '+String(snapshot.refresh_policy||'Manual publication');
+          researchStatusKind.textContent='STATIC SNAPSHOT';
+          researchStatusList.setAttribute('aria-busy','false');
+        }catch(error){
+          researchStatusList.replaceChildren();
+          const fallback=document.createElement('p');
+          fallback.textContent='The status snapshot could not be loaded. This does not imply that the underlying services are available. Open the structured JSON record directly to inspect it.';
+          researchStatusList.append(fallback);
+          researchStatusMeta.textContent='Status snapshot unavailable in this page view.';
+          researchStatusList.setAttribute('aria-busy','false');
+        }
+      }
+      loadResearchStatusSnapshot();
+
       // Exchange collection browser: filters editorial categories, not product availability.
       const collectionFilters=[...document.querySelectorAll('[data-collection-filter]')];
       const collectionCards=[...document.querySelectorAll('[data-collection]')];

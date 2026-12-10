@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - "index.html"
+      - "research-status.json"
       - "semantic-substrate.html"
       - "tests/**"
       - ".github/workflows/site-contract.yml"
