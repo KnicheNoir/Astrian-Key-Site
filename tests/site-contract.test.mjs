@@ -244,7 +244,7 @@ test("public research status is a dated static snapshot, not a live-service clai
   assert.ok(Number.isFinite(Date.parse(statusSnapshot.generated_at)));
   assert.match(statusSnapshot.refresh_policy, /Manual publication/);
   assert.equal(statusSnapshot.source_repository, "KnicheNoir/Astrian-Key-Site");
-  assert.equal(statusSnapshot.items.length, 4);
+  assert.equal(statusSnapshot.items.length, 5);
 });
 
 test("each public status entry uses independent, recognized status dimensions", () => {
@@ -289,4 +289,19 @@ test("static research status panel loads an allowlisted JSON projection safely",
   assert.match(home, /snapshot\.schema!=='aes\.public-status-index\/1'/);
   assert.match(home, /detail\.textContent=/);
   assert.doesNotMatch(home, /researchStatusList\.innerHTML/);
+});
+
+
+test("Hemisync bridge local rerun is represented as a bounded public prototype", () => {
+  const entry = statusSnapshot.items.find(item => item.item.item_id === "aes.hemisync-bridge-local-verification");
+  assert.ok(entry);
+  assert.equal(entry.status.implementation_state, "prototype");
+  assert.equal(entry.status.execution_state, "completed");
+  assert.equal(entry.status.evidence_state, "captured");
+  assert.equal(entry.status.freshness, "unknown");
+  assert.match(entry.item.summary, /39\/39 core tests/);
+  assert.match(entry.item.summary, /12\/12 bridge tests/);
+  assert.ok(entry.limitations.some(note => /not a GitHub Actions CI result/.test(note)));
+  assert.ok(entry.limitations.some(note => /private canonical repository/.test(note)));
+  assert.match(entry.source.public_ref, /^https:\/\//);
 });
