@@ -244,7 +244,7 @@ test("public research status is a dated static snapshot, not a live-service clai
   assert.ok(Number.isFinite(Date.parse(statusSnapshot.generated_at)));
   assert.match(statusSnapshot.refresh_policy, /Manual publication/);
   assert.equal(statusSnapshot.source_repository, "KnicheNoir/Astrian-Key-Site");
-  assert.equal(statusSnapshot.items.length, 5);
+  assert.equal(statusSnapshot.items.length, 6);
 });
 
 test("each public status entry uses independent, recognized status dimensions", () => {
@@ -303,5 +303,19 @@ test("Hemisync bridge local rerun is represented as a bounded public prototype",
   assert.match(entry.item.summary, /12\/12 bridge tests/);
   assert.ok(entry.limitations.some(note => /not a GitHub Actions CI result/.test(note)));
   assert.ok(entry.limitations.some(note => /private canonical repository/.test(note)));
+  assert.match(entry.source.public_ref, /^https:\/\//);
+});
+
+
+test("Termux research portfolio summarizes selected evidence without implying every file is validated", () => {
+  const entry = statusSnapshot.items.find(item => item.item.item_id === "aes.termux-research-corpus");
+  assert.ok(entry);
+  assert.equal(entry.status.implementation_state, "implemented");
+  assert.equal(entry.status.execution_state, "completed");
+  assert.equal(entry.status.evidence_state, "captured");
+  assert.equal(entry.status.freshness, "unknown");
+  assert.match(entry.item.summary, /23 capability areas and 28 evidence entries/);
+  assert.ok(entry.limitations.some(note => /not yet individually reconciled/.test(note)));
+  assert.ok(entry.limitations.some(note => /not a full device image/.test(note)));
   assert.match(entry.source.public_ref, /^https:\/\//);
 });
