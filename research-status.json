@@ -1,9 +1,9 @@
 {
   "schema": "aes.public-status-index/1",
   "snapshot_type": "STATIC",
-  "generated_at": "2026-12-10T22:19:50Z",
+  "generated_at": "2026-12-11T20:40:43Z",
   "source_repository": "KnicheNoir/Astrian-Key-Site",
-  "source_revision": "bd7ba845eb4747b5ba40bb8442d3837f07387037",
+  "source_revision": "2fbb0cd73c4325d8951154419541527289c78b6d",
   "freshness": "unknown",
   "refresh_policy": "Manual publication. No automatic polling or production status API is connected.",
   "items": [
@@ -134,6 +134,74 @@
         "The recorded result is an operator-reported summary; the raw device log remains local and has not been independently inspected.",
         "This operator-only workflow is not a public visitor execution target.",
         "The status snapshot is static and manually published; freshness is not automatically monitored."
+      ]
+    },
+    {
+      "schema": "aes.public-status/1",
+      "projection_version": 1,
+      "item": {
+        "item_id": "aes.hemisync-bridge-local-verification",
+        "slug": "hemisync-bridge-local-verification",
+        "title": "Hemisync semantic bridge — local verification",
+        "kind": "demonstration",
+        "summary": "A recovered Hemisync bridge prototype and the AES v2.1.10-rc5 core were run locally on Node.js v22.16.0: 39/39 core tests and 12/12 bridge tests passed. The synthetic bridge suite exercises exact rational conversion, semantic descriptor resolution, schema evolution, authority/provenance, conflict handling, and null controls.",
+        "lifecycle": "active",
+        "public_urls": [
+          "https://astrianecosystem.com/observatory/research-atlas/"
+        ]
+      },
+      "status": {
+        "publication_state": "public",
+        "implementation_state": "prototype",
+        "execution_state": "completed",
+        "evidence_state": "captured",
+        "freshness": "unknown",
+        "observed_at": "2026-12-11T20:37:14Z",
+        "source_updated_at": "2026-12-11T20:37:14Z"
+      },
+      "source": {
+        "public_ref": "https://astrianecosystem.com/observatory/research-atlas/",
+        "revision": "a96ed8f01ccd3a6fd5fc6e3055f207de083407fbc"
+      },
+      "limitations": [
+        "Local Node.js run only; this record is not a GitHub Actions CI result or an independent third-party reproduction.",
+        "Tests use synthetic fixtures and do not establish production interoperability, security certification, or deployed multi-party operation.",
+        "The source implementation and test files remain in the private canonical repository pending review; no public source release is implied.",
+        "This is a manually published static snapshot; freshness is unknown and no live status API is connected."
+      ]
+    },
+    {
+      "schema": "aes.public-status/1",
+      "projection_version": 1,
+      "item": {
+        "item_id": "aes.termux-research-corpus",
+        "slug": "termux-research-corpus",
+        "title": "Termux research portfolio and verification archive",
+        "kind": "research_area",
+        "summary": "The Termux research workspace contains a broad set of factorization, wheel/sieve, hybrid-dispatch, exact-arithmetic, cache-integrity, topology/routing, prime-gap, Hebrew, BSD, and exploratory corpus experiments. The December 2026 evidence register reconciles 23 capability areas and 28 evidence entries. Selected archived results include a 25,000-case factor-output audit with zero recorded failures, a Gap Ruler cache audit (15/15 multi-target runs and 60/60 tested cross-target swaps rejected), and finite exact-arithmetic checks. Several other experiments produced null, negative, or slower-than-baseline results.",
+        "lifecycle": "active",
+        "public_urls": [
+          "https://astrianecosystem.com/observatory/research-atlas/"
+        ]
+      },
+      "status": {
+        "publication_state": "public",
+        "implementation_state": "implemented",
+        "execution_state": "completed",
+        "evidence_state": "captured",
+        "freshness": "unknown",
+        "observed_at": "2026-12-11T20:40:43Z",
+        "source_updated_at": "2026-12-11T20:40:43Z"
+      },
+      "source": {
+        "public_ref": "https://astrianecosystem.com/observatory/research-atlas/#termux-research",
+        "revision": "research-atlas-2026-12-11"
+      },
+      "limitations": [
+        "The reported results are bounded to their named corpora, configurations, environments, and controls; they are not general algorithmic performance claims.",
+        "Many files in the current Termux home directory have not yet been individually reconciled to source hashes, exact commands, outputs, and null controls.",
+        "The 7 December exported Termux corpus was selective, not a full device image; its manifest recorded 539 entries not sensitivity-scanned.",
+        "This status is a manually published static summary with unknown freshness, not a live Termux connection or remote execution service."
       ]
     }
   ]
