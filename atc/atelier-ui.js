@@ -1,0 +1,12 @@
+(function(){"use strict";
+const $=id=>document.getElementById(id);let audio=null,score=null,svg=null;
+function download(name,data,type){const u=URL.createObjectURL(new Blob([data],{type})),a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function compose(){const v=[...ATC.letters($("atelierText").value)].slice(0,120).map(c=>ATC.gematria(c));score=ATCAtelier.score(v,$("atelierMode").value,Number($("atelierTempo").value));svg=ATCAtelier.artwork(v);const blob=new Blob([svg],{type:"image/svg+xml"}),url=URL.createObjectURL(blob),img=$("atelierImage");if(img.dataset.url)URL.revokeObjectURL(img.dataset.url);img.dataset.url=url;img.src=url;$("atelierStatus").textContent=v.length+" letters · "+score.notes.length+" musical events · "+score.duration.toFixed(1)+" seconds. Original artistic mapping."}
+async function stop(){if(audio){const old=audio;audio=null;await old.close()}}
+$("atelierCompose").onclick=()=>{try{compose()}catch(e){$("atelierStatus").textContent=e.message}};
+$("atelierPlay").onclick=async()=>{try{await stop();compose();const ctx=new AudioContext();audio=ctx;await ctx.resume();const master=ctx.createGain(),lim=ctx.createDynamicsCompressor();master.gain.value=.65;master.connect(lim);lim.connect(ctx.destination);const base=ctx.currentTime+.08;for(const n of score.notes){const o=ctx.createOscillator(),amp=ctx.createGain(),t=base+n.t,end=t+n.d;o.type=n.voice==="pluck"?"triangle":n.voice==="air"?"sine":n.voice==="bass"?"triangle":"sine";o.frequency.setValueAtTime(n.hz,t);if(n.voice==="drum")o.frequency.exponentialRampToValueAtTime(n.hz*.48,end);amp.gain.setValueAtTime(.0001,t);amp.gain.exponentialRampToValueAtTime(n.gain,t+(n.voice==="air"?.12:.012));amp.gain.exponentialRampToValueAtTime(.0001,end);o.connect(amp);amp.connect(master);o.start(t);o.stop(end+.02)}setTimeout(()=>{if(audio===ctx)stop().catch(()=>{})},(score.duration+.2)*1000)}catch(e){$("atelierStatus").textContent=e.message}};
+$("atelierStop").onclick=()=>stop().catch(e=>{$("atelierStatus").textContent=e.message});
+$("atelierSVG").onclick=()=>{try{compose();download("astrian-art.svg",svg,"image/svg+xml")}catch(e){$("atelierStatus").textContent=e.message}};
+$("atelierScore").onclick=()=>{try{compose();download("astrian-score.json",JSON.stringify(score,null,2),"application/json")}catch(e){$("atelierStatus").textContent=e.message}};
+try{compose()}catch(e){$("atelierStatus").textContent=e.message}
+})();
