@@ -1,5 +1,6 @@
 (function(g){"use strict";
 const briefs=[
+{id:"reserve",name:"Architect’s Reserve — Compact Deck",w:7,h:5,budget:17,minimum:13,source:"Genesis 6:14–16 (inspiration only)"},
 {id:"apprentice",name:"The First Workshop",w:6,h:4,budget:14,minimum:8,source:"Genesis 6:14–16 (inspiration only)"},
 {id:"artisan",name:"The Provisioner's Deck",w:8,h:5,budget:22,minimum:14,source:"Genesis 6:21 (inspiration only)"},
 {id:"master",name:"The Master Builder",w:10,h:6,budget:34,minimum:22,source:"Genesis 6:14–16 (inspiration only)"}
