@@ -1,0 +1,58 @@
+[
+  {
+    "book": "Obad",
+    "verses": 21,
+    "letters": 1119,
+    "source": "17496d001587f142484239a7337380c68a30e77e",
+    "derived": "fb421a46bcf19f7213e92caf777bdd2c721e9556",
+    "pass": true
+  },
+  {
+    "book": "Prov",
+    "verses": 915,
+    "letters": 26507,
+    "source": "c999b67fd1b44bb9474ee9a2b2d66c2453ffdd90",
+    "derived": "fd11b3fd2a487f7f90f27ffab82c24b3cbc3b010",
+    "pass": true
+  },
+  {
+    "book": "Ps",
+    "verses": 2527,
+    "letters": 78833,
+    "source": "5ab5d784cfbc879daac0587ceb350da3690526f6",
+    "derived": "e89896d3405a21fe2f9ed01efae1afde843e20f1",
+    "pass": true
+  },
+  {
+    "book": "Ruth",
+    "verses": 85,
+    "letters": 4947,
+    "source": "1f4a59a804900a13ace95054f60f854f15a53bb1",
+    "derived": "2d73aba45a8ac47cbb0117f10b6d8453a7d6fc5e",
+    "pass": true
+  },
+  {
+    "book": "Song",
+    "verses": 117,
+    "letters": 5151,
+    "source": "1feee17dd05ab7e51e5f6b684d092ef70e9aa0bc",
+    "derived": "2136e54120b2e20628a47280343b39681dc22558",
+    "pass": true
+  },
+  {
+    "book": "Zech",
+    "verses": 211,
+    "letters": 12432,
+    "source": "d2b0328e0611559396df3c1acbe9d8abe7238199",
+    "derived": "f355c1e7b5257db3e7d943aba8e79a7d53a9f29d",
+    "pass": true
+  },
+  {
+    "book": "Zeph",
+    "verses": 53,
+    "letters": 2996,
+    "source": "db77292abc38d6c4655c892f080246883b8180a3",
+    "derived": "bc614ed7523f0c577fe97b1b4403e182d2d1d3e0",
+    "pass": true
+  }
+]
