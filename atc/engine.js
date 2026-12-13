@@ -5,15 +5,34 @@ function intersections(rows,queries){
  const totals=new Map(rows.map(([id,words])=>[id,gematria(words.map(w=>w[0]).join(""))]));
  const occupants=new Map(), traversals=[];
  queries.forEach((q,qi)=>{
-  const hits=search(rows,q.target,q.step);
-  traversals.push({query:qi,target:q.target,step:q.step,hitCount:hits.length});
+  const hits=q.offsets!==undefined?searchPath(rows,q.target,q.offsets):search(rows,q.target,q.step);
+  traversals.push({query:qi,target:q.target,step:q.step,offsets:q.offsets,hitCount:hits.length});
   hits.forEach((hit,hi)=>hit.forEach((x,ordinal)=>{
    const key=x.verse+":"+x.letter;
    if(!occupants.has(key))occupants.set(key,{...x,verseGematria:totals.get(x.verse),members:[]});
-   occupants.get(key).members.push({query:qi,hit:hi,ordinal:ordinal+1,step:q.step});
+   occupants.get(key).members.push({query:qi,hit:hi,ordinal:ordinal+1,step:q.step,offset:x.offset});
   }));
  });
  return {schema:"atc.intersections/0.1",traversals,intersections:[...occupants.values()].filter(x=>new Set(x.members.map(m=>m.query)).size>=2)};
 }
 g.ATC.intersections=intersections;
+
+// Explicit ordered offsets are a mechanism, not a canonical traversal law.
+// Offset zero anchors the first occupant; revisits and reversals are preserved.
+function searchPath(rows,target,offsets){
+ if(!target||letters(target)!==target||!Array.isArray(offsets)||offsets.length!==target.length||offsets[0]!==0||!offsets.every(Number.isSafeInteger))throw Error("Supply one integer offset per Hebrew letter, starting at zero.");
+ const a=stream(rows),hits=[];
+ for(let i=0;i<a.length;i++){
+  if(a[i].c!==target[0])continue;
+  const book=a[i].verse.split(".")[0],path=[];
+  for(let j=0;j<offsets.length;j++){
+   const k=i+offsets[j],x=a[k];
+   if(!Number.isSafeInteger(k)||!x||x.verse.split(".")[0]!==book||x.c!==target[j])break;
+   path.push({...x,offset:offsets[j],ordinal:j+1});
+  }
+  if(path.length===target.length)hits.push(path);
+ }
+ return hits;
+}
+g.ATC.searchPath=searchPath;
 if(typeof module!=="undefined")module.exports=g.ATC})(globalThis);
