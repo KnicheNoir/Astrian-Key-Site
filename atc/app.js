@@ -5,11 +5,12 @@ $("compare").onclick=()=>{
  try{
  if(loading||!rows.length)throw Error("Load a passage first.");
  const queries=[{target:ATC.letters($("target").value),step:Number($("stride").value)},{target:ATC.letters($("targetB").value),step:Number($("strideB").value)}];
+ ["offsetA","offsetB"].forEach((id,i)=>{const raw=$(id).value.trim();if(raw){const parts=raw.split(",").map(s=>s.trim());if(parts.some(s=>!/^[-+]?\d+$/.test(s)))throw Error("Offsets must be comma-separated integers.");queries[i].offsets=parts.map(Number);delete queries[i].step;}});
  const result=ATC.intersections(rows,queries);
  relationshipRecord={...result,sources,selection:rows.map(r=>r[0])};
  $("relationStatus").textContent=result.intersections.length+" shared textual occupants. Showing up to 250; export includes all.";
  for(const x of result.intersections.slice(0,250)){
- const p=el("p");p.append(el("mark",x.c),el("span"," "+x.verse+" · letter "+x.letter+" · word "+x.word+" · whole verse gematria "+x.verseGematria+" · lexical "+x.lemma+" · morphology "+x.morph+" · "+x.members.map(m=>"Traversal "+(m.query+1)+", match "+(m.hit+1)+", ordinal "+m.ordinal).join("; ")));$("relationHits").append(p);
+ const p=el("p");p.append(el("mark",x.c),el("span"," "+x.verse+" · letter "+x.letter+" · word "+x.word+" · whole verse gematria "+x.verseGematria+" · lexical "+x.lemma+" · morphology "+x.morph+" · "+x.members.map(m=>"Traversal "+(m.query+1)+", match "+(m.hit+1)+", ordinal "+m.ordinal+(m.offset===undefined?"":" · offset "+m.offset)).join("; ")));$("relationHits").append(p);
  }
  $("exportRelations").disabled=false;
  }catch(e){$("relationStatus").textContent=e.message}
