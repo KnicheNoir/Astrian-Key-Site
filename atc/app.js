@@ -28,3 +28,22 @@ function artNotes(){if(!rows.length||loading)throw Error("Load a passage first."
 $("stopArt").onclick=()=>{if(artAudio){artAudio.close();artAudio=null}$("artStatus").textContent="Stopped."};
 $("playArt").onclick=async()=>{try{const notes=artNotes();if(artAudio)await artAudio.close();const ctx=new AudioContext();artAudio=ctx;await ctx.resume();const start=ctx.currentTime+.05;notes.forEach((hz,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=start+i*.18;o.frequency.value=hz;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.065,t+.025);g.gain.linearRampToValueAtTime(0,t+.16);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.17)});$("artStatus").textContent="Artistic mapping of "+rows[0][0]+"; "+notes.length+" notes."}catch(e){$("artStatus").textContent=e.message}};
 $("drawArt").onclick=()=>{try{const notes=artNotes().slice(0,12),c=$("artCanvas"),ctx=c.getContext("2d"),im=ctx.createImageData(c.width,c.height);for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){let v=0;notes.forEach((hz,i)=>{const k=hz/220,theta=i*2.39996;v+=Math.cos(k*((x-c.width/2)*Math.cos(theta)+(y-c.height/2)*Math.sin(theta))*.09)});const z=Math.round(255*Math.abs(v/notes.length)),p=(y*c.width+x)*4;im.data[p]=z;im.data[p+1]=Math.round(z*.8);im.data[p+2]=Math.round(35+z*.5);im.data[p+3]=255}ctx.putImageData(im,0,0);$("artStatus").textContent="Synthetic interference for "+rows[0][0]+"; first "+notes.length+" pitches."}catch(e){$("artStatus").textContent=e.message}};
+
+let constellation=null;
+function showConstellation(){
+ $("constClaims").replaceChildren();$("constExport").disabled=true;
+ if(!constellation)return;
+ const n=ATCExchange.neighborhood(constellation,$("constEntity").value);
+ if(!n.entity)return;
+ const labels=new Map(constellation.entities.map(e=>[e.id,e.label]));
+ $("constClaims").append(el("h3",n.entity.label));
+ for(const c of n.claims){
+ const value=c.object.kind==="entity"?labels.get(c.object.value):String(c.object.value);
+ const p=el("p",labels.get(c.subject)+" — "+c.predicate+" — "+value+(c.object.unit?" "+c.object.unit:"")+" · "+c.modality+" · "+c.status);
+ p.append(el("small"," | Source: "+c.source.reference));$("constClaims").append(p);
+ }
+ $("constExport").disabled=false;
+}
+$("constFile").onchange=async()=>{constellation=null;$("constEntity").replaceChildren();showConstellation();try{const f=$("constFile").files[0];if(!f)return;if(f.size>5000000)throw Error("Import exceeds 5 MB.");constellation=ATCExchange.validate(JSON.parse(await f.text()));for(const e of constellation.entities){const o=el("option",e.label);o.value=e.id;$("constEntity").append(o)}$("constStatus").textContent=constellation.entities.length+" entities; "+constellation.claims.length+" claims. Imported, not independently verified.";showConstellation()}catch(e){$("constStatus").textContent=e.message}};
+$("constEntity").onchange=showConstellation;
+$("constExport").onclick=()=>{if(!constellation)return;const evidence=ATCExchange.evidence(constellation,$("constEntity").value,[record,relationshipRecord,lexicalRecord].filter(Boolean).map(observation=>({association:"user-selected investigation context; relevance not established",observation})));const u=URL.createObjectURL(new Blob([JSON.stringify(evidence,null,2)],{type:"application/json"}));const a=el("a");a.href=u;a.download="atc-constellation-evidence.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
