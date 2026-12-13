@@ -1,0 +1,13 @@
+const assert=require("node:assert/strict"),a=require("./engine.js");
+const rows=[["Gen.1.1",[["אבגדהוזחט","x","y"]]],["Exod.1.1",[["אבגדהוזחט","x","y"]]]];
+const g=(t,p,w=3)=>a.gridPaths(rows,t,p,w);
+assert.equal(g("אבג",[[0,0],[0,1],[0,2]]).length,2);
+assert.equal(g("אדז",[[0,0],[1,0],[2,0]]).length,2);
+assert.equal(g("אהט",[[0,0],[1,1],[2,2]]).length,2);
+assert.equal(g("או",[[0,0],[1,2]]).length,2);
+assert.equal(g("גד",[[0,0],[0,1]]).length,0);
+assert.equal(g("טא",[[0,0],[1,-2]]).length,0);
+assert.equal(g("אהא",[[0,0],[1,1],[0,0]]).length,2);
+assert.equal(a.intersections(rows,[{target:"אהט",coordinates:[[0,0],[1,1],[2,2]],width:3},{target:"דהו",step:1}]).intersections.length,2);
+assert.equal(g("אהט",[[0,0],[1,1],[2,2]],4).length,0);
+console.log("9 topology assertions passed");
