@@ -1,0 +1,6 @@
+(function(g){"use strict";
+const catalog=[{id:"architect-brief",label:"Architect's Reserve",cost:100,brief:"reserve"}];
+function reconstruct(events,W){if(!Array.isArray(events)||events.length>100)throw Error("Invalid demo ledger");let balance=0,earned=[],unlocked=[];for(const e of events){if(e.type==="earn"){if(e.brief!=="apprentice"||earned.includes(e.brief))throw Error("Award already claimed or unavailable");const s=W.replay(e.brief,e.actions);const a=W.inspect(s);if(!a.complete||a.cost>12)throw Error("Meet all five constraints using at most 12 materials");earned.push(e.brief);balance+=100}else if(e.type==="redeem"){const p=catalog.find(x=>x.id===e.id);if(!p||unlocked.includes(e.id)||balance<p.cost)throw Error("Redemption unavailable");balance-=p.cost;unlocked.push(e.id)}else throw Error("Unknown event")}return {balance,earned,unlocked}}
+function append(events,event,W){const next=[...events,event];reconstruct(next,W);return next}
+g.ATCKnowledge={catalog,reconstruct,append};if(typeof module!=="undefined")module.exports=g.ATCKnowledge;
+})(globalThis);
