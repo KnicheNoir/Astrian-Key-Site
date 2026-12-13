@@ -1,0 +1,130 @@
+[
+  {
+    "book": "Hag",
+    "verses": 38,
+    "letters": 2336,
+    "source": "f2334fa92e2229a8da8b68d3386335e9836a18ac",
+    "derived": "545124df5cc5574459e10485c096946707c2bee8",
+    "pass": true
+  },
+  {
+    "book": "Hos",
+    "verses": 197,
+    "letters": 9385,
+    "source": "4e737ff7ae7bdf9f21a9c85eaa6e023005ed51cd",
+    "derived": "ba68d865a47fbffd9ad9bb62d1032906b927422e",
+    "pass": true
+  },
+  {
+    "book": "Isa",
+    "verses": 1291,
+    "letters": 66888,
+    "source": "b64ca328892a998d0540b5a6bf89ac6a19b574b0",
+    "derived": "556f817314a45d32b15b628fbd4132bf3c60a32b",
+    "pass": true
+  },
+  {
+    "book": "Jer",
+    "verses": 1364,
+    "letters": 84912,
+    "source": "de440367b576a694094ab7c6e6a861481c8c7f0d",
+    "derived": "64788862626aa3f6fceff6f96137ce450e7c1e62",
+    "pass": true
+  },
+  {
+    "book": "Job",
+    "verses": 1070,
+    "letters": 31862,
+    "source": "7145ccffb4bfe624c428acc90ecf3adf58974eab",
+    "derived": "6d6fec95143998a3ebf2b18c65ff244ddd04dbe7",
+    "pass": true
+  },
+  {
+    "book": "Joel",
+    "verses": 73,
+    "letters": 3872,
+    "source": "d1a160746190931dccd91014499558fae735586a",
+    "derived": "35429e0eadc65cd3028f5eb867756b42f5ba8952",
+    "pass": true
+  },
+  {
+    "book": "Jonah",
+    "verses": 48,
+    "letters": 2700,
+    "source": "158c18ecbf3026fa845105d34b8766d89bcd039e",
+    "derived": "789c4a9f6698b7383048f6d8b2bbacbb4b57cc23",
+    "pass": true
+  },
+  {
+    "book": "Josh",
+    "verses": 658,
+    "letters": 39807,
+    "source": "8530c301a0211e8c7cb19ee868ca07bdac3aa2ab",
+    "derived": "e214c7efe156c8d88c97059b631c940c2c80bcde",
+    "pass": true
+  },
+  {
+    "book": "Judg",
+    "verses": 618,
+    "letters": 38944,
+    "source": "51062fc90a87e1cc2abedc78d8ec299cd154bbdf",
+    "derived": "a3ed8004135d46141dec188947a641c1933ddb72",
+    "pass": true
+  },
+  {
+    "book": "Lam",
+    "verses": 154,
+    "letters": 5980,
+    "source": "c971eb03fbe9562c19e206e013bf657cfba948e8",
+    "derived": "1f47f2dbda5ce331021846938587ad86948bbe4f",
+    "pass": true
+  },
+  {
+    "book": "Lev",
+    "verses": 859,
+    "letters": 44795,
+    "source": "71dca6003694912dd283b5d4f7e98d0790a123f6",
+    "derived": "5a2c1bce8b979289655447a1ae0b9c478020cddf",
+    "pass": true
+  },
+  {
+    "book": "Mal",
+    "verses": 55,
+    "letters": 3450,
+    "source": "cbc6a0ee566e2911b2c8c4a229d8ee4af82b587b",
+    "derived": "f12c6468999b7c18bc17c981f78f3a04cdb9d255",
+    "pass": true
+  },
+  {
+    "book": "Mic",
+    "verses": 105,
+    "letters": 5570,
+    "source": "91f1eb9525085bdf34d5554d93e38943ea350452",
+    "derived": "2a5ded4f58c6291b7dc0473c020bda64349b1d37",
+    "pass": true
+  },
+  {
+    "book": "Nah",
+    "verses": 47,
+    "letters": 2252,
+    "source": "dc0341e8b053449e92daae8197cd28240fd57d00",
+    "derived": "3d326752235ca31feaf41f83efcaa0b4f71558ba",
+    "pass": true
+  },
+  {
+    "book": "Neh",
+    "verses": 405,
+    "letters": 22513,
+    "source": "24319052ec0326b6ddaedb42f8607c2c21eb5b16",
+    "derived": "832eed14df7c8d2ac328359c1b337481829a4fcb",
+    "pass": true
+  },
+  {
+    "book": "Num",
+    "verses": 1289,
+    "letters": 63545,
+    "source": "15339e5a99c7900cf37810f8d6d7f18c59ad0aa0",
+    "derived": "5cf859fc2d0a0ee3c4a72fb8f479f5a9b7d6716d",
+    "pass": true
+  }
+]
