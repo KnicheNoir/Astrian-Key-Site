@@ -5,8 +5,8 @@ function intersections(rows,queries){
  const totals=new Map(rows.map(([id,words])=>[id,gematria(words.map(w=>w[0]).join(""))]));
  const occupants=new Map(), traversals=[];
  queries.forEach((q,qi)=>{
-  const hits=q.offsets!==undefined?searchPath(rows,q.target,q.offsets):search(rows,q.target,q.step);
-  traversals.push({query:qi,target:q.target,step:q.step,offsets:q.offsets,hitCount:hits.length});
+  const hits=q.coordinates!==undefined?gridPaths(rows,q.target,q.coordinates,q.width):q.offsets!==undefined?searchPath(rows,q.target,q.offsets):search(rows,q.target,q.step);
+  traversals.push({query:qi,target:q.target,step:q.step,offsets:q.offsets,coordinates:q.coordinates,width:q.width,hitCount:hits.length});
   hits.forEach((hit,hi)=>hit.forEach((x,ordinal)=>{
    const key=x.verse+":"+x.letter;
    if(!occupants.has(key))occupants.set(key,{...x,verseGematria:totals.get(x.verse),members:[]});
@@ -35,4 +35,24 @@ function searchPath(rows,target,offsets){
  return hits;
 }
 g.ATC.searchPath=searchPath;
+
+// Experimental topology projection: explicit row-major coordinates, no implicit wrap.
+// Not a recovered canonical ATC traversal law.
+function gridPaths(rows,target,coordinates,width){
+ if(!Number.isSafeInteger(width)||width<1||!target||letters(target)!==target||!Array.isArray(coordinates)||coordinates.length!==target.length||!coordinates.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isSafeInteger))||coordinates[0].some(x=>x!==0))throw Error("Invalid grid traversal specification.");
+ const books=new Map();for(const x of stream(rows)){const b=x.verse.split(".")[0];if(!books.has(b))books.set(b,[]);books.get(b).push(x)}
+ const hits=[];
+ for(const [book,a] of books)for(let i=0;i<a.length;i++){
+  if(a[i].c!==target[0])continue;
+  const origin=[Math.floor(i/width),i%width],path=[];
+  for(let j=0;j<coordinates.length;j++){
+   const [dr,dc]=coordinates[j],r=origin[0]+dr,c=origin[1]+dc,k=r*width+c;
+   if(r<0||c<0||c>=width||!Number.isSafeInteger(k)||!a[k]||a[k].c!==target[j])break;
+   path.push({...a[k],ordinal:j+1,coordinate:[r,c],origin,offset:k-i,book});
+  }
+  if(path.length===target.length)hits.push(path);
+ }
+ return hits;
+}
+g.ATC.gridPaths=gridPaths;
 if(typeof module!=="undefined")module.exports=g.ATC})(globalThis);
