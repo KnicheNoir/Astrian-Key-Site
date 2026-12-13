@@ -1,0 +1,50 @@
+{
+  "method": "Independent connector-side readback and reference-address verification; not execution of browser engine or Node test suite",
+  "results": [
+    {
+      "book": "Gen",
+      "verses": 1533,
+      "letters": 78069,
+      "recovered": "תורה",
+      "pass": true,
+      "source": "09ac9cab0a47c5fae8d747c2868f1cf50d6d1131",
+      "derived": "246cefd9e78399e2b78dc36ca4735d7320e89eaf"
+    },
+    {
+      "book": "Exod",
+      "verses": 1213,
+      "letters": 63531,
+      "recovered": "תורה",
+      "pass": true,
+      "source": "9397e001f25d14353793a3924d4e9c605cecfc6c",
+      "derived": "ca4f045db88bfb4e3eaf55fcabf9aa70b14424e1"
+    },
+    {
+      "book": "Lev",
+      "verses": 859,
+      "letters": 44795,
+      "recovered": "יהוה",
+      "pass": true,
+      "source": "71dca6003694912dd283b5d4f7e98d0790a123f6",
+      "derived": "5a2c1bce8b979289655447a1ae0b9c478020cddf"
+    },
+    {
+      "book": "Num",
+      "verses": 1289,
+      "letters": 63545,
+      "recovered": "תורה",
+      "pass": true,
+      "source": "15339e5a99c7900cf37810f8d6d7f18c59ad0aa0",
+      "derived": "5cf859fc2d0a0ee3c4a72fb8f479f5a9b7d6716d"
+    },
+    {
+      "book": "Deut",
+      "verses": 959,
+      "letters": 54910,
+      "recovered": "תורה",
+      "pass": true,
+      "source": "6966deedd88043fbef5a124d50e346711f652efa",
+      "derived": "747361f45b4780b14810544110c3bb6302008f26"
+    }
+  ]
+}
