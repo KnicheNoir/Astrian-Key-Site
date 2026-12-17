@@ -1,0 +1,175 @@
+{
+  "start": 10,
+  "end": 20,
+  "specs": [
+    [
+      "תורה",
+      50
+    ],
+    [
+      "תורה",
+      -50
+    ],
+    [
+      "אור",
+      1
+    ],
+    [
+      "אור",
+      -1
+    ]
+  ],
+  "records": [
+    {
+      "book": "Esth",
+      "blob": "982f49e0772367d8c80afe3dd639cf82cba8a6fa",
+      "verses": 167,
+      "chapters": 10,
+      "words": 3045,
+      "letters": 12112,
+      "gematria": 855527,
+      "els": [
+        0,
+        0,
+        1,
+        7
+      ]
+    },
+    {
+      "book": "Exod",
+      "blob": "ca4f045db88bfb4e3eaf55fcabf9aa70b14424e1",
+      "verses": 1213,
+      "chapters": 40,
+      "words": 16713,
+      "letters": 63531,
+      "gematria": 4639057,
+      "els": [
+        8,
+        1,
+        13,
+        53
+      ]
+    },
+    {
+      "book": "Ezek",
+      "blob": "61c884b26f28c0ecc83f6c462574b3e686770a1f",
+      "verses": 1273,
+      "chapters": 48,
+      "words": 18730,
+      "letters": 74499,
+      "gematria": 5105426,
+      "els": [
+        3,
+        2,
+        6,
+        45
+      ]
+    },
+    {
+      "book": "Ezra",
+      "blob": "b250c62de9201e7b163d97c25269ae8c9bfbf7a0",
+      "verses": 280,
+      "chapters": 10,
+      "words": 3754,
+      "letters": 15764,
+      "gematria": 985283,
+      "els": [
+        0,
+        1,
+        4,
+        3
+      ]
+    },
+    {
+      "book": "Gen",
+      "blob": "246cefd9e78399e2b78dc36ca4735d7320e89eaf",
+      "verses": 1533,
+      "chapters": 50,
+      "words": 20612,
+      "letters": 78069,
+      "gematria": 5106328,
+      "els": [
+        3,
+        3,
+        16,
+        65
+      ]
+    },
+    {
+      "book": "Hab",
+      "blob": "14ca0e707264a75816cdb3642a24fea46c7bbf26",
+      "verses": 56,
+      "chapters": 3,
+      "words": 671,
+      "letters": 2598,
+      "gematria": 162567,
+      "els": [
+        0,
+        0,
+        2,
+        2
+      ]
+    },
+    {
+      "book": "Hag",
+      "blob": "545124df5cc5574459e10485c096946707c2bee8",
+      "verses": 38,
+      "chapters": 2,
+      "words": 600,
+      "letters": 2336,
+      "gematria": 138554,
+      "els": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "book": "Hos",
+      "blob": "ba68d865a47fbffd9ad9bb62d1032906b927422e",
+      "verses": 197,
+      "chapters": 14,
+      "words": 2381,
+      "letters": 9385,
+      "gematria": 575360,
+      "els": [
+        0,
+        0,
+        3,
+        5
+      ]
+    },
+    {
+      "book": "Isa",
+      "blob": "556f817314a45d32b15b628fbd4132bf3c60a32b",
+      "verses": 1291,
+      "chapters": 66,
+      "words": 16932,
+      "letters": 66888,
+      "gematria": 4228821,
+      "els": [
+        0,
+        1,
+        46,
+        35
+      ]
+    },
+    {
+      "book": "Jer",
+      "blob": "64788862626aa3f6fceff6f96137ce450e7c1e62",
+      "verses": 1364,
+      "chapters": 52,
+      "words": 21836,
+      "letters": 84912,
+      "gematria": 5410434,
+      "els": [
+        2,
+        3,
+        15,
+        50
+      ]
+    }
+  ],
+  "failures": []
+}
