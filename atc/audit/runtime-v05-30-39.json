@@ -1,0 +1,160 @@
+{
+  "start": 30,
+  "end": 39,
+  "specs": [
+    [
+      "תורה",
+      50
+    ],
+    [
+      "תורה",
+      -50
+    ],
+    [
+      "אור",
+      1
+    ],
+    [
+      "אור",
+      -1
+    ]
+  ],
+  "records": [
+    {
+      "book": "Neh",
+      "blob": "832eed14df7c8d2ac328359c1b337481829a4fcb",
+      "verses": 405,
+      "chapters": 13,
+      "words": 5312,
+      "letters": 22513,
+      "gematria": 1411783,
+      "els": [
+        1,
+        0,
+        6,
+        7
+      ]
+    },
+    {
+      "book": "Num",
+      "blob": "5cf859fc2d0a0ee3c4a72fb8f479f5a9b7d6716d",
+      "verses": 1289,
+      "chapters": 36,
+      "words": 16413,
+      "letters": 63545,
+      "gematria": 4350383,
+      "els": [
+        3,
+        2,
+        10,
+        53
+      ]
+    },
+    {
+      "book": "Obad",
+      "blob": "fb421a46bcf19f7213e92caf777bdd2c721e9556",
+      "verses": 21,
+      "chapters": 1,
+      "words": 291,
+      "letters": 1119,
+      "gematria": 72792,
+      "els": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "book": "Prov",
+      "blob": "fd11b3fd2a487f7f90f27ffab82c24b3cbc3b010",
+      "verses": 915,
+      "chapters": 31,
+      "words": 6915,
+      "letters": 26507,
+      "gematria": 1866460,
+      "els": [
+        1,
+        0,
+        10,
+        8
+      ]
+    },
+    {
+      "book": "Ps",
+      "blob": "e89896d3405a21fe2f9ed01efae1afde843e20f1",
+      "verses": 2527,
+      "chapters": 150,
+      "words": 19587,
+      "letters": 78833,
+      "gematria": 4937962,
+      "els": [
+        0,
+        1,
+        28,
+        27
+      ]
+    },
+    {
+      "book": "Ruth",
+      "blob": "2d73aba45a8ac47cbb0117f10b6d8453a7d6fc5e",
+      "verses": 85,
+      "chapters": 4,
+      "words": 1294,
+      "letters": 4947,
+      "gematria": 364845,
+      "els": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "book": "Song",
+      "blob": "2136e54120b2e20628a47280343b39681dc22558",
+      "verses": 117,
+      "chapters": 8,
+      "words": 1251,
+      "letters": 5151,
+      "gematria": 354444,
+      "els": [
+        0,
+        0,
+        0,
+        6
+      ]
+    },
+    {
+      "book": "Zech",
+      "blob": "f355c1e7b5257db3e7d943aba8e79a7d53a9f29d",
+      "verses": 211,
+      "chapters": 14,
+      "words": 3128,
+      "letters": 12432,
+      "gematria": 753338,
+      "els": [
+        0,
+        0,
+        2,
+        10
+      ]
+    },
+    {
+      "book": "Zeph",
+      "blob": "bc614ed7523f0c577fe97b1b4403e182d2d1d3e0",
+      "verses": 53,
+      "chapters": 3,
+      "words": 767,
+      "letters": 2996,
+      "gematria": 183027,
+      "els": [
+        0,
+        0,
+        1,
+        0
+      ]
+    }
+  ],
+  "failures": []
+}
