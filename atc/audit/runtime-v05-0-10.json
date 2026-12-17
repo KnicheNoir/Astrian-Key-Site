@@ -1,0 +1,175 @@
+{
+  "start": 0,
+  "end": 10,
+  "specs": [
+    [
+      "תורה",
+      50
+    ],
+    [
+      "תורה",
+      -50
+    ],
+    [
+      "אור",
+      1
+    ],
+    [
+      "אור",
+      -1
+    ]
+  ],
+  "records": [
+    {
+      "book": "1Chr",
+      "blob": "3ee45caed1f3fd09aaf2f0411e7abc51a62df0c5",
+      "verses": 943,
+      "chapters": 29,
+      "words": 10747,
+      "letters": 44558,
+      "gematria": 2764738,
+      "els": [
+        0,
+        0,
+        9,
+        47
+      ]
+    },
+    {
+      "book": "1Kgs",
+      "blob": "a1062fa31e746f294d3c3fb1aec03d554fb434b4",
+      "verses": 817,
+      "chapters": 22,
+      "words": 13140,
+      "letters": 50623,
+      "gematria": 3359013,
+      "els": [
+        1,
+        0,
+        4,
+        33
+      ]
+    },
+    {
+      "book": "1Sam",
+      "blob": "4c1dcb0aeebcd1bd588cdcc13b51d615ef1561cc",
+      "verses": 811,
+      "chapters": 31,
+      "words": 13264,
+      "letters": 51354,
+      "gematria": 3196589,
+      "els": [
+        1,
+        2,
+        9,
+        32
+      ]
+    },
+    {
+      "book": "2Chr",
+      "blob": "c427b2af198830e7c994524863be716cc1e09bf6",
+      "verses": 822,
+      "chapters": 36,
+      "words": 13316,
+      "letters": 54920,
+      "gematria": 3436249,
+      "els": [
+        5,
+        1,
+        4,
+        36
+      ]
+    },
+    {
+      "book": "2Kgs",
+      "blob": "6c42e5ad3d197975f406d85e2f1429587ca3815f",
+      "verses": 719,
+      "chapters": 25,
+      "words": 12281,
+      "letters": 47837,
+      "gematria": 3095337,
+      "els": [
+        3,
+        2,
+        10,
+        43
+      ]
+    },
+    {
+      "book": "2Sam",
+      "blob": "a8038a052a8eb839b8098020c121f94de2ebbf92",
+      "verses": 695,
+      "chapters": 24,
+      "words": 11039,
+      "letters": 42178,
+      "gematria": 2563921,
+      "els": [
+        0,
+        1,
+        28,
+        33
+      ]
+    },
+    {
+      "book": "Amos",
+      "blob": "c7d651dc5c8f524778473ff437c5a1c2ce56ad6b",
+      "verses": 146,
+      "chapters": 9,
+      "words": 2042,
+      "letters": 8033,
+      "gematria": 516729,
+      "els": [
+        0,
+        0,
+        6,
+        5
+      ]
+    },
+    {
+      "book": "Dan",
+      "blob": "0e2f7d9287fdf0a33557f5eec8428082e2465f70",
+      "verses": 357,
+      "chapters": 12,
+      "words": 5919,
+      "letters": 24291,
+      "gematria": 1438998,
+      "els": [
+        0,
+        0,
+        6,
+        15
+      ]
+    },
+    {
+      "book": "Deut",
+      "blob": "747361f45b4780b14810544110c3bb6302008f26",
+      "verses": 959,
+      "chapters": 34,
+      "words": 14294,
+      "letters": 54910,
+      "gematria": 3777134,
+      "els": [
+        4,
+        4,
+        5,
+        31
+      ]
+    },
+    {
+      "book": "Eccl",
+      "blob": "7b7dcb5f4fbcaba6be76aadecee7ce55453b80e4",
+      "verses": 222,
+      "chapters": 12,
+      "words": 2987,
+      "letters": 10969,
+      "gematria": 723791,
+      "els": [
+        2,
+        0,
+        3,
+        2
+      ]
+    }
+  ],
+  "failures": []
+}
