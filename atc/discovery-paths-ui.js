@@ -4,7 +4,7 @@ const root=$("discoveryPaths"),status=$("discoveryStatus"),link=$("discoveryShar
 let busy=false,active=null;
 const launchButtons=[];
 function select(p){
- active=p;
+ active=p;link.value="";link.hidden=true;
  for(const [button,path] of launchButtons)button.setAttribute("aria-pressed",String(path===p));
  $("discoveryShare").disabled=!p;
  if(p)status.textContent=p.title+" — "+p.question;
@@ -36,7 +36,7 @@ for(const p of ATCDiscovery.paths){
  const b=el("button","Investigate");b.type="button";b.setAttribute("aria-pressed","false");b.onclick=()=>launch(p);tile.append(b);launchButtons.push([b,p]);root.append(tile);
 }
 function incoming(){
- const p=ATCDiscovery.route(location.hash);if(!p)return;
+ const p=ATCDiscovery.route(location.hash);if(!p){select(null);status.textContent="Choose a discovery to investigate.";return;}
  select(p);status.textContent="Shared investigation: "+p.title+". Choose Investigate on its card to begin. No search has run yet.";
 }
 window.addEventListener("hashchange",incoming);incoming();
