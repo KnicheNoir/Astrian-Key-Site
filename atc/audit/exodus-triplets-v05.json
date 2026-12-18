@@ -1,0 +1,2550 @@
+{
+  "schema": "atc.exodus-triplets/1",
+  "method": "Exodus 14:19–21; source consonants; forward/reverse/forward; normalized final forms separate",
+  "verses": [
+    {
+      "id": "Exod.14.19",
+      "gematria": 2672,
+      "consonants": "ויסעמלאךהאלהיםההלךלפנימחנהישראלוילךמאחריהםויסעעמודהענןמפניהםויעמדמאחריהם"
+    },
+    {
+      "id": "Exod.14.20",
+      "gematria": 3043,
+      "consonants": "ויבאביןמחנהמצריםוביןמחנהישראלויהיהענןוהחשךויאראתהלילהולאקרבזהאלזהכלהלילה"
+    },
+    {
+      "id": "Exod.14.21",
+      "gematria": 3428,
+      "consonants": "ויטמשהאתידועלהיםויולךיהוהאתהיםברוחקדיםעזהכלהלילהוישםאתהיםלחרבהויבקעוהמים"
+    }
+  ],
+  "columns": [
+    {
+      "column": 1,
+      "sourceForm": "והו",
+      "normalizedForm": "והו",
+      "gematria": 17,
+      "occupants": [
+        {
+          "c": "ו",
+          "verse": "Exod.14.19",
+          "letter": 1,
+          "word": 1,
+          "wordLetter": 1,
+          "lemma": "c/5265",
+          "morph": "HC/Vqw3ms"
+        },
+        {
+          "c": "ה",
+          "verse": "Exod.14.20",
+          "letter": 72,
+          "word": 20,
+          "wordLetter": 5,
+          "lemma": "d/3915",
+          "morph": "HTd/Ncmsa"
+        },
+        {
+          "c": "ו",
+          "verse": "Exod.14.21",
+          "letter": 1,
+          "word": 1,
+          "wordLetter": 1,
+          "lemma": "c/5186",
+          "morph": "HC/Vqw3ms"
+        }
+      ]
+    },
+    {
+      "column": 2,
+      "sourceForm": "ילי",
+      "normalizedForm": "ילי",
+      "gematria": 50,
+      "occupants": [
+        {
+          "c": "י",
+          "verse": "Exod.14.19",
+          "letter": 2,
+          "word": 1,
+          "wordLetter": 2,
+          "lemma": "c/5265",
+          "morph": "HC/Vqw3ms"
+        },
+        {
+          "c": "ל",
+          "verse": "Exod.14.20",
+          "letter": 71,
+          "word": 20,
+          "wordLetter": 4,
+          "lemma": "d/3915",
+          "morph": "HTd/Ncmsa"
+        },
+        {
+          "c": "י",
+          "verse": "Exod.14.21",
+          "letter": 2,
+          "word": 1,
+          "wordLetter": 2,
+          "lemma": "c/5186",
+          "morph": "HC/Vqw3ms"
+        }
+      ]
+    },
+    {
+      "column": 3,
+      "sourceForm": "סיט",
+      "normalizedForm": "סיט",
+      "gematria": 79,
+      "occupants": [
+        {
+          "c": "ס",
+          "verse": "Exod.14.19",
+          "letter": 3,
+          "word": 1,
+          "wordLetter": 3,
+          "lemma": "c/5265",
+          "morph": "HC/Vqw3ms"
+        },
+        {
+          "c": "י",
+          "verse": "Exod.14.20",
+          "letter": 70,
+          "word": 20,
+          "wordLetter": 3,
+          "lemma": "d/3915",
+          "morph": "HTd/Ncmsa"
+        },
+        {
+          "c": "ט",
+          "verse": "Exod.14.21",
+          "letter": 3,
+          "word": 1,
+          "wordLetter": 3,
+          "lemma": "c/5186",
+          "morph": "HC/Vqw3ms"
+        }
+      ]
+    },
+    {
+      "column": 4,
+      "sourceForm": "עלמ",
+      "normalizedForm": "עלמ",
+      "gematria": 140,
+      "occupants": [
+        {
+          "c": "ע",
+          "verse": "Exod.14.19",
+          "letter": 4,
+          "word": 1,
+          "wordLetter": 4,
+          "lemma": "c/5265",
+          "morph": "HC/Vqw3ms"
+        },
+        {
+          "c": "ל",
+          "verse": "Exod.14.20",
+          "letter": 69,
+          "word": 20,
+          "wordLetter": 2,
+          "lemma": "d/3915",
+          "morph": "HTd/Ncmsa"
+        },
+        {
+          "c": "מ",
+          "verse": "Exod.14.21",
+          "letter": 4,
+          "word": 2,
+          "wordLetter": 1,
+          "lemma": "4872",
+          "morph": "HNp"
+        }
+      ]
+    },
+    {
+      "column": 5,
+      "sourceForm": "מהש",
+      "normalizedForm": "מהש",
+      "gematria": 345,
+      "occupants": [
+        {
+          "c": "מ",
+          "verse": "Exod.14.19",
+          "letter": 5,
+          "word": 2,
+          "wordLetter": 1,
+          "lemma": "4397",
+          "morph": "HNcmsc"
+        },
+        {
+          "c": "ה",
+          "verse": "Exod.14.20",
+          "letter": 68,
+          "word": 20,
+          "wordLetter": 1,
+          "lemma": "d/3915",
+          "morph": "HTd/Ncmsa"
+        },
+        {
+          "c": "ש",
+          "verse": "Exod.14.21",
+          "letter": 5,
+          "word": 2,
+          "wordLetter": 2,
+          "lemma": "4872",
+          "morph": "HNp"
+        }
+      ]
+    },
+    {
+      "column": 6,
+      "sourceForm": "ללה",
+      "normalizedForm": "ללה",
+      "gematria": 65,
+      "occupants": [
+        {
+          "c": "ל",
+          "verse": "Exod.14.19",
+          "letter": 6,
+          "word": 2,
+          "wordLetter": 2,
+          "lemma": "4397",
+          "morph": "HNcmsc"
+        },
+        {
+          "c": "ל",
+          "verse": "Exod.14.20",
+          "letter": 67,
+          "word": 19,
+          "wordLetter": 2,
+          "lemma": "3605",
+          "morph": "HNcmsc"
+        },
+        {
+          "c": "ה",
+          "verse": "Exod.14.21",
+          "letter": 6,
+          "word": 2,
+          "wordLetter": 3,
+          "lemma": "4872",
+          "morph": "HNp"
+        }
+      ]
+    },
+    {
+      "column": 7,
+      "sourceForm": "אכא",
+      "normalizedForm": "אכא",
+      "gematria": 22,
+      "occupants": [
+        {
+          "c": "א",
+          "verse": "Exod.14.19",
+          "letter": 7,
+          "word": 2,
+          "wordLetter": 3,
+          "lemma": "4397",
+          "morph": "HNcmsc"
+        },
+        {
+          "c": "כ",
+          "verse": "Exod.14.20",
+          "letter": 66,
+          "word": 19,
+          "wordLetter": 1,
+          "lemma": "3605",
+          "morph": "HNcmsc"
+        },
+        {
+          "c": "א",
+          "verse": "Exod.14.21",
+          "letter": 7,
+          "word": 3,
+          "wordLetter": 1,
+          "lemma": "853",
+          "morph": "HTo"
+        }
+      ]
+    },
+    {
+      "column": 8,
+      "sourceForm": "ךהת",
+      "normalizedForm": "כהת",
+      "gematria": 425,
+      "occupants": [
+        {
+          "c": "ך",
+          "verse": "Exod.14.19",
+          "letter": 8,
+          "word": 2,
+          "wordLetter": 4,
+          "lemma": "4397",
+          "morph": "HNcmsc"
+        },
+        {
+          "c": "ה",
+          "verse": "Exod.14.20",
+          "letter": 65,
+          "word": 18,
+          "wordLetter": 2,
+          "lemma": "2088",
+          "morph": "HPdxms"
+        },
+        {
+          "c": "ת",
+          "verse": "Exod.14.21",
+          "letter": 8,
+          "word": 3,
+          "wordLetter": 2,
+          "lemma": "853",
+          "morph": "HTo"
+        }
+      ]
+    },
+    {
+      "column": 9,
+      "sourceForm": "הזי",
+      "normalizedForm": "הזי",
+      "gematria": 22,
+      "occupants": [
+        {
+          "c": "ה",
+          "verse": "Exod.14.19",
+          "letter": 9,
+          "word": 3,
+          "wordLetter": 1,
+          "lemma": "d/430",
+          "morph": "HTd/Ncmpa"
+        },
+        {
+          "c": "ז",
+          "verse": "Exod.14.20",
+          "letter": 64,
+          "word": 18,
+          "wordLetter": 1,
+          "lemma": "2088",
+          "morph": "HPdxms"
+        },
+        {
+          "c": "י",
+          "verse": "Exod.14.21",
+          "letter": 9,
+          "word": 4,
+          "wordLetter": 1,
+          "lemma": "3027",
+          "morph": "HNcbsc/Sp3ms"
+        }
+      ]
+    },
+    {
+      "column": 10,
+      "sourceForm": "אלד",
+      "normalizedForm": "אלד",
+      "gematria": 35,
+      "occupants": [
+        {
+          "c": "א",
+          "verse": "Exod.14.19",
+          "letter": 10,
+          "word": 3,
+          "wordLetter": 2,
+          "lemma": "d/430",
+          "morph": "HTd/Ncmpa"
+        },
+        {
+          "c": "ל",
+          "verse": "Exod.14.20",
+          "letter": 63,
+          "word": 17,
+          "wordLetter": 2,
+          "lemma": "413",
+          "morph": "HR"
+        },
+        {
+          "c": "ד",
+          "verse": "Exod.14.21",
+          "letter": 10,
+          "word": 4,
+          "wordLetter": 2,
+          "lemma": "3027",
+          "morph": "HNcbsc/Sp3ms"
+        }
+      ]
+    },
+    {
+      "column": 11,
+      "sourceForm": "לאו",
+      "normalizedForm": "לאו",
+      "gematria": 37,
+      "occupants": [
+        {
+          "c": "ל",
+          "verse": "Exod.14.19",
+          "letter": 11,
+          "word": 3,
+          "wordLetter": 3,
+          "lemma": "d/430",
+          "morph": "HTd/Ncmpa"
+        },
+        {
+          "c": "א",
+          "verse": "Exod.14.20",
+          "letter": 62,
+          "word": 17,
+          "wordLetter": 1,
+          "lemma": "413",
+          "morph": "HR"
+        },
+        {
+          "c": "ו",
+          "verse": "Exod.14.21",
+          "letter": 11,
+          "word": 4,
+          "wordLetter": 3,
+          "lemma": "3027",
+          "morph": "HNcbsc/Sp3ms"
+        }
+      ]
+    },
+    {
+      "column": 12,
+      "sourceForm": "ההע",
+      "normalizedForm": "ההע",
+      "gematria": 80,
+      "occupants": [
+        {
+          "c": "ה",
+          "verse": "Exod.14.19",
+          "letter": 12,
+          "word": 3,
+          "wordLetter": 4,
+          "lemma": "d/430",
+          "morph": "HTd/Ncmpa"
+        },
+        {
+          "c": "ה",
+          "verse": "Exod.14.20",
+          "letter": 61,
+          "word": 16,
+          "wordLetter": 2,
+          "lemma": "2088",
+          "morph": "HPdxms"
+        },
+        {
+          "c": "ע",
+          "verse": "Exod.14.21",
+          "letter": 12,
+          "word": 5,
+          "wordLetter": 1,
+          "lemma": "5921 a",
+          "morph": "HR"
+        }
+      ]
+    },
+    {
+      "column": 13,
+      "sourceForm": "יזל",
+      "normalizedForm": "יזל",
+      "gematria": 47,
+      "occupants": [
+        {
+          "c": "י",
+          "verse": "Exod.14.19",
+          "letter": 13,
+          "word": 3,
+          "wordLetter": 5,
+          "lemma": "d/430",
+          "morph": "HTd/Ncmpa"
+        },
+        {
+          "c": "ז",
+          "verse": "Exod.14.20",
+          "letter": 60,
+          "word": 16,
+          "wordLetter": 1,
+          "lemma": "2088",
+          "morph": "HPdxms"
+        },
+        {
+          "c": "ל",
+          "verse": "Exod.14.21",
+          "letter": 13,
+          "word": 5,
+          "wordLetter": 2,
+          "lemma": "5921 a",
+          "morph": "HR"
+        }
+      ]
+    },
+    {
+      "column": 14,
+      "sourceForm": "םבה",
+      "normalizedForm": "מבה",
+      "gematria": 47,
+      "occupants": [
+        {
+          "c": "ם",
+          "verse": "Exod.14.19",
+          "letter": 14,
+          "word": 3,
+          "wordLetter": 6,
+          "lemma": "d/430",
+          "morph": "HTd/Ncmpa"
+        },
+        {
+          "c": "ב",
+          "verse": "Exod.14.20",
+          "letter": 59,
+          "word": 15,
+          "wordLetter": 3,
+          "lemma": "7126",
+          "morph": "HVqp3ms"
+        },
+        {
+          "c": "ה",
+          "verse": "Exod.14.21",
+          "letter": 14,
+          "word": 6,
+          "wordLetter": 1,
+          "lemma": "d/3220",
+          "morph": "HTd/Ncmsa"
+        }
+      ]
+    },
+    {
+      "column": 15,
+      "sourceForm": "הרי",
+      "normalizedForm": "הרי",
+      "gematria": 215,
+      "occupants": [
+        {
+          "c": "ה",
+          "verse": "Exod.14.19",
+          "letter": 15,
+          "word": 4,
+          "wordLetter": 1,
+          "lemma": "d/1980",
+          "morph": "HTd/Vqrmsa"
+        },
+        {
+          "c": "ר",
+          "verse": "Exod.14.20",
+          "letter": 58,
+          "word": 15,
+          "wordLetter": 2,
+          "lemma": "7126",
+          "morph": "HVqp3ms"
+        },
+        {
+          "c": "י",
+          "verse": "Exod.14.21",
+          "letter": 15,
+          "word": 6,
+          "wordLetter": 2,
+          "lemma": "d/3220",
+          "morph": "HTd/Ncmsa"
+        }
+      ]
+    },
+    {
+      "column": 16,
+      "sourceForm": "הקם",
+      "normalizedForm": "הקמ",
+      "gematria": 145,
+      "occupants": [
+        {
+          "c": "ה",
+          "verse": "Exod.14.19",
+          "letter": 16,
+          "word": 4,
+          "wordLetter": 2,
+          "lemma": "d/1980",
+          "morph": "HTd/Vqrmsa"
+        },
+        {
+          "c": "ק",
+          "verse": "Exod.14.20",
+          "letter": 57,
+          "word": 15,
+          "wordLetter": 1,
+          "lemma": "7126",
+          "morph": "HVqp3ms"
+        },
+        {
+          "c": "ם",
+          "verse": "Exod.14.21",
+          "letter": 16,
+          "word": 6,
+          "wordLetter": 3,
+          "lemma": "d/3220",
+          "morph": "HTd/Ncmsa"
+        }
+      ]
+    },
+    {
+      "column": 17,
+      "sourceForm": "לאו",
+      "normalizedForm": "לאו",
+      "gematria": 37,
+      "occupants": [
+        {
+          "c": "ל",
+          "verse": "Exod.14.19",
+          "letter": 17,
+          "word": 4,
+          "wordLetter": 3,
+          "lemma": "d/1980",
+          "morph": "HTd/Vqrmsa"
+        },
+        {
+          "c": "א",
+          "verse": "Exod.14.20",
+          "letter": 56,
+          "word": 14,
+          "wordLetter": 3,
+          "lemma": "c/3808",
+          "morph": "HC/Tn"
+        },
+        {
+          "c": "ו",
+          "verse": "Exod.14.21",
+          "letter": 17,
+          "word": 7,
+          "wordLetter": 1,
+          "lemma": "c/3212",
+          "morph": "HC/Vhw3ms"
+        }
+      ]
+    },
+    {
+      "column": 18,
+      "sourceForm": "ךלי",
+      "normalizedForm": "כלי",
+      "gematria": 60,
+      "occupants": [
+        {
+          "c": "ך",
+          "verse": "Exod.14.19",
+          "letter": 18,
+          "word": 4,
+          "wordLetter": 4,
+          "lemma": "d/1980",
+          "morph": "HTd/Vqrmsa"
+        },
+        {
+          "c": "ל",
+          "verse": "Exod.14.20",
+          "letter": 55,
+          "word": 14,
+          "wordLetter": 2,
+          "lemma": "c/3808",
+          "morph": "HC/Tn"
+        },
+        {
+          "c": "י",
+          "verse": "Exod.14.21",
+          "letter": 18,
+          "word": 7,
+          "wordLetter": 2,
+          "lemma": "c/3212",
+          "morph": "HC/Vhw3ms"
+        }
+      ]
+    },
+    {
+      "column": 19,
+      "sourceForm": "לוו",
+      "normalizedForm": "לוו",
+      "gematria": 42,
+      "occupants": [
+        {
+          "c": "ל",
+          "verse": "Exod.14.19",
+          "letter": 19,
+          "word": 5,
+          "wordLetter": 1,
+          "lemma": "l/6440",
+          "morph": "HR/Ncbpc"
+        },
+        {
+          "c": "ו",
+          "verse": "Exod.14.20",
+          "letter": 54,
+          "word": 14,
+          "wordLetter": 1,
+          "lemma": "c/3808",
+          "morph": "HC/Tn"
+        },
+        {
+          "c": "ו",
+          "verse": "Exod.14.21",
+          "letter": 19,
+          "word": 7,
+          "wordLetter": 3,
+          "lemma": "c/3212",
+          "morph": "HC/Vhw3ms"
+        }
+      ]
+    },
+    {
+      "column": 20,
+      "sourceForm": "פהל",
+      "normalizedForm": "פהל",
+      "gematria": 115,
+      "occupants": [
+        {
+          "c": "פ",
+          "verse": "Exod.14.19",
+          "letter": 20,
+          "word": 5,
+          "wordLetter": 2,
+          "lemma": "l/6440",
+          "morph": "HR/Ncbpc"
+        },
+        {
+          "c": "ה",
+          "verse": "Exod.14.20",
+          "letter": 53,
+          "word": 13,
+          "wordLetter": 5,
+          "lemma": "d/3915",
+          "morph": "HTd/Ncmsa"
+        },
+        {
+          "c": "ל",
+          "verse": "Exod.14.21",
+          "letter": 20,
+          "word": 7,
+          "wordLetter": 4,
+          "lemma": "c/3212",
+          "morph": "HC/Vhw3ms"
+        }
+      ]
+    },
+    {
+      "column": 21,
+      "sourceForm": "נלך",
+      "normalizedForm": "נלכ",
+      "gematria": 100,
+      "occupants": [
+        {
+          "c": "נ",
+          "verse": "Exod.14.19",
+          "letter": 21,
+          "word": 5,
+          "wordLetter": 3,
+          "lemma": "l/6440",
+          "morph": "HR/Ncbpc"
+        },
+        {
+          "c": "ל",
+          "verse": "Exod.14.20",
+          "letter": 52,
+          "word": 13,
+          "wordLetter": 4,
+          "lemma": "d/3915",
+          "morph": "HTd/Ncmsa"
+        },
+        {
+          "c": "ך",
+          "verse": "Exod.14.21",
+          "letter": 21,
+          "word": 7,
+          "wordLetter": 5,
+          "lemma": "c/3212",
+          "morph": "HC/Vhw3ms"
+        }
+      ]
+    },
+    {
+      "column": 22,
+      "sourceForm": "ייי",
+      "normalizedForm": "ייי",
+      "gematria": 30,
+      "occupants": [
+        {
+          "c": "י",
+          "verse": "Exod.14.19",
+          "letter": 22,
+          "word": 5,
+          "wordLetter": 4,
+          "lemma": "l/6440",
+          "morph": "HR/Ncbpc"
+        },
+        {
+          "c": "י",
+          "verse": "Exod.14.20",
+          "letter": 51,
+          "word": 13,
+          "wordLetter": 3,
+          "lemma": "d/3915",
+          "morph": "HTd/Ncmsa"
+        },
+        {
+          "c": "י",
+          "verse": "Exod.14.21",
+          "letter": 22,
+          "word": 8,
+          "wordLetter": 1,
+          "lemma": "3068",
+          "morph": "HNp"
+        }
+      ]
+    },
+    {
+      "column": 23,
+      "sourceForm": "מלה",
+      "normalizedForm": "מלה",
+      "gematria": 75,
+      "occupants": [
+        {
+          "c": "מ",
+          "verse": "Exod.14.19",
+          "letter": 23,
+          "word": 6,
+          "wordLetter": 1,
+          "lemma": "4264",
+          "morph": "HNcbsc"
+        },
+        {
+          "c": "ל",
+          "verse": "Exod.14.20",
+          "letter": 50,
+          "word": 13,
+          "wordLetter": 2,
+          "lemma": "d/3915",
+          "morph": "HTd/Ncmsa"
+        },
+        {
+          "c": "ה",
+          "verse": "Exod.14.21",
+          "letter": 23,
+          "word": 8,
+          "wordLetter": 2,
+          "lemma": "3068",
+          "morph": "HNp"
+        }
+      ]
+    },
+    {
+      "column": 24,
+      "sourceForm": "חהו",
+      "normalizedForm": "חהו",
+      "gematria": 19,
+      "occupants": [
+        {
+          "c": "ח",
+          "verse": "Exod.14.19",
+          "letter": 24,
+          "word": 6,
+          "wordLetter": 2,
+          "lemma": "4264",
+          "morph": "HNcbsc"
+        },
+        {
+          "c": "ה",
+          "verse": "Exod.14.20",
+          "letter": 49,
+          "word": 13,
+          "wordLetter": 1,
+          "lemma": "d/3915",
+          "morph": "HTd/Ncmsa"
+        },
+        {
+          "c": "ו",
+          "verse": "Exod.14.21",
+          "letter": 24,
+          "word": 8,
+          "wordLetter": 3,
+          "lemma": "3068",
+          "morph": "HNp"
+        }
+      ]
+    },
+    {
+      "column": 25,
+      "sourceForm": "נתה",
+      "normalizedForm": "נתה",
+      "gematria": 455,
+      "occupants": [
+        {
+          "c": "נ",
+          "verse": "Exod.14.19",
+          "letter": 25,
+          "word": 6,
+          "wordLetter": 3,
+          "lemma": "4264",
+          "morph": "HNcbsc"
+        },
+        {
+          "c": "ת",
+          "verse": "Exod.14.20",
+          "letter": 48,
+          "word": 12,
+          "wordLetter": 2,
+          "lemma": "853",
+          "morph": "HTo"
+        },
+        {
+          "c": "ה",
+          "verse": "Exod.14.21",
+          "letter": 25,
+          "word": 8,
+          "wordLetter": 4,
+          "lemma": "3068",
+          "morph": "HNp"
+        }
+      ]
+    },
+    {
+      "column": 26,
+      "sourceForm": "האא",
+      "normalizedForm": "האא",
+      "gematria": 7,
+      "occupants": [
+        {
+          "c": "ה",
+          "verse": "Exod.14.19",
+          "letter": 26,
+          "word": 6,
+          "wordLetter": 4,
+          "lemma": "4264",
+          "morph": "HNcbsc"
+        },
+        {
+          "c": "א",
+          "verse": "Exod.14.20",
+          "letter": 47,
+          "word": 12,
+          "wordLetter": 1,
+          "lemma": "853",
+          "morph": "HTo"
+        },
+        {
+          "c": "א",
+          "verse": "Exod.14.21",
+          "letter": 26,
+          "word": 9,
+          "wordLetter": 1,
+          "lemma": "853",
+          "morph": "HTo"
+        }
+      ]
+    },
+    {
+      "column": 27,
+      "sourceForm": "ירת",
+      "normalizedForm": "ירת",
+      "gematria": 610,
+      "occupants": [
+        {
+          "c": "י",
+          "verse": "Exod.14.19",
+          "letter": 27,
+          "word": 7,
+          "wordLetter": 1,
+          "lemma": "3478",
+          "morph": "HNp"
+        },
+        {
+          "c": "ר",
+          "verse": "Exod.14.20",
+          "letter": 46,
+          "word": 11,
+          "wordLetter": 4,
+          "lemma": "c/215",
+          "morph": "HC/Vhw3ms"
+        },
+        {
+          "c": "ת",
+          "verse": "Exod.14.21",
+          "letter": 27,
+          "word": 9,
+          "wordLetter": 2,
+          "lemma": "853",
+          "morph": "HTo"
+        }
+      ]
+    },
+    {
+      "column": 28,
+      "sourceForm": "שאה",
+      "normalizedForm": "שאה",
+      "gematria": 306,
+      "occupants": [
+        {
+          "c": "ש",
+          "verse": "Exod.14.19",
+          "letter": 28,
+          "word": 7,
+          "wordLetter": 2,
+          "lemma": "3478",
+          "morph": "HNp"
+        },
+        {
+          "c": "א",
+          "verse": "Exod.14.20",
+          "letter": 45,
+          "word": 11,
+          "wordLetter": 3,
+          "lemma": "c/215",
+          "morph": "HC/Vhw3ms"
+        },
+        {
+          "c": "ה",
+          "verse": "Exod.14.21",
+          "letter": 28,
+          "word": 10,
+          "wordLetter": 1,
+          "lemma": "d/3220",
+          "morph": "HTd/Ncmsa"
+        }
+      ]
+    },
+    {
+      "column": 29,
+      "sourceForm": "ריי",
+      "normalizedForm": "ריי",
+      "gematria": 220,
+      "occupants": [
+        {
+          "c": "ר",
+          "verse": "Exod.14.19",
+          "letter": 29,
+          "word": 7,
+          "wordLetter": 3,
+          "lemma": "3478",
+          "morph": "HNp"
+        },
+        {
+          "c": "י",
+          "verse": "Exod.14.20",
+          "letter": 44,
+          "word": 11,
+          "wordLetter": 2,
+          "lemma": "c/215",
+          "morph": "HC/Vhw3ms"
+        },
+        {
+          "c": "י",
+          "verse": "Exod.14.21",
+          "letter": 29,
+          "word": 10,
+          "wordLetter": 2,
+          "lemma": "d/3220",
+          "morph": "HTd/Ncmsa"
+        }
+      ]
+    },
+    {
+      "column": 30,
+      "sourceForm": "אום",
+      "normalizedForm": "אומ",
+      "gematria": 47,
+      "occupants": [
+        {
+          "c": "א",
+          "verse": "Exod.14.19",
+          "letter": 30,
+          "word": 7,
+          "wordLetter": 4,
+          "lemma": "3478",
+          "morph": "HNp"
+        },
+        {
+          "c": "ו",
+          "verse": "Exod.14.20",
+          "letter": 43,
+          "word": 11,
+          "wordLetter": 1,
+          "lemma": "c/215",
+          "morph": "HC/Vhw3ms"
+        },
+        {
+          "c": "ם",
+          "verse": "Exod.14.21",
+          "letter": 30,
+          "word": 10,
+          "wordLetter": 3,
+          "lemma": "d/3220",
+          "morph": "HTd/Ncmsa"
+        }
+      ]
+    },
+    {
+      "column": 31,
+      "sourceForm": "לךב",
+      "normalizedForm": "לכב",
+      "gematria": 52,
+      "occupants": [
+        {
+          "c": "ל",
+          "verse": "Exod.14.19",
+          "letter": 31,
+          "word": 7,
+          "wordLetter": 5,
+          "lemma": "3478",
+          "morph": "HNp"
+        },
+        {
+          "c": "ך",
+          "verse": "Exod.14.20",
+          "letter": 42,
+          "word": 10,
+          "wordLetter": 5,
+          "lemma": "c/d/2822",
+          "morph": "HC/Td/Ncmsa"
+        },
+        {
+          "c": "ב",
+          "verse": "Exod.14.21",
+          "letter": 31,
+          "word": 11,
+          "wordLetter": 1,
+          "lemma": "b/7307",
+          "morph": "HR/Ncbsc"
+        }
+      ]
+    },
+    {
+      "column": 32,
+      "sourceForm": "ושר",
+      "normalizedForm": "ושר",
+      "gematria": 506,
+      "occupants": [
+        {
+          "c": "ו",
+          "verse": "Exod.14.19",
+          "letter": 32,
+          "word": 8,
+          "wordLetter": 1,
+          "lemma": "c/3212",
+          "morph": "HC/Vqw3ms"
+        },
+        {
+          "c": "ש",
+          "verse": "Exod.14.20",
+          "letter": 41,
+          "word": 10,
+          "wordLetter": 4,
+          "lemma": "c/d/2822",
+          "morph": "HC/Td/Ncmsa"
+        },
+        {
+          "c": "ר",
+          "verse": "Exod.14.21",
+          "letter": 32,
+          "word": 11,
+          "wordLetter": 2,
+          "lemma": "b/7307",
+          "morph": "HR/Ncbsc"
+        }
+      ]
+    },
+    {
+      "column": 33,
+      "sourceForm": "יחו",
+      "normalizedForm": "יחו",
+      "gematria": 24,
+      "occupants": [
+        {
+          "c": "י",
+          "verse": "Exod.14.19",
+          "letter": 33,
+          "word": 8,
+          "wordLetter": 2,
+          "lemma": "c/3212",
+          "morph": "HC/Vqw3ms"
+        },
+        {
+          "c": "ח",
+          "verse": "Exod.14.20",
+          "letter": 40,
+          "word": 10,
+          "wordLetter": 3,
+          "lemma": "c/d/2822",
+          "morph": "HC/Td/Ncmsa"
+        },
+        {
+          "c": "ו",
+          "verse": "Exod.14.21",
+          "letter": 33,
+          "word": 11,
+          "wordLetter": 3,
+          "lemma": "b/7307",
+          "morph": "HR/Ncbsc"
+        }
+      ]
+    },
+    {
+      "column": 34,
+      "sourceForm": "להח",
+      "normalizedForm": "להח",
+      "gematria": 43,
+      "occupants": [
+        {
+          "c": "ל",
+          "verse": "Exod.14.19",
+          "letter": 34,
+          "word": 8,
+          "wordLetter": 3,
+          "lemma": "c/3212",
+          "morph": "HC/Vqw3ms"
+        },
+        {
+          "c": "ה",
+          "verse": "Exod.14.20",
+          "letter": 39,
+          "word": 10,
+          "wordLetter": 2,
+          "lemma": "c/d/2822",
+          "morph": "HC/Td/Ncmsa"
+        },
+        {
+          "c": "ח",
+          "verse": "Exod.14.21",
+          "letter": 34,
+          "word": 11,
+          "wordLetter": 4,
+          "lemma": "b/7307",
+          "morph": "HR/Ncbsc"
+        }
+      ]
+    },
+    {
+      "column": 35,
+      "sourceForm": "ךוק",
+      "normalizedForm": "כוק",
+      "gematria": 126,
+      "occupants": [
+        {
+          "c": "ך",
+          "verse": "Exod.14.19",
+          "letter": 35,
+          "word": 8,
+          "wordLetter": 4,
+          "lemma": "c/3212",
+          "morph": "HC/Vqw3ms"
+        },
+        {
+          "c": "ו",
+          "verse": "Exod.14.20",
+          "letter": 38,
+          "word": 10,
+          "wordLetter": 1,
+          "lemma": "c/d/2822",
+          "morph": "HC/Td/Ncmsa"
+        },
+        {
+          "c": "ק",
+          "verse": "Exod.14.21",
+          "letter": 35,
+          "word": 12,
+          "wordLetter": 1,
+          "lemma": "6921",
+          "morph": "HNcmsa"
+        }
+      ]
+    },
+    {
+      "column": 36,
+      "sourceForm": "מןד",
+      "normalizedForm": "מנד",
+      "gematria": 94,
+      "occupants": [
+        {
+          "c": "מ",
+          "verse": "Exod.14.19",
+          "letter": 36,
+          "word": 9,
+          "wordLetter": 1,
+          "lemma": "m/310 a",
+          "morph": "HR/R/Sp3mp"
+        },
+        {
+          "c": "ן",
+          "verse": "Exod.14.20",
+          "letter": 37,
+          "word": 9,
+          "wordLetter": 4,
+          "lemma": "d/6051",
+          "morph": "HTd/Ncmsa"
+        },
+        {
+          "c": "ד",
+          "verse": "Exod.14.21",
+          "letter": 36,
+          "word": 12,
+          "wordLetter": 2,
+          "lemma": "6921",
+          "morph": "HNcmsa"
+        }
+      ]
+    },
+    {
+      "column": 37,
+      "sourceForm": "אני",
+      "normalizedForm": "אני",
+      "gematria": 61,
+      "occupants": [
+        {
+          "c": "א",
+          "verse": "Exod.14.19",
+          "letter": 37,
+          "word": 9,
+          "wordLetter": 2,
+          "lemma": "m/310 a",
+          "morph": "HR/R/Sp3mp"
+        },
+        {
+          "c": "נ",
+          "verse": "Exod.14.20",
+          "letter": 36,
+          "word": 9,
+          "wordLetter": 3,
+          "lemma": "d/6051",
+          "morph": "HTd/Ncmsa"
+        },
+        {
+          "c": "י",
+          "verse": "Exod.14.21",
+          "letter": 37,
+          "word": 12,
+          "wordLetter": 3,
+          "lemma": "6921",
+          "morph": "HNcmsa"
+        }
+      ]
+    },
+    {
+      "column": 38,
+      "sourceForm": "חעם",
+      "normalizedForm": "חעמ",
+      "gematria": 118,
+      "occupants": [
+        {
+          "c": "ח",
+          "verse": "Exod.14.19",
+          "letter": 38,
+          "word": 9,
+          "wordLetter": 3,
+          "lemma": "m/310 a",
+          "morph": "HR/R/Sp3mp"
+        },
+        {
+          "c": "ע",
+          "verse": "Exod.14.20",
+          "letter": 35,
+          "word": 9,
+          "wordLetter": 2,
+          "lemma": "d/6051",
+          "morph": "HTd/Ncmsa"
+        },
+        {
+          "c": "ם",
+          "verse": "Exod.14.21",
+          "letter": 38,
+          "word": 12,
+          "wordLetter": 4,
+          "lemma": "6921",
+          "morph": "HNcmsa"
+        }
+      ]
+    },
+    {
+      "column": 39,
+      "sourceForm": "רהע",
+      "normalizedForm": "רהע",
+      "gematria": 275,
+      "occupants": [
+        {
+          "c": "ר",
+          "verse": "Exod.14.19",
+          "letter": 39,
+          "word": 9,
+          "wordLetter": 4,
+          "lemma": "m/310 a",
+          "morph": "HR/R/Sp3mp"
+        },
+        {
+          "c": "ה",
+          "verse": "Exod.14.20",
+          "letter": 34,
+          "word": 9,
+          "wordLetter": 1,
+          "lemma": "d/6051",
+          "morph": "HTd/Ncmsa"
+        },
+        {
+          "c": "ע",
+          "verse": "Exod.14.21",
+          "letter": 39,
+          "word": 13,
+          "wordLetter": 1,
+          "lemma": "5794",
+          "morph": "HAafsa"
+        }
+      ]
+    },
+    {
+      "column": 40,
+      "sourceForm": "ייז",
+      "normalizedForm": "ייז",
+      "gematria": 27,
+      "occupants": [
+        {
+          "c": "י",
+          "verse": "Exod.14.19",
+          "letter": 40,
+          "word": 9,
+          "wordLetter": 5,
+          "lemma": "m/310 a",
+          "morph": "HR/R/Sp3mp"
+        },
+        {
+          "c": "י",
+          "verse": "Exod.14.20",
+          "letter": 33,
+          "word": 8,
+          "wordLetter": 4,
+          "lemma": "c/1961",
+          "morph": "HC/Vqw3ms"
+        },
+        {
+          "c": "ז",
+          "verse": "Exod.14.21",
+          "letter": 40,
+          "word": 13,
+          "wordLetter": 2,
+          "lemma": "5794",
+          "morph": "HAafsa"
+        }
+      ]
+    },
+    {
+      "column": 41,
+      "sourceForm": "ההה",
+      "normalizedForm": "ההה",
+      "gematria": 15,
+      "occupants": [
+        {
+          "c": "ה",
+          "verse": "Exod.14.19",
+          "letter": 41,
+          "word": 9,
+          "wordLetter": 6,
+          "lemma": "m/310 a",
+          "morph": "HR/R/Sp3mp"
+        },
+        {
+          "c": "ה",
+          "verse": "Exod.14.20",
+          "letter": 32,
+          "word": 8,
+          "wordLetter": 3,
+          "lemma": "c/1961",
+          "morph": "HC/Vqw3ms"
+        },
+        {
+          "c": "ה",
+          "verse": "Exod.14.21",
+          "letter": 41,
+          "word": 13,
+          "wordLetter": 3,
+          "lemma": "5794",
+          "morph": "HAafsa"
+        }
+      ]
+    },
+    {
+      "column": 42,
+      "sourceForm": "םיכ",
+      "normalizedForm": "מיכ",
+      "gematria": 70,
+      "occupants": [
+        {
+          "c": "ם",
+          "verse": "Exod.14.19",
+          "letter": 42,
+          "word": 9,
+          "wordLetter": 7,
+          "lemma": "m/310 a",
+          "morph": "HR/R/Sp3mp"
+        },
+        {
+          "c": "י",
+          "verse": "Exod.14.20",
+          "letter": 31,
+          "word": 8,
+          "wordLetter": 2,
+          "lemma": "c/1961",
+          "morph": "HC/Vqw3ms"
+        },
+        {
+          "c": "כ",
+          "verse": "Exod.14.21",
+          "letter": 42,
+          "word": 14,
+          "wordLetter": 1,
+          "lemma": "3605",
+          "morph": "HNcmsc"
+        }
+      ]
+    },
+    {
+      "column": 43,
+      "sourceForm": "וול",
+      "normalizedForm": "וול",
+      "gematria": 42,
+      "occupants": [
+        {
+          "c": "ו",
+          "verse": "Exod.14.19",
+          "letter": 43,
+          "word": 10,
+          "wordLetter": 1,
+          "lemma": "c/5265",
+          "morph": "HC/Vqw3ms"
+        },
+        {
+          "c": "ו",
+          "verse": "Exod.14.20",
+          "letter": 30,
+          "word": 8,
+          "wordLetter": 1,
+          "lemma": "c/1961",
+          "morph": "HC/Vqw3ms"
+        },
+        {
+          "c": "ל",
+          "verse": "Exod.14.21",
+          "letter": 43,
+          "word": 14,
+          "wordLetter": 2,
+          "lemma": "3605",
+          "morph": "HNcmsc"
+        }
+      ]
+    },
+    {
+      "column": 44,
+      "sourceForm": "ילה",
+      "normalizedForm": "ילה",
+      "gematria": 45,
+      "occupants": [
+        {
+          "c": "י",
+          "verse": "Exod.14.19",
+          "letter": 44,
+          "word": 10,
+          "wordLetter": 2,
+          "lemma": "c/5265",
+          "morph": "HC/Vqw3ms"
+        },
+        {
+          "c": "ל",
+          "verse": "Exod.14.20",
+          "letter": 29,
+          "word": 7,
+          "wordLetter": 5,
+          "lemma": "3478",
+          "morph": "HNp"
+        },
+        {
+          "c": "ה",
+          "verse": "Exod.14.21",
+          "letter": 44,
+          "word": 15,
+          "wordLetter": 1,
+          "lemma": "d/3915",
+          "morph": "HTd/Ncmsa"
+        }
+      ]
+    },
+    {
+      "column": 45,
+      "sourceForm": "סאל",
+      "normalizedForm": "סאל",
+      "gematria": 91,
+      "occupants": [
+        {
+          "c": "ס",
+          "verse": "Exod.14.19",
+          "letter": 45,
+          "word": 10,
+          "wordLetter": 3,
+          "lemma": "c/5265",
+          "morph": "HC/Vqw3ms"
+        },
+        {
+          "c": "א",
+          "verse": "Exod.14.20",
+          "letter": 28,
+          "word": 7,
+          "wordLetter": 4,
+          "lemma": "3478",
+          "morph": "HNp"
+        },
+        {
+          "c": "ל",
+          "verse": "Exod.14.21",
+          "letter": 45,
+          "word": 15,
+          "wordLetter": 2,
+          "lemma": "d/3915",
+          "morph": "HTd/Ncmsa"
+        }
+      ]
+    },
+    {
+      "column": 46,
+      "sourceForm": "ערי",
+      "normalizedForm": "ערי",
+      "gematria": 280,
+      "occupants": [
+        {
+          "c": "ע",
+          "verse": "Exod.14.19",
+          "letter": 46,
+          "word": 10,
+          "wordLetter": 4,
+          "lemma": "c/5265",
+          "morph": "HC/Vqw3ms"
+        },
+        {
+          "c": "ר",
+          "verse": "Exod.14.20",
+          "letter": 27,
+          "word": 7,
+          "wordLetter": 3,
+          "lemma": "3478",
+          "morph": "HNp"
+        },
+        {
+          "c": "י",
+          "verse": "Exod.14.21",
+          "letter": 46,
+          "word": 15,
+          "wordLetter": 3,
+          "lemma": "d/3915",
+          "morph": "HTd/Ncmsa"
+        }
+      ]
+    },
+    {
+      "column": 47,
+      "sourceForm": "עשל",
+      "normalizedForm": "עשל",
+      "gematria": 400,
+      "occupants": [
+        {
+          "c": "ע",
+          "verse": "Exod.14.19",
+          "letter": 47,
+          "word": 11,
+          "wordLetter": 1,
+          "lemma": "5982",
+          "morph": "HNcmsc"
+        },
+        {
+          "c": "ש",
+          "verse": "Exod.14.20",
+          "letter": 26,
+          "word": 7,
+          "wordLetter": 2,
+          "lemma": "3478",
+          "morph": "HNp"
+        },
+        {
+          "c": "ל",
+          "verse": "Exod.14.21",
+          "letter": 47,
+          "word": 15,
+          "wordLetter": 4,
+          "lemma": "d/3915",
+          "morph": "HTd/Ncmsa"
+        }
+      ]
+    },
+    {
+      "column": 48,
+      "sourceForm": "מיה",
+      "normalizedForm": "מיה",
+      "gematria": 55,
+      "occupants": [
+        {
+          "c": "מ",
+          "verse": "Exod.14.19",
+          "letter": 48,
+          "word": 11,
+          "wordLetter": 2,
+          "lemma": "5982",
+          "morph": "HNcmsc"
+        },
+        {
+          "c": "י",
+          "verse": "Exod.14.20",
+          "letter": 25,
+          "word": 7,
+          "wordLetter": 1,
+          "lemma": "3478",
+          "morph": "HNp"
+        },
+        {
+          "c": "ה",
+          "verse": "Exod.14.21",
+          "letter": 48,
+          "word": 15,
+          "wordLetter": 5,
+          "lemma": "d/3915",
+          "morph": "HTd/Ncmsa"
+        }
+      ]
+    },
+    {
+      "column": 49,
+      "sourceForm": "והו",
+      "normalizedForm": "והו",
+      "gematria": 17,
+      "occupants": [
+        {
+          "c": "ו",
+          "verse": "Exod.14.19",
+          "letter": 49,
+          "word": 11,
+          "wordLetter": 3,
+          "lemma": "5982",
+          "morph": "HNcmsc"
+        },
+        {
+          "c": "ה",
+          "verse": "Exod.14.20",
+          "letter": 24,
+          "word": 6,
+          "wordLetter": 4,
+          "lemma": "4264",
+          "morph": "HNcbsc"
+        },
+        {
+          "c": "ו",
+          "verse": "Exod.14.21",
+          "letter": 49,
+          "word": 16,
+          "wordLetter": 1,
+          "lemma": "c/7760 a",
+          "morph": "HC/Vqw3ms"
+        }
+      ]
+    },
+    {
+      "column": 50,
+      "sourceForm": "דני",
+      "normalizedForm": "דני",
+      "gematria": 64,
+      "occupants": [
+        {
+          "c": "ד",
+          "verse": "Exod.14.19",
+          "letter": 50,
+          "word": 11,
+          "wordLetter": 4,
+          "lemma": "5982",
+          "morph": "HNcmsc"
+        },
+        {
+          "c": "נ",
+          "verse": "Exod.14.20",
+          "letter": 23,
+          "word": 6,
+          "wordLetter": 3,
+          "lemma": "4264",
+          "morph": "HNcbsc"
+        },
+        {
+          "c": "י",
+          "verse": "Exod.14.21",
+          "letter": 50,
+          "word": 16,
+          "wordLetter": 2,
+          "lemma": "c/7760 a",
+          "morph": "HC/Vqw3ms"
+        }
+      ]
+    },
+    {
+      "column": 51,
+      "sourceForm": "החש",
+      "normalizedForm": "החש",
+      "gematria": 313,
+      "occupants": [
+        {
+          "c": "ה",
+          "verse": "Exod.14.19",
+          "letter": 51,
+          "word": 12,
+          "wordLetter": 1,
+          "lemma": "d/6051",
+          "morph": "HTd/Ncmsa"
+        },
+        {
+          "c": "ח",
+          "verse": "Exod.14.20",
+          "letter": 22,
+          "word": 6,
+          "wordLetter": 2,
+          "lemma": "4264",
+          "morph": "HNcbsc"
+        },
+        {
+          "c": "ש",
+          "verse": "Exod.14.21",
+          "letter": 51,
+          "word": 16,
+          "wordLetter": 3,
+          "lemma": "c/7760 a",
+          "morph": "HC/Vqw3ms"
+        }
+      ]
+    },
+    {
+      "column": 52,
+      "sourceForm": "עמם",
+      "normalizedForm": "עממ",
+      "gematria": 150,
+      "occupants": [
+        {
+          "c": "ע",
+          "verse": "Exod.14.19",
+          "letter": 52,
+          "word": 12,
+          "wordLetter": 2,
+          "lemma": "d/6051",
+          "morph": "HTd/Ncmsa"
+        },
+        {
+          "c": "מ",
+          "verse": "Exod.14.20",
+          "letter": 21,
+          "word": 6,
+          "wordLetter": 1,
+          "lemma": "4264",
+          "morph": "HNcbsc"
+        },
+        {
+          "c": "ם",
+          "verse": "Exod.14.21",
+          "letter": 52,
+          "word": 16,
+          "wordLetter": 4,
+          "lemma": "c/7760 a",
+          "morph": "HC/Vqw3ms"
+        }
+      ]
+    },
+    {
+      "column": 53,
+      "sourceForm": "נןא",
+      "normalizedForm": "ננא",
+      "gematria": 101,
+      "occupants": [
+        {
+          "c": "נ",
+          "verse": "Exod.14.19",
+          "letter": 53,
+          "word": 12,
+          "wordLetter": 3,
+          "lemma": "d/6051",
+          "morph": "HTd/Ncmsa"
+        },
+        {
+          "c": "ן",
+          "verse": "Exod.14.20",
+          "letter": 20,
+          "word": 5,
+          "wordLetter": 4,
+          "lemma": "c/996",
+          "morph": "HC/R"
+        },
+        {
+          "c": "א",
+          "verse": "Exod.14.21",
+          "letter": 53,
+          "word": 17,
+          "wordLetter": 1,
+          "lemma": "853",
+          "morph": "HTo"
+        }
+      ]
+    },
+    {
+      "column": 54,
+      "sourceForm": "ןית",
+      "normalizedForm": "נית",
+      "gematria": 460,
+      "occupants": [
+        {
+          "c": "ן",
+          "verse": "Exod.14.19",
+          "letter": 54,
+          "word": 12,
+          "wordLetter": 4,
+          "lemma": "d/6051",
+          "morph": "HTd/Ncmsa"
+        },
+        {
+          "c": "י",
+          "verse": "Exod.14.20",
+          "letter": 19,
+          "word": 5,
+          "wordLetter": 3,
+          "lemma": "c/996",
+          "morph": "HC/R"
+        },
+        {
+          "c": "ת",
+          "verse": "Exod.14.21",
+          "letter": 54,
+          "word": 17,
+          "wordLetter": 2,
+          "lemma": "853",
+          "morph": "HTo"
+        }
+      ]
+    },
+    {
+      "column": 55,
+      "sourceForm": "מבה",
+      "normalizedForm": "מבה",
+      "gematria": 47,
+      "occupants": [
+        {
+          "c": "מ",
+          "verse": "Exod.14.19",
+          "letter": 55,
+          "word": 13,
+          "wordLetter": 1,
+          "lemma": "m/6440",
+          "morph": "HR/Ncbpc/Sp3mp"
+        },
+        {
+          "c": "ב",
+          "verse": "Exod.14.20",
+          "letter": 18,
+          "word": 5,
+          "wordLetter": 2,
+          "lemma": "c/996",
+          "morph": "HC/R"
+        },
+        {
+          "c": "ה",
+          "verse": "Exod.14.21",
+          "letter": 55,
+          "word": 18,
+          "wordLetter": 1,
+          "lemma": "d/3220",
+          "morph": "HTd/Ncmsa"
+        }
+      ]
+    },
+    {
+      "column": 56,
+      "sourceForm": "פוי",
+      "normalizedForm": "פוי",
+      "gematria": 96,
+      "occupants": [
+        {
+          "c": "פ",
+          "verse": "Exod.14.19",
+          "letter": 56,
+          "word": 13,
+          "wordLetter": 2,
+          "lemma": "m/6440",
+          "morph": "HR/Ncbpc/Sp3mp"
+        },
+        {
+          "c": "ו",
+          "verse": "Exod.14.20",
+          "letter": 17,
+          "word": 5,
+          "wordLetter": 1,
+          "lemma": "c/996",
+          "morph": "HC/R"
+        },
+        {
+          "c": "י",
+          "verse": "Exod.14.21",
+          "letter": 56,
+          "word": 18,
+          "wordLetter": 2,
+          "lemma": "d/3220",
+          "morph": "HTd/Ncmsa"
+        }
+      ]
+    },
+    {
+      "column": 57,
+      "sourceForm": "נםם",
+      "normalizedForm": "נממ",
+      "gematria": 130,
+      "occupants": [
+        {
+          "c": "נ",
+          "verse": "Exod.14.19",
+          "letter": 57,
+          "word": 13,
+          "wordLetter": 3,
+          "lemma": "m/6440",
+          "morph": "HR/Ncbpc/Sp3mp"
+        },
+        {
+          "c": "ם",
+          "verse": "Exod.14.20",
+          "letter": 16,
+          "word": 4,
+          "wordLetter": 5,
+          "lemma": "4714",
+          "morph": "HNp"
+        },
+        {
+          "c": "ם",
+          "verse": "Exod.14.21",
+          "letter": 57,
+          "word": 18,
+          "wordLetter": 3,
+          "lemma": "d/3220",
+          "morph": "HTd/Ncmsa"
+        }
+      ]
+    },
+    {
+      "column": 58,
+      "sourceForm": "ייל",
+      "normalizedForm": "ייל",
+      "gematria": 50,
+      "occupants": [
+        {
+          "c": "י",
+          "verse": "Exod.14.19",
+          "letter": 58,
+          "word": 13,
+          "wordLetter": 4,
+          "lemma": "m/6440",
+          "morph": "HR/Ncbpc/Sp3mp"
+        },
+        {
+          "c": "י",
+          "verse": "Exod.14.20",
+          "letter": 15,
+          "word": 4,
+          "wordLetter": 4,
+          "lemma": "4714",
+          "morph": "HNp"
+        },
+        {
+          "c": "ל",
+          "verse": "Exod.14.21",
+          "letter": 58,
+          "word": 19,
+          "wordLetter": 1,
+          "lemma": "l/2724",
+          "morph": "HRd/Ncfsa"
+        }
+      ]
+    },
+    {
+      "column": 59,
+      "sourceForm": "הרח",
+      "normalizedForm": "הרח",
+      "gematria": 213,
+      "occupants": [
+        {
+          "c": "ה",
+          "verse": "Exod.14.19",
+          "letter": 59,
+          "word": 13,
+          "wordLetter": 5,
+          "lemma": "m/6440",
+          "morph": "HR/Ncbpc/Sp3mp"
+        },
+        {
+          "c": "ר",
+          "verse": "Exod.14.20",
+          "letter": 14,
+          "word": 4,
+          "wordLetter": 3,
+          "lemma": "4714",
+          "morph": "HNp"
+        },
+        {
+          "c": "ח",
+          "verse": "Exod.14.21",
+          "letter": 59,
+          "word": 19,
+          "wordLetter": 2,
+          "lemma": "l/2724",
+          "morph": "HRd/Ncfsa"
+        }
+      ]
+    },
+    {
+      "column": 60,
+      "sourceForm": "םצר",
+      "normalizedForm": "מצר",
+      "gematria": 330,
+      "occupants": [
+        {
+          "c": "ם",
+          "verse": "Exod.14.19",
+          "letter": 60,
+          "word": 13,
+          "wordLetter": 6,
+          "lemma": "m/6440",
+          "morph": "HR/Ncbpc/Sp3mp"
+        },
+        {
+          "c": "צ",
+          "verse": "Exod.14.20",
+          "letter": 13,
+          "word": 4,
+          "wordLetter": 2,
+          "lemma": "4714",
+          "morph": "HNp"
+        },
+        {
+          "c": "ר",
+          "verse": "Exod.14.21",
+          "letter": 60,
+          "word": 19,
+          "wordLetter": 3,
+          "lemma": "l/2724",
+          "morph": "HRd/Ncfsa"
+        }
+      ]
+    },
+    {
+      "column": 61,
+      "sourceForm": "ומב",
+      "normalizedForm": "ומב",
+      "gematria": 48,
+      "occupants": [
+        {
+          "c": "ו",
+          "verse": "Exod.14.19",
+          "letter": 61,
+          "word": 14,
+          "wordLetter": 1,
+          "lemma": "c/5975",
+          "morph": "HC/Vqw3ms"
+        },
+        {
+          "c": "מ",
+          "verse": "Exod.14.20",
+          "letter": 12,
+          "word": 4,
+          "wordLetter": 1,
+          "lemma": "4714",
+          "morph": "HNp"
+        },
+        {
+          "c": "ב",
+          "verse": "Exod.14.21",
+          "letter": 61,
+          "word": 19,
+          "wordLetter": 4,
+          "lemma": "l/2724",
+          "morph": "HRd/Ncfsa"
+        }
+      ]
+    },
+    {
+      "column": 62,
+      "sourceForm": "יהה",
+      "normalizedForm": "יהה",
+      "gematria": 20,
+      "occupants": [
+        {
+          "c": "י",
+          "verse": "Exod.14.19",
+          "letter": 62,
+          "word": 14,
+          "wordLetter": 2,
+          "lemma": "c/5975",
+          "morph": "HC/Vqw3ms"
+        },
+        {
+          "c": "ה",
+          "verse": "Exod.14.20",
+          "letter": 11,
+          "word": 3,
+          "wordLetter": 4,
+          "lemma": "4264",
+          "morph": "HNcbsc"
+        },
+        {
+          "c": "ה",
+          "verse": "Exod.14.21",
+          "letter": 62,
+          "word": 19,
+          "wordLetter": 5,
+          "lemma": "l/2724",
+          "morph": "HRd/Ncfsa"
+        }
+      ]
+    },
+    {
+      "column": 63,
+      "sourceForm": "ענו",
+      "normalizedForm": "ענו",
+      "gematria": 126,
+      "occupants": [
+        {
+          "c": "ע",
+          "verse": "Exod.14.19",
+          "letter": 63,
+          "word": 14,
+          "wordLetter": 3,
+          "lemma": "c/5975",
+          "morph": "HC/Vqw3ms"
+        },
+        {
+          "c": "נ",
+          "verse": "Exod.14.20",
+          "letter": 10,
+          "word": 3,
+          "wordLetter": 3,
+          "lemma": "4264",
+          "morph": "HNcbsc"
+        },
+        {
+          "c": "ו",
+          "verse": "Exod.14.21",
+          "letter": 63,
+          "word": 20,
+          "wordLetter": 1,
+          "lemma": "c/1234",
+          "morph": "HC/VNw3mp"
+        }
+      ]
+    },
+    {
+      "column": 64,
+      "sourceForm": "מחי",
+      "normalizedForm": "מחי",
+      "gematria": 58,
+      "occupants": [
+        {
+          "c": "מ",
+          "verse": "Exod.14.19",
+          "letter": 64,
+          "word": 14,
+          "wordLetter": 4,
+          "lemma": "c/5975",
+          "morph": "HC/Vqw3ms"
+        },
+        {
+          "c": "ח",
+          "verse": "Exod.14.20",
+          "letter": 9,
+          "word": 3,
+          "wordLetter": 2,
+          "lemma": "4264",
+          "morph": "HNcbsc"
+        },
+        {
+          "c": "י",
+          "verse": "Exod.14.21",
+          "letter": 64,
+          "word": 20,
+          "wordLetter": 2,
+          "lemma": "c/1234",
+          "morph": "HC/VNw3mp"
+        }
+      ]
+    },
+    {
+      "column": 65,
+      "sourceForm": "דמב",
+      "normalizedForm": "דמב",
+      "gematria": 46,
+      "occupants": [
+        {
+          "c": "ד",
+          "verse": "Exod.14.19",
+          "letter": 65,
+          "word": 14,
+          "wordLetter": 5,
+          "lemma": "c/5975",
+          "morph": "HC/Vqw3ms"
+        },
+        {
+          "c": "מ",
+          "verse": "Exod.14.20",
+          "letter": 8,
+          "word": 3,
+          "wordLetter": 1,
+          "lemma": "4264",
+          "morph": "HNcbsc"
+        },
+        {
+          "c": "ב",
+          "verse": "Exod.14.21",
+          "letter": 65,
+          "word": 20,
+          "wordLetter": 3,
+          "lemma": "c/1234",
+          "morph": "HC/VNw3mp"
+        }
+      ]
+    },
+    {
+      "column": 66,
+      "sourceForm": "מןק",
+      "normalizedForm": "מנק",
+      "gematria": 190,
+      "occupants": [
+        {
+          "c": "מ",
+          "verse": "Exod.14.19",
+          "letter": 66,
+          "word": 15,
+          "wordLetter": 1,
+          "lemma": "m/310 a",
+          "morph": "HR/R/Sp3mp"
+        },
+        {
+          "c": "ן",
+          "verse": "Exod.14.20",
+          "letter": 7,
+          "word": 2,
+          "wordLetter": 3,
+          "lemma": "996",
+          "morph": "HR"
+        },
+        {
+          "c": "ק",
+          "verse": "Exod.14.21",
+          "letter": 66,
+          "word": 20,
+          "wordLetter": 4,
+          "lemma": "c/1234",
+          "morph": "HC/VNw3mp"
+        }
+      ]
+    },
+    {
+      "column": 67,
+      "sourceForm": "איע",
+      "normalizedForm": "איע",
+      "gematria": 81,
+      "occupants": [
+        {
+          "c": "א",
+          "verse": "Exod.14.19",
+          "letter": 67,
+          "word": 15,
+          "wordLetter": 2,
+          "lemma": "m/310 a",
+          "morph": "HR/R/Sp3mp"
+        },
+        {
+          "c": "י",
+          "verse": "Exod.14.20",
+          "letter": 6,
+          "word": 2,
+          "wordLetter": 2,
+          "lemma": "996",
+          "morph": "HR"
+        },
+        {
+          "c": "ע",
+          "verse": "Exod.14.21",
+          "letter": 67,
+          "word": 20,
+          "wordLetter": 5,
+          "lemma": "c/1234",
+          "morph": "HC/VNw3mp"
+        }
+      ]
+    },
+    {
+      "column": 68,
+      "sourceForm": "חבו",
+      "normalizedForm": "חבו",
+      "gematria": 16,
+      "occupants": [
+        {
+          "c": "ח",
+          "verse": "Exod.14.19",
+          "letter": 68,
+          "word": 15,
+          "wordLetter": 3,
+          "lemma": "m/310 a",
+          "morph": "HR/R/Sp3mp"
+        },
+        {
+          "c": "ב",
+          "verse": "Exod.14.20",
+          "letter": 5,
+          "word": 2,
+          "wordLetter": 1,
+          "lemma": "996",
+          "morph": "HR"
+        },
+        {
+          "c": "ו",
+          "verse": "Exod.14.21",
+          "letter": 68,
+          "word": 20,
+          "wordLetter": 6,
+          "lemma": "c/1234",
+          "morph": "HC/VNw3mp"
+        }
+      ]
+    },
+    {
+      "column": 69,
+      "sourceForm": "ראה",
+      "normalizedForm": "ראה",
+      "gematria": 206,
+      "occupants": [
+        {
+          "c": "ר",
+          "verse": "Exod.14.19",
+          "letter": 69,
+          "word": 15,
+          "wordLetter": 4,
+          "lemma": "m/310 a",
+          "morph": "HR/R/Sp3mp"
+        },
+        {
+          "c": "א",
+          "verse": "Exod.14.20",
+          "letter": 4,
+          "word": 1,
+          "wordLetter": 4,
+          "lemma": "c/935",
+          "morph": "HC/Vqw3ms"
+        },
+        {
+          "c": "ה",
+          "verse": "Exod.14.21",
+          "letter": 69,
+          "word": 21,
+          "wordLetter": 1,
+          "lemma": "d/4325",
+          "morph": "HTd/Ncmpa"
+        }
+      ]
+    },
+    {
+      "column": 70,
+      "sourceForm": "יבמ",
+      "normalizedForm": "יבמ",
+      "gematria": 52,
+      "occupants": [
+        {
+          "c": "י",
+          "verse": "Exod.14.19",
+          "letter": 70,
+          "word": 15,
+          "wordLetter": 5,
+          "lemma": "m/310 a",
+          "morph": "HR/R/Sp3mp"
+        },
+        {
+          "c": "ב",
+          "verse": "Exod.14.20",
+          "letter": 3,
+          "word": 1,
+          "wordLetter": 3,
+          "lemma": "c/935",
+          "morph": "HC/Vqw3ms"
+        },
+        {
+          "c": "מ",
+          "verse": "Exod.14.21",
+          "letter": 70,
+          "word": 21,
+          "wordLetter": 2,
+          "lemma": "d/4325",
+          "morph": "HTd/Ncmpa"
+        }
+      ]
+    },
+    {
+      "column": 71,
+      "sourceForm": "היי",
+      "normalizedForm": "היי",
+      "gematria": 25,
+      "occupants": [
+        {
+          "c": "ה",
+          "verse": "Exod.14.19",
+          "letter": 71,
+          "word": 15,
+          "wordLetter": 6,
+          "lemma": "m/310 a",
+          "morph": "HR/R/Sp3mp"
+        },
+        {
+          "c": "י",
+          "verse": "Exod.14.20",
+          "letter": 2,
+          "word": 1,
+          "wordLetter": 2,
+          "lemma": "c/935",
+          "morph": "HC/Vqw3ms"
+        },
+        {
+          "c": "י",
+          "verse": "Exod.14.21",
+          "letter": 71,
+          "word": 21,
+          "wordLetter": 3,
+          "lemma": "d/4325",
+          "morph": "HTd/Ncmpa"
+        }
+      ]
+    },
+    {
+      "column": 72,
+      "sourceForm": "םום",
+      "normalizedForm": "מומ",
+      "gematria": 86,
+      "occupants": [
+        {
+          "c": "ם",
+          "verse": "Exod.14.19",
+          "letter": 72,
+          "word": 15,
+          "wordLetter": 7,
+          "lemma": "m/310 a",
+          "morph": "HR/R/Sp3mp"
+        },
+        {
+          "c": "ו",
+          "verse": "Exod.14.20",
+          "letter": 1,
+          "word": 1,
+          "wordLetter": 1,
+          "lemma": "c/935",
+          "morph": "HC/Vqw3ms"
+        },
+        {
+          "c": "ם",
+          "verse": "Exod.14.21",
+          "letter": 72,
+          "word": 21,
+          "wordLetter": 4,
+          "lemma": "d/4325",
+          "morph": "HTd/Ncmpa"
+        }
+      ]
+    }
+  ],
+  "source": {
+    "book": "Exod",
+    "upstreamBlob": "9397e001f25d14353793a3924d4e9c605cecfc6c",
+    "derivedBlob": "ca4f045db88bfb4e3eaf55fcabf9aa70b14424e1",
+    "license": "WLC public domain; OSHB annotations CC BY 4.0",
+    "policy": "primary w elements outside notes; preserve source spelling and segmentation slash; no section markers in consonantal stream"
+  }
+}
