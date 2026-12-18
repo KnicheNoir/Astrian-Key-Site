@@ -1,0 +1,124 @@
+{
+  "schema": "atc.verse-constellation.regression/1",
+  "date": "2026-12-18",
+  "sourceCommit": "e94e56f894427357e2375cb7bfc233ae33ad40bd",
+  "execution": "Connected JS exact repository readbacks with isolated CommonJS adapters; no browser execution",
+  "stdout": [
+    "PASS 23 verse constellation assertions",
+    "PASS 32 translation alignment assertions",
+    "PASS 30 discovery assertions",
+    "PASS 27 research journal assertions"
+  ],
+  "actualCorpusComparisons": [
+    {
+      "book": "Gen",
+      "verses": 1533,
+      "words": 20612,
+      "letters": 78069,
+      "sourceBlob": "09ac9cab0a47c5fae8d747c2868f1cf50d6d1131",
+      "firstVerse": "Gen.1.1",
+      "firstGematria": 2701,
+      "firstLetters": 28,
+      "status": "PASS"
+    },
+    {
+      "book": "Obad",
+      "verses": 21,
+      "words": 291,
+      "letters": 1119,
+      "sourceBlob": "17496d001587f142484239a7337380c68a30e77e",
+      "firstVerse": "Obad.1.1",
+      "firstGematria": 3286,
+      "firstLetters": 76,
+      "status": "PASS"
+    },
+    {
+      "book": "Ruth",
+      "verses": 85,
+      "words": 1294,
+      "letters": 4947,
+      "sourceBlob": "1f4a59a804900a13ace95054f60f854f15a53bb1",
+      "firstVerse": "Ruth.1.1",
+      "firstGematria": 4222,
+      "firstLetters": 75,
+      "status": "PASS"
+    }
+  ],
+  "qualification": "Cross-implementation arithmetic and coordinate comparison on ATC source rows; not independent manuscript verification. Journal receipt shape accepted with synthetic digest, actual Web Crypto not executed.",
+  "static": {
+    "uniqueHtmlIds": 143,
+    "missing": [],
+    "dupes": [],
+    "syntax": "PASS"
+  },
+  "fileBlobs": [
+    {
+      "path": "atc/verse-constellation.js",
+      "gitBlob": "bbc9b25a9e85bb4e8b2b88a2badffc73b8ff6439"
+    },
+    {
+      "path": "atc/verse-constellation.test.cjs",
+      "gitBlob": "4ec95f4a9fd21faad1ce706f499bc5285a919cb7"
+    },
+    {
+      "path": "atc/translation-overlay.js",
+      "gitBlob": "663e1370ff381213576574dd99a87cbd25963205"
+    },
+    {
+      "path": "atc/translation-overlay.test.cjs",
+      "gitBlob": "4d7ed65ab2b4e4518f696f5210f31313e07043c4"
+    },
+    {
+      "path": "atc/discovery-paths.js",
+      "gitBlob": "13b125130e0c1471589d8b5e19e043294b1c54c0"
+    },
+    {
+      "path": "atc/discovery-paths.test.cjs",
+      "gitBlob": "1cd6cafd08e3dedff6159c10e7dfde1296151876"
+    },
+    {
+      "path": "atc/research-journal.js",
+      "gitBlob": "d70da03b22c5713e8afab94523b2f683c0e0cc75"
+    },
+    {
+      "path": "atc/research-journal.test.cjs",
+      "gitBlob": "20aa255febff15bbe6cff78f11e365b6dff871de"
+    },
+    {
+      "path": "atc/verse-constellation-ui.js",
+      "gitBlob": "ff48df8c59196f8d7b32954bf4a397bb7d55c78e"
+    },
+    {
+      "path": "atc/research-journal-ui.js",
+      "gitBlob": "d7ae26a3fb962f4a38a12f02f3a4a66f946e5618"
+    },
+    {
+      "path": "atc/app.js",
+      "gitBlob": "6460e62f14280129205e2771c387de6a1d98c920"
+    },
+    {
+      "path": "atc/index.html",
+      "gitBlob": "f5a8735e0d44a6c1425b6597c01b476ea5c0dba1"
+    },
+    {
+      "path": "atc/engine.js",
+      "gitBlob": "b5065d3b42d22219c381f029f872832d9240c996"
+    },
+    {
+      "path": "atc/navigation.js",
+      "gitBlob": "8a874851027d77396f3fb5a4b0f6c847268db0e7"
+    },
+    {
+      "path": "atc/data/Gen.json",
+      "gitBlob": "246cefd9e78399e2b78dc36ca4735d7320e89eaf"
+    },
+    {
+      "path": "atc/data/Obad.json",
+      "gitBlob": "fb421a46bcf19f7213e92caf777bdd2c721e9556"
+    },
+    {
+      "path": "atc/data/Ruth.json",
+      "gitBlob": "2d73aba45a8ac47cbb0117f10b6d8453a7d6fc5e"
+    }
+  ]
+}
