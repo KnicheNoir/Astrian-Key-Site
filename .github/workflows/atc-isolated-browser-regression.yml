@@ -1,0 +1,30 @@
+name: ATC isolated browser and filesystem regression
+on:
+  push:
+    branches: [atc/cartographer-browser-verification-v01]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  filesystem:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: node atc/phase1-full.test.cjs
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -m venv /tmp/atc-browser-venv
+          /tmp/atc-browser-venv/bin/pip install playwright==1.52.0
+          /tmp/atc-browser-venv/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/atc-browser-venv/bin/python atc/browser-regression.py --report atc-browser-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: atc-browser-report
+          path: atc-browser-report.json
+          if-no-files-found: warn
