@@ -39,7 +39,7 @@ function render(){
   const grammar=panel("Grammar and vocabulary","Source morphological tags are annotations, not a complete syntactic parse.");
   for(const w of p.words)grammar.append(el("p","#"+w.ordinal+" "+w.consonants+" · "+w.lemma+" · "+w.morph));jump(grammar,"subject");grid.append(grammar);
   const traverse=panel("Paths and relationships","Investigate exact traversals, compare lexical distances and preserve source coordinates.");
-  for(const [label,id] of [["Signed skips","elsSweep"],["Relational paths","relationalELS"],["Lexical distances","lexicalDistance"],["72 triplets","tripletAtlas"]])traverse.append(button(label,()=>scroll(id)));grid.append(traverse);
+  for(const [label,id] of [["Signed skips","elsSweep"],["Word-boundary paths","wordEdges"],["Relational paths","relationalELS"],["Lexical distances","lexicalDistance"],["72 triplets","tripletAtlas"]])traverse.append(button(label,()=>scroll(id)));grid.append(traverse);
   const art=panel("Sonic and geometric Atelier","Create from the focused Hebrew text. Numerical artistic mapping, not historical cantillation.");
   art.append(button("Take verse to Atelier",()=>{const input=$("atelierText");if(input.value&&input.value!==p.words.map(w=>w.consonants).join(" ")&&!confirm("Replace the current Atelier input with this verse?"))return;input.value=p.words.map(w=>w.consonants).join(" ");input.dispatchEvent(new Event("input",{bubbles:true}));scroll("atelier")}));grid.append(art);
   const journal=panel("Private research leads","Related entries are matched by verse range and exact single-book source metadata; receipt-only and multi-book entries are not inferred.");
@@ -47,6 +47,7 @@ function render(){
   journal.append(el("p",related.length?related.length+" related session entries":"No matching entries in the open session journal."));
   for(const e of related)journal.append(el("p",e.kind+" · "+e.title));
   journal.append(button("Open my journal",()=>scroll("researchJournal")));grid.append(journal);
+  if(globalThis.ATCInheritanceUI)grid.append(ATCInheritanceUI.panel(p.verse,source,data));
   out.append(grid);
   const prov=el("p","Source: "+source.source+" · "+source.blob+" · "+source.license);prov.className="verseSource";out.append(prov);
  }catch(e){current=null;out.replaceChildren();$("verseConstellationExport").disabled=true;$("verseConstellationFocus").disabled=true;status.textContent=e.message}
