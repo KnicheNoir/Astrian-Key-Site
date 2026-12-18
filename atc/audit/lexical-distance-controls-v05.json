@@ -1,0 +1,107 @@
+{
+  "schema": "atc.lexical-distance-controls/1",
+  "fixture": [
+    [
+      "Gen.1.1",
+      [
+        [
+          "אֵת",
+          "853",
+          "HTo"
+        ],
+        [
+          "אֵת",
+          "854",
+          "HR"
+        ],
+        [
+          "אוֹר",
+          "216",
+          "HNcmsa"
+        ]
+      ]
+    ],
+    [
+      "Gen.1.2",
+      [
+        [
+          "אוֹר",
+          "215 a",
+          "HV"
+        ],
+        [
+          "אור",
+          "215 b",
+          "HV"
+        ],
+        [
+          "אור",
+          "215",
+          "HV"
+        ]
+      ]
+    ],
+    [
+      "Exod.1.1",
+      [
+        [
+          "אור",
+          "215 a",
+          "HV"
+        ]
+      ]
+    ]
+  ],
+  "querySelectors": [
+    {
+      "mode": "form",
+      "value": "אור"
+    },
+    {
+      "mode": "form",
+      "value": "את"
+    },
+    {
+      "mode": "base",
+      "value": "215"
+    },
+    {
+      "mode": "lemma",
+      "value": "215 a"
+    },
+    {
+      "mode": "lemma",
+      "value": "215 b"
+    },
+    {
+      "mode": "lemma",
+      "value": "215"
+    },
+    {
+      "mode": "base",
+      "value": "853"
+    },
+    {
+      "mode": "base",
+      "value": "854"
+    },
+    {
+      "mode": "base",
+      "value": "216"
+    }
+  ],
+  "metrics": [
+    "letter",
+    "word",
+    "verse"
+  ],
+  "bounds": [
+    0,
+    1,
+    3,
+    50
+  ],
+  "cases": 972,
+  "failures": 0,
+  "method": "independent exhaustive ordered pairs over small synthetic control; preserves exact annotation suffix, identical form vs lexical identity, zero verse distance, direction and no cross-book pair"
+}
