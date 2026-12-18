@@ -26,6 +26,13 @@ const assertions=(function tests(A){
  reject(()=>A.validate({...input,rows:[row,{...row,target:"Gen.1.2",sourceRef:"Ｇｅｎ.１.１",note:"shift"}]}),"compatibility character bypass");
  reject(()=>A.validate({...input,rows:[{...row,sourceRef:"Gen.1.1\n"}]}),"control character");
  ok(A.validate({...input,rows:[{...row,sourceRef:"Genesis 1:1",note:"Edition coordinate format"}]}).index.get("Gen.1.1").sourceRef==="Genesis 1:1","preserve distinct source convention");
+ ok(Object.isFrozen(v)&&Object.isFrozen(v.index)&&Object.isFrozen(v.edition),"frozen wrapper and facade");
+ ok(typeof v.index.set==="undefined"&&typeof v.index.delete==="undefined"&&typeof v.index.clear==="undefined","no mutating Map API");
+ ok(v.index.has("Gen.1.1")&&v.index.size===2,"read-only lookups");
+ ok(Object.isFrozen(v.index.get("Gen.1.1")),"frozen row");
+ const original=v.index.get("Gen.1.1").text;try{v.index.get("Gen.1.1").text="changed"}catch(e){};ok(v.index.get("Gen.1.1").text===original,"cannot change validated text");
+ try{v.index={get:()=>null}}catch(e){};ok(A.coverage(v,[["Gen.1.1"]]).reviewed.length===1,"cannot replace lookup");
+ const mutable={...row};const snapshot=A.validate({...input,rows:[mutable]});mutable.text="changed";ok(snapshot.index.get("Gen.1.1").text===row.text,"supplier object mutation isolated");
  return assertions;
 })(A);
 console.log("PASS "+assertions+" translation alignment assertions");
