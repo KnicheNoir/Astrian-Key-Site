@@ -1,0 +1,623 @@
+{
+  "schema": "atc.full-corpus-runtime-audit/1",
+  "source": "atc/corpus-reader-v02@878d962a5061e3d1b1a8d6aca4423767030cf37a",
+  "method": "All 39 derived source blobs read and audited using original engine, navigation and independent direct string scan; not independent manuscript collation",
+  "totals": {
+    "books": 39,
+    "chapters": 929,
+    "verses": 23213,
+    "words": 305507,
+    "letters": 1197042,
+    "gematria": 78091408,
+    "els": [
+      {
+        "target": "תורה",
+        "step": 50,
+        "hits": 42
+      },
+      {
+        "target": "תורה",
+        "step": -50,
+        "hits": 32
+      },
+      {
+        "target": "אור",
+        "step": 1,
+        "hits": 301
+      },
+      {
+        "target": "אור",
+        "step": -1,
+        "hits": 796
+      }
+    ]
+  },
+  "failures": [],
+  "books": [
+    {
+      "book": "1Chr",
+      "blob": "3ee45caed1f3fd09aaf2f0411e7abc51a62df0c5",
+      "verses": 943,
+      "chapters": 29,
+      "words": 10747,
+      "letters": 44558,
+      "gematria": 2764738,
+      "els": [
+        0,
+        0,
+        9,
+        47
+      ]
+    },
+    {
+      "book": "1Kgs",
+      "blob": "a1062fa31e746f294d3c3fb1aec03d554fb434b4",
+      "verses": 817,
+      "chapters": 22,
+      "words": 13140,
+      "letters": 50623,
+      "gematria": 3359013,
+      "els": [
+        1,
+        0,
+        4,
+        33
+      ]
+    },
+    {
+      "book": "1Sam",
+      "blob": "4c1dcb0aeebcd1bd588cdcc13b51d615ef1561cc",
+      "verses": 811,
+      "chapters": 31,
+      "words": 13264,
+      "letters": 51354,
+      "gematria": 3196589,
+      "els": [
+        1,
+        2,
+        9,
+        32
+      ]
+    },
+    {
+      "book": "2Chr",
+      "blob": "c427b2af198830e7c994524863be716cc1e09bf6",
+      "verses": 822,
+      "chapters": 36,
+      "words": 13316,
+      "letters": 54920,
+      "gematria": 3436249,
+      "els": [
+        5,
+        1,
+        4,
+        36
+      ]
+    },
+    {
+      "book": "2Kgs",
+      "blob": "6c42e5ad3d197975f406d85e2f1429587ca3815f",
+      "verses": 719,
+      "chapters": 25,
+      "words": 12281,
+      "letters": 47837,
+      "gematria": 3095337,
+      "els": [
+        3,
+        2,
+        10,
+        43
+      ]
+    },
+    {
+      "book": "2Sam",
+      "blob": "a8038a052a8eb839b8098020c121f94de2ebbf92",
+      "verses": 695,
+      "chapters": 24,
+      "words": 11039,
+      "letters": 42178,
+      "gematria": 2563921,
+      "els": [
+        0,
+        1,
+        28,
+        33
+      ]
+    },
+    {
+      "book": "Amos",
+      "blob": "c7d651dc5c8f524778473ff437c5a1c2ce56ad6b",
+      "verses": 146,
+      "chapters": 9,
+      "words": 2042,
+      "letters": 8033,
+      "gematria": 516729,
+      "els": [
+        0,
+        0,
+        6,
+        5
+      ]
+    },
+    {
+      "book": "Dan",
+      "blob": "0e2f7d9287fdf0a33557f5eec8428082e2465f70",
+      "verses": 357,
+      "chapters": 12,
+      "words": 5919,
+      "letters": 24291,
+      "gematria": 1438998,
+      "els": [
+        0,
+        0,
+        6,
+        15
+      ]
+    },
+    {
+      "book": "Deut",
+      "blob": "747361f45b4780b14810544110c3bb6302008f26",
+      "verses": 959,
+      "chapters": 34,
+      "words": 14294,
+      "letters": 54910,
+      "gematria": 3777134,
+      "els": [
+        4,
+        4,
+        5,
+        31
+      ]
+    },
+    {
+      "book": "Eccl",
+      "blob": "7b7dcb5f4fbcaba6be76aadecee7ce55453b80e4",
+      "verses": 222,
+      "chapters": 12,
+      "words": 2987,
+      "letters": 10969,
+      "gematria": 723791,
+      "els": [
+        2,
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "book": "Esth",
+      "blob": "982f49e0772367d8c80afe3dd639cf82cba8a6fa",
+      "verses": 167,
+      "chapters": 10,
+      "words": 3045,
+      "letters": 12112,
+      "gematria": 855527,
+      "els": [
+        0,
+        0,
+        1,
+        7
+      ]
+    },
+    {
+      "book": "Exod",
+      "blob": "ca4f045db88bfb4e3eaf55fcabf9aa70b14424e1",
+      "verses": 1213,
+      "chapters": 40,
+      "words": 16713,
+      "letters": 63531,
+      "gematria": 4639057,
+      "els": [
+        8,
+        1,
+        13,
+        53
+      ]
+    },
+    {
+      "book": "Ezek",
+      "blob": "61c884b26f28c0ecc83f6c462574b3e686770a1f",
+      "verses": 1273,
+      "chapters": 48,
+      "words": 18730,
+      "letters": 74499,
+      "gematria": 5105426,
+      "els": [
+        3,
+        2,
+        6,
+        45
+      ]
+    },
+    {
+      "book": "Ezra",
+      "blob": "b250c62de9201e7b163d97c25269ae8c9bfbf7a0",
+      "verses": 280,
+      "chapters": 10,
+      "words": 3754,
+      "letters": 15764,
+      "gematria": 985283,
+      "els": [
+        0,
+        1,
+        4,
+        3
+      ]
+    },
+    {
+      "book": "Gen",
+      "blob": "246cefd9e78399e2b78dc36ca4735d7320e89eaf",
+      "verses": 1533,
+      "chapters": 50,
+      "words": 20612,
+      "letters": 78069,
+      "gematria": 5106328,
+      "els": [
+        3,
+        3,
+        16,
+        65
+      ]
+    },
+    {
+      "book": "Hab",
+      "blob": "14ca0e707264a75816cdb3642a24fea46c7bbf26",
+      "verses": 56,
+      "chapters": 3,
+      "words": 671,
+      "letters": 2598,
+      "gematria": 162567,
+      "els": [
+        0,
+        0,
+        2,
+        2
+      ]
+    },
+    {
+      "book": "Hag",
+      "blob": "545124df5cc5574459e10485c096946707c2bee8",
+      "verses": 38,
+      "chapters": 2,
+      "words": 600,
+      "letters": 2336,
+      "gematria": 138554,
+      "els": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "book": "Hos",
+      "blob": "ba68d865a47fbffd9ad9bb62d1032906b927422e",
+      "verses": 197,
+      "chapters": 14,
+      "words": 2381,
+      "letters": 9385,
+      "gematria": 575360,
+      "els": [
+        0,
+        0,
+        3,
+        5
+      ]
+    },
+    {
+      "book": "Isa",
+      "blob": "556f817314a45d32b15b628fbd4132bf3c60a32b",
+      "verses": 1291,
+      "chapters": 66,
+      "words": 16932,
+      "letters": 66888,
+      "gematria": 4228821,
+      "els": [
+        0,
+        1,
+        46,
+        35
+      ]
+    },
+    {
+      "book": "Jer",
+      "blob": "64788862626aa3f6fceff6f96137ce450e7c1e62",
+      "verses": 1364,
+      "chapters": 52,
+      "words": 21836,
+      "letters": 84912,
+      "gematria": 5410434,
+      "els": [
+        2,
+        3,
+        15,
+        50
+      ]
+    },
+    {
+      "book": "Job",
+      "blob": "6d6fec95143998a3ebf2b18c65ff244ddd04dbe7",
+      "verses": 1070,
+      "chapters": 42,
+      "words": 8343,
+      "letters": 31862,
+      "gematria": 2018172,
+      "els": [
+        0,
+        1,
+        35,
+        20
+      ]
+    },
+    {
+      "book": "Joel",
+      "blob": "35429e0eadc65cd3028f5eb867756b42f5ba8952",
+      "verses": 73,
+      "chapters": 4,
+      "words": 957,
+      "letters": 3872,
+      "gematria": 227748,
+      "els": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "book": "Jonah",
+      "blob": "789c4a9f6698b7383048f6d8b2bbacbb4b57cc23",
+      "verses": 48,
+      "chapters": 4,
+      "words": 688,
+      "letters": 2700,
+      "gematria": 149331,
+      "els": [
+        0,
+        0,
+        0,
+        5
+      ]
+    },
+    {
+      "book": "Josh",
+      "blob": "e214c7efe156c8d88c97059b631c940c2c80bcde",
+      "verses": 658,
+      "chapters": 24,
+      "words": 10051,
+      "letters": 39807,
+      "gematria": 2595459,
+      "els": [
+        0,
+        3,
+        3,
+        40
+      ]
+    },
+    {
+      "book": "Judg",
+      "blob": "a3ed8004135d46141dec188947a641c1933ddb72",
+      "verses": 618,
+      "chapters": 21,
+      "words": 9885,
+      "letters": 38944,
+      "gematria": 2489077,
+      "els": [
+        1,
+        0,
+        4,
+        39
+      ]
+    },
+    {
+      "book": "Lam",
+      "blob": "1f47f2dbda5ce331021846938587ad86948bbe4f",
+      "verses": 154,
+      "chapters": 5,
+      "words": 1542,
+      "letters": 5980,
+      "gematria": 375484,
+      "els": [
+        0,
+        0,
+        1,
+        4
+      ]
+    },
+    {
+      "book": "Lev",
+      "blob": "5a2c1bce8b979289655447a1ae0b9c478020cddf",
+      "verses": 859,
+      "chapters": 27,
+      "words": 11950,
+      "letters": 44795,
+      "gematria": 3137290,
+      "els": [
+        3,
+        3,
+        6,
+        32
+      ]
+    },
+    {
+      "book": "Mal",
+      "blob": "f12c6468999b7c18bc17c981f78f3a04cdb9d255",
+      "verses": 55,
+      "chapters": 3,
+      "words": 876,
+      "letters": 3450,
+      "gematria": 225548,
+      "els": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "book": "Mic",
+      "blob": "2a5ded4f58c6291b7dc0473c020bda64349b1d37",
+      "verses": 105,
+      "chapters": 7,
+      "words": 1396,
+      "letters": 5570,
+      "gematria": 366484,
+      "els": [
+        0,
+        1,
+        3,
+        0
+      ]
+    },
+    {
+      "book": "Nah",
+      "blob": "3d326752235ca31feaf41f83efcaa0b4f71558ba",
+      "verses": 47,
+      "chapters": 3,
+      "words": 558,
+      "letters": 2252,
+      "gematria": 131925,
+      "els": [
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "book": "Neh",
+      "blob": "832eed14df7c8d2ac328359c1b337481829a4fcb",
+      "verses": 405,
+      "chapters": 13,
+      "words": 5312,
+      "letters": 22513,
+      "gematria": 1411783,
+      "els": [
+        1,
+        0,
+        6,
+        7
+      ]
+    },
+    {
+      "book": "Num",
+      "blob": "5cf859fc2d0a0ee3c4a72fb8f479f5a9b7d6716d",
+      "verses": 1289,
+      "chapters": 36,
+      "words": 16413,
+      "letters": 63545,
+      "gematria": 4350383,
+      "els": [
+        3,
+        2,
+        10,
+        53
+      ]
+    },
+    {
+      "book": "Obad",
+      "blob": "fb421a46bcf19f7213e92caf777bdd2c721e9556",
+      "verses": 21,
+      "chapters": 1,
+      "words": 291,
+      "letters": 1119,
+      "gematria": 72792,
+      "els": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "book": "Prov",
+      "blob": "fd11b3fd2a487f7f90f27ffab82c24b3cbc3b010",
+      "verses": 915,
+      "chapters": 31,
+      "words": 6915,
+      "letters": 26507,
+      "gematria": 1866460,
+      "els": [
+        1,
+        0,
+        10,
+        8
+      ]
+    },
+    {
+      "book": "Ps",
+      "blob": "e89896d3405a21fe2f9ed01efae1afde843e20f1",
+      "verses": 2527,
+      "chapters": 150,
+      "words": 19587,
+      "letters": 78833,
+      "gematria": 4937962,
+      "els": [
+        0,
+        1,
+        28,
+        27
+      ]
+    },
+    {
+      "book": "Ruth",
+      "blob": "2d73aba45a8ac47cbb0117f10b6d8453a7d6fc5e",
+      "verses": 85,
+      "chapters": 4,
+      "words": 1294,
+      "letters": 4947,
+      "gematria": 364845,
+      "els": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "book": "Song",
+      "blob": "2136e54120b2e20628a47280343b39681dc22558",
+      "verses": 117,
+      "chapters": 8,
+      "words": 1251,
+      "letters": 5151,
+      "gematria": 354444,
+      "els": [
+        0,
+        0,
+        0,
+        6
+      ]
+    },
+    {
+      "book": "Zech",
+      "blob": "f355c1e7b5257db3e7d943aba8e79a7d53a9f29d",
+      "verses": 211,
+      "chapters": 14,
+      "words": 3128,
+      "letters": 12432,
+      "gematria": 753338,
+      "els": [
+        0,
+        0,
+        2,
+        10
+      ]
+    },
+    {
+      "book": "Zeph",
+      "blob": "bc614ed7523f0c577fe97b1b4403e182d2d1d3e0",
+      "verses": 53,
+      "chapters": 3,
+      "words": 767,
+      "letters": 2996,
+      "gematria": 183027,
+      "els": [
+        0,
+        0,
+        1,
+        0
+      ]
+    }
+  ]
+}
