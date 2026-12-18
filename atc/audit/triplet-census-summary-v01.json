@@ -1,0 +1,1544 @@
+{
+  "schema": "atc.triplet-census/1",
+  "sourceCommit": "b026e23c0cbb0b69d1d3463cd991a1604b8771e5",
+  "method": "69 distinct final-letter-normalized Exodus triplet forms from 72 indexed columns; exact complete source w tokens, signed skips ±1..5 within each verse, consecutive initial/final word edges both directions; excluded Exodus 14:19–21; ordered consecutive source-column pairs as six-letter signed skips; candidate geometry three consecutive 72-consonant verses; conditional expected counts from uniform within-verse letter or edge inventory permutations, no variance or significance evaluated.",
+  "distinctBooks": 39,
+  "verses": 23210,
+  "words": 305451,
+  "letters": 1196826,
+  "anyVerses": 22925,
+  "methods": {
+    "word": 1193,
+    "els": 251810,
+    "first": 14817,
+    "last": 19402
+  },
+  "expected": {
+    "els": 272815.13268708665,
+    "first": 16426.97584342212,
+    "last": 19991.36777104259
+  },
+  "opportunities": {
+    "els": 10575728,
+    "first": 518062,
+    "last": 518062
+  },
+  "steps": {
+    "1": 19170,
+    "2": 25492,
+    "3": 25390,
+    "4": 25507,
+    "5": 25715,
+    "-1": 25189,
+    "-3": 25751,
+    "-2": 29402,
+    "-5": 24796,
+    "-4": 25398
+  },
+  "nameCounts": {
+    "והו": 12578,
+    "ילי": 10984,
+    "סיט": 36,
+    "עלמ": 2756,
+    "מהש": 3423,
+    "ללה": 5043,
+    "אכא": 3756,
+    "כהת": 1972,
+    "הזי": 663,
+    "אלד": 1720,
+    "לאו": 8401,
+    "ההע": 3498,
+    "יזל": 538,
+    "מבה": 3651,
+    "הרי": 5626,
+    "הקמ": 1107,
+    "כלי": 5198,
+    "לוו": 7686,
+    "פהל": 1044,
+    "נלכ": 1758,
+    "ייי": 11060,
+    "מלה": 5986,
+    "חהו": 1989,
+    "נתה": 2228,
+    "האא": 6109,
+    "ירת": 3091,
+    "שאה": 4943,
+    "ריי": 6276,
+    "אומ": 8144,
+    "לכב": 2711,
+    "ושר": 3036,
+    "יחו": 3413,
+    "להח": 1561,
+    "כוק": 605,
+    "מנד": 1123,
+    "אני": 6022,
+    "חעמ": 564,
+    "רהע": 1925,
+    "ייז": 682,
+    "ההה": 9478,
+    "מיכ": 4325,
+    "וול": 7686,
+    "ילה": 9329,
+    "סאל": 383,
+    "ערי": 3288,
+    "עשל": 1733,
+    "מיה": 10656,
+    "דני": 2295,
+    "החש": 1024,
+    "עממ": 2540,
+    "ננא": 1727,
+    "נית": 2897,
+    "פוי": 2013,
+    "נממ": 3544,
+    "ייל": 8493,
+    "הרח": 972,
+    "מצר": 2038,
+    "ומב": 4877,
+    "יהה": 11325,
+    "ענו": 2516,
+    "מחי": 2431,
+    "דמב": 1280,
+    "מנק": 563,
+    "איע": 3782,
+    "חבו": 1687,
+    "ראה": 6540,
+    "יבמ": 5940,
+    "היי": 10723,
+    "מומ": 8231
+  },
+  "orderedPairMatches": 173,
+  "distinctPairForms": 32,
+  "pairGroups": [
+    {
+      "key": "48 מיהוהו",
+      "count": 105,
+      "examples": [
+        {
+          "verse": "Gen.26.25",
+          "gematria": 2636,
+          "target": "מיהוהו",
+          "columns": [
+            48
+          ],
+          "step": 1,
+          "positions": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        },
+        {
+          "verse": "Num.16.3",
+          "gematria": 4347,
+          "target": "מיהוהו",
+          "columns": [
+            48
+          ],
+          "step": 1,
+          "positions": [
+            55,
+            56,
+            57,
+            58,
+            59,
+            60
+          ]
+        },
+        {
+          "verse": "Num.32.22",
+          "gematria": 4604,
+          "target": "מיהוהו",
+          "columns": [
+            48
+          ],
+          "step": 1,
+          "positions": [
+            38,
+            39,
+            40,
+            41,
+            42,
+            43
+          ]
+        }
+      ]
+    },
+    {
+      "key": "17 לאוכלי",
+      "count": 10,
+      "examples": [
+        {
+          "verse": "Josh.8.9",
+          "gematria": 3442,
+          "target": "לאוכלי",
+          "columns": [
+            17
+          ],
+          "step": -1,
+          "positions": [
+            18,
+            17,
+            16,
+            15,
+            14,
+            13
+          ]
+        },
+        {
+          "verse": "Josh.9.6",
+          "gematria": 4417,
+          "target": "לאוכלי",
+          "columns": [
+            17
+          ],
+          "step": -1,
+          "positions": [
+            7,
+            6,
+            5,
+            4,
+            3,
+            2
+          ]
+        },
+        {
+          "verse": "Josh.22.6",
+          "gematria": 1257,
+          "target": "לאוכלי",
+          "columns": [
+            17
+          ],
+          "step": -1,
+          "positions": [
+            24,
+            23,
+            22,
+            21,
+            20,
+            19
+          ]
+        }
+      ]
+    },
+    {
+      "key": "1 והוילי",
+      "count": 7,
+      "examples": [
+        {
+          "verse": "1Sam.14.34",
+          "gematria": 7516,
+          "target": "והוילי",
+          "columns": [
+            1
+          ],
+          "step": -5,
+          "positions": [
+            111,
+            106,
+            101,
+            96,
+            91,
+            86
+          ]
+        },
+        {
+          "verse": "2Sam.19.14",
+          "gematria": 5239,
+          "target": "והוילי",
+          "columns": [
+            1
+          ],
+          "step": -2,
+          "positions": [
+            44,
+            42,
+            40,
+            38,
+            36,
+            34
+          ]
+        },
+        {
+          "verse": "1Kgs.2.23",
+          "gematria": 3269,
+          "target": "והוילי",
+          "columns": [
+            1
+          ],
+          "step": -2,
+          "positions": [
+            40,
+            38,
+            36,
+            34,
+            32,
+            30
+          ]
+        }
+      ]
+    },
+    {
+      "key": "22 ייימלה",
+      "count": 6,
+      "examples": [
+        {
+          "verse": "Deut.25.15",
+          "gematria": 3274,
+          "target": "ייימלה",
+          "columns": [
+            22
+          ],
+          "step": -3,
+          "positions": [
+            46,
+            43,
+            40,
+            37,
+            34,
+            31
+          ]
+        },
+        {
+          "verse": "1Sam.30.13",
+          "gematria": 4337,
+          "target": "ייימלה",
+          "columns": [
+            22
+          ],
+          "step": 2,
+          "positions": [
+            69,
+            71,
+            73,
+            75,
+            77,
+            79
+          ]
+        },
+        {
+          "verse": "2Sam.18.2",
+          "gematria": 6606,
+          "target": "ייימלה",
+          "columns": [
+            22
+          ],
+          "step": 4,
+          "positions": [
+            63,
+            67,
+            71,
+            75,
+            79,
+            83
+          ]
+        }
+      ]
+    },
+    {
+      "key": "26 האאירת",
+      "count": 4,
+      "examples": [
+        {
+          "verse": "Gen.4.1",
+          "gematria": 4834,
+          "target": "האאירת",
+          "columns": [
+            26
+          ],
+          "step": -3,
+          "positions": [
+            47,
+            44,
+            41,
+            38,
+            35,
+            32
+          ]
+        },
+        {
+          "verse": "1Sam.17.45",
+          "gematria": 5893,
+          "target": "האאירת",
+          "columns": [
+            26
+          ],
+          "step": 3,
+          "positions": [
+            59,
+            62,
+            65,
+            68,
+            71,
+            74
+          ]
+        },
+        {
+          "verse": "1Kgs.16.22",
+          "gematria": 4843,
+          "target": "האאירת",
+          "columns": [
+            26
+          ],
+          "step": 3,
+          "positions": [
+            6,
+            9,
+            12,
+            15,
+            18,
+            21
+          ]
+        }
+      ]
+    },
+    {
+      "key": "42 מיכוול",
+      "count": 4,
+      "examples": [
+        {
+          "verse": "2Sam.6.2",
+          "gematria": 5929,
+          "target": "מיכוול",
+          "columns": [
+            42
+          ],
+          "step": 2,
+          "positions": [
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ]
+        },
+        {
+          "verse": "Jer.48.11",
+          "gematria": 3491,
+          "target": "מיכוול",
+          "columns": [
+            42
+          ],
+          "step": 3,
+          "positions": [
+            37,
+            40,
+            43,
+            46,
+            49,
+            52
+          ]
+        },
+        {
+          "verse": "Ezek.44.29",
+          "gematria": 1998,
+          "target": "מיכוול",
+          "columns": [
+            42
+          ],
+          "step": 2,
+          "positions": [
+            18,
+            20,
+            22,
+            24,
+            26,
+            28
+          ]
+        }
+      ]
+    },
+    {
+      "key": "43 וולילה",
+      "count": 3,
+      "examples": [
+        {
+          "verse": "Gen.8.8",
+          "gematria": 2486,
+          "target": "וולילה",
+          "columns": [
+            43
+          ],
+          "step": 4,
+          "positions": [
+            16,
+            20,
+            24,
+            28,
+            32,
+            36
+          ]
+        },
+        {
+          "verse": "2Kgs.6.15",
+          "gematria": 4398,
+          "target": "וולילה",
+          "columns": [
+            43
+          ],
+          "step": -2,
+          "positions": [
+            23,
+            21,
+            19,
+            17,
+            15,
+            13
+          ]
+        },
+        {
+          "verse": "Ps.87.4",
+          "gematria": 2613,
+          "target": "וולילה",
+          "columns": [
+            43
+          ],
+          "step": -5,
+          "positions": [
+            32,
+            27,
+            22,
+            17,
+            12,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "key": "70 יבמהיי",
+      "count": 3,
+      "examples": [
+        {
+          "verse": "Deut.10.15",
+          "gematria": 2878,
+          "target": "יבמהיי",
+          "columns": [
+            70
+          ],
+          "step": 3,
+          "positions": [
+            38,
+            41,
+            44,
+            47,
+            50,
+            53
+          ]
+        },
+        {
+          "verse": "2Kgs.20.1",
+          "gematria": 4021,
+          "target": "יבמהיי",
+          "columns": [
+            70
+          ],
+          "step": 3,
+          "positions": [
+            33,
+            36,
+            39,
+            42,
+            45,
+            48
+          ]
+        },
+        {
+          "verse": "Isa.38.1",
+          "gematria": 4027,
+          "target": "יבמהיי",
+          "columns": [
+            70
+          ],
+          "step": 3,
+          "positions": [
+            34,
+            37,
+            40,
+            43,
+            46,
+            49
+          ]
+        }
+      ]
+    },
+    {
+      "key": "47 עשלמיה",
+      "count": 3,
+      "examples": [
+        {
+          "verse": "Ezra.2.65",
+          "gematria": 6337,
+          "target": "עשלמיה",
+          "columns": [
+            47
+          ],
+          "step": -2,
+          "positions": [
+            24,
+            22,
+            20,
+            18,
+            16,
+            14
+          ]
+        },
+        {
+          "verse": "Neh.7.67",
+          "gematria": 7025,
+          "target": "עשלמיה",
+          "columns": [
+            47
+          ],
+          "step": -2,
+          "positions": [
+            24,
+            22,
+            20,
+            18,
+            16,
+            14
+          ]
+        },
+        {
+          "verse": "2Chr.7.12",
+          "gematria": 4500,
+          "target": "עשלמיה",
+          "columns": [
+            47
+          ],
+          "step": -2,
+          "positions": [
+            29,
+            27,
+            25,
+            23,
+            21,
+            19
+          ]
+        }
+      ]
+    },
+    {
+      "key": "21 נלכייי",
+      "count": 2,
+      "examples": [
+        {
+          "verse": "Gen.46.26",
+          "gematria": 3858,
+          "target": "נלכייי",
+          "columns": [
+            21
+          ],
+          "step": -3,
+          "positions": [
+            34,
+            31,
+            28,
+            25,
+            22,
+            19
+          ]
+        },
+        {
+          "verse": "Ps.80.18",
+          "gematria": 1768,
+          "target": "נלכייי",
+          "columns": [
+            21
+          ],
+          "step": -2,
+          "positions": [
+            20,
+            18,
+            16,
+            14,
+            12,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "key": "71 היימומ",
+      "count": 2,
+      "examples": [
+        {
+          "verse": "Num.14.28",
+          "gematria": 2358,
+          "target": "היימומ",
+          "columns": [
+            71
+          ],
+          "step": 3,
+          "positions": [
+            6,
+            9,
+            12,
+            15,
+            18,
+            21
+          ]
+        },
+        {
+          "verse": "1Chr.29.22",
+          "gematria": 3696,
+          "target": "היימומ",
+          "columns": [
+            71
+          ],
+          "step": 5,
+          "positions": [
+            37,
+            42,
+            47,
+            52,
+            57,
+            62
+          ]
+        }
+      ]
+    },
+    {
+      "key": "41 הההמיכ",
+      "count": 2,
+      "examples": [
+        {
+          "verse": "Judg.2.18",
+          "gematria": 3687,
+          "target": "הההמיכ",
+          "columns": [
+            41
+          ],
+          "step": 5,
+          "positions": [
+            25,
+            30,
+            35,
+            40,
+            45,
+            50
+          ]
+        },
+        {
+          "verse": "Ezek.21.17",
+          "gematria": 3566,
+          "target": "הההמיכ",
+          "columns": [
+            41
+          ],
+          "step": 3,
+          "positions": [
+            16,
+            19,
+            22,
+            25,
+            28,
+            31
+          ]
+        }
+      ]
+    },
+    {
+      "key": "18 כלילוו",
+      "count": 2,
+      "examples": [
+        {
+          "verse": "Judg.9.49",
+          "gematria": 6472,
+          "target": "כלילוו",
+          "columns": [
+            18
+          ],
+          "step": -4,
+          "positions": [
+            90,
+            86,
+            82,
+            78,
+            74,
+            70
+          ]
+        },
+        {
+          "verse": "Ps.98.3",
+          "gematria": 3785,
+          "target": "כלילוו",
+          "columns": [
+            18
+          ],
+          "step": -4,
+          "positions": [
+            27,
+            23,
+            19,
+            15,
+            11,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "key": "29 רייאומ",
+      "count": 2,
+      "examples": [
+        {
+          "verse": "Judg.19.3",
+          "gematria": 4906,
+          "target": "רייאומ",
+          "columns": [
+            29
+          ],
+          "step": -4,
+          "positions": [
+            66,
+            62,
+            58,
+            54,
+            50,
+            46
+          ]
+        },
+        {
+          "verse": "Ezek.18.25",
+          "gematria": 4504,
+          "target": "רייאומ",
+          "columns": [
+            29
+          ],
+          "step": -2,
+          "positions": [
+            31,
+            29,
+            27,
+            25,
+            23,
+            21
+          ]
+        }
+      ]
+    },
+    {
+      "key": "69 ראהיבמ",
+      "count": 1,
+      "examples": [
+        {
+          "verse": "Gen.29.14",
+          "gematria": 2376,
+          "target": "ראהיבמ",
+          "columns": [
+            69
+          ],
+          "step": 2,
+          "positions": [
+            20,
+            22,
+            24,
+            26,
+            28,
+            30
+          ]
+        }
+      ]
+    },
+    {
+      "key": "34 להחכוק",
+      "count": 1,
+      "examples": [
+        {
+          "verse": "Exod.10.9",
+          "gematria": 2781,
+          "target": "להחכוק",
+          "columns": [
+            34
+          ],
+          "step": -3,
+          "positions": [
+            65,
+            62,
+            59,
+            56,
+            53,
+            50
+          ]
+        }
+      ]
+    },
+    {
+      "key": "55 מבהפוי",
+      "count": 1,
+      "examples": [
+        {
+          "verse": "Lev.23.12",
+          "gematria": 3616,
+          "target": "מבהפוי",
+          "columns": [
+            55
+          ],
+          "step": -5,
+          "positions": [
+            29,
+            24,
+            19,
+            14,
+            9,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "key": "4 עלממהש",
+      "count": 1,
+      "examples": [
+        {
+          "verse": "Num.11.19",
+          "gematria": 2665,
+          "target": "עלממהש",
+          "columns": [
+            4
+          ],
+          "step": -2,
+          "positions": [
+            48,
+            46,
+            44,
+            42,
+            40,
+            38
+          ]
+        }
+      ]
+    },
+    {
+      "key": "15 הריהקמ",
+      "count": 1,
+      "examples": [
+        {
+          "verse": "Deut.2.11",
+          "gematria": 1660,
+          "target": "הריהקמ",
+          "columns": [
+            15
+          ],
+          "step": -4,
+          "positions": [
+            34,
+            30,
+            26,
+            22,
+            18,
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "key": "30 אומלכב",
+      "count": 1,
+      "examples": [
+        {
+          "verse": "Judg.12.14",
+          "gematria": 4598,
+          "target": "אומלכב",
+          "columns": [
+            30
+          ],
+          "step": -5,
+          "positions": [
+            51,
+            46,
+            41,
+            36,
+            31,
+            26
+          ]
+        }
+      ]
+    },
+    {
+      "key": "14 מבההרי",
+      "count": 1,
+      "examples": [
+        {
+          "verse": "1Sam.14.18",
+          "gematria": 2401,
+          "target": "מבההרי",
+          "columns": [
+            14
+          ],
+          "step": -3,
+          "positions": [
+            48,
+            45,
+            42,
+            39,
+            36,
+            33
+          ]
+        }
+      ]
+    },
+    {
+      "key": "7 אכאכהת",
+      "count": 1,
+      "examples": [
+        {
+          "verse": "1Sam.19.11",
+          "gematria": 6513,
+          "target": "אכאכהת",
+          "columns": [
+            7
+          ],
+          "step": 5,
+          "positions": [
+            60,
+            65,
+            70,
+            75,
+            80,
+            85
+          ]
+        }
+      ]
+    },
+    {
+      "key": "27 ירתשאה",
+      "count": 1,
+      "examples": [
+        {
+          "verse": "2Sam.17.29",
+          "gematria": 4337,
+          "target": "ירתשאה",
+          "columns": [
+            27
+          ],
+          "step": -3,
+          "positions": [
+            24,
+            21,
+            18,
+            15,
+            12,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "key": "28 שאהריי",
+      "count": 1,
+      "examples": [
+        {
+          "verse": "1Kgs.16.7",
+          "gematria": 5813,
+          "target": "שאהריי",
+          "columns": [
+            28
+          ],
+          "step": -4,
+          "positions": [
+            36,
+            32,
+            28,
+            24,
+            20,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "key": "61 ומביהה",
+      "count": 1,
+      "examples": [
+        {
+          "verse": "Jer.36.6",
+          "gematria": 5878,
+          "target": "ומביהה",
+          "columns": [
+            61
+          ],
+          "step": 4,
+          "positions": [
+            55,
+            59,
+            63,
+            67,
+            71,
+            75
+          ]
+        }
+      ]
+    },
+    {
+      "key": "5 מהשללה",
+      "count": 1,
+      "examples": [
+        {
+          "verse": "Ezek.29.19",
+          "gematria": 5125,
+          "target": "מהשללה",
+          "columns": [
+            5
+          ],
+          "step": 2,
+          "positions": [
+            55,
+            57,
+            59,
+            61,
+            63,
+            65
+          ]
+        }
+      ]
+    },
+    {
+      "key": "68 חבוראה",
+      "count": 1,
+      "examples": [
+        {
+          "verse": "Ezek.33.6",
+          "gematria": 5448,
+          "target": "חבוראה",
+          "columns": [
+            68
+          ],
+          "step": -4,
+          "positions": [
+            53,
+            49,
+            45,
+            41,
+            37,
+            33
+          ]
+        }
+      ]
+    },
+    {
+      "key": "37 אניחעמ",
+      "count": 1,
+      "examples": [
+        {
+          "verse": "Ezek.48.21",
+          "gematria": 11463,
+          "target": "אניחעמ",
+          "columns": [
+            37
+          ],
+          "step": -3,
+          "positions": [
+            117,
+            114,
+            111,
+            108,
+            105,
+            102
+          ]
+        }
+      ]
+    },
+    {
+      "key": "57 נממייל",
+      "count": 1,
+      "examples": [
+        {
+          "verse": "Mic.1.7",
+          "gematria": 4936,
+          "target": "נממייל",
+          "columns": [
+            57
+          ],
+          "step": -4,
+          "positions": [
+            53,
+            49,
+            45,
+            41,
+            37,
+            33
+          ]
+        }
+      ]
+    },
+    {
+      "key": "11 לאוההע",
+      "count": 1,
+      "examples": [
+        {
+          "verse": "Nah.2.12",
+          "gematria": 3421,
+          "target": "לאוההע",
+          "columns": [
+            11
+          ],
+          "step": -1,
+          "positions": [
+            21,
+            20,
+            19,
+            18,
+            17,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "key": "56 פוינממ",
+      "count": 1,
+      "examples": [
+        {
+          "verse": "Ps.16.6",
+          "gematria": 1772,
+          "target": "פוינממ",
+          "columns": [
+            56
+          ],
+          "step": 2,
+          "positions": [
+            7,
+            9,
+            11,
+            13,
+            15,
+            17
+          ]
+        }
+      ]
+    },
+    {
+      "key": "25 נתההאא",
+      "count": 1,
+      "examples": [
+        {
+          "verse": "Ps.140.7",
+          "gematria": 1918,
+          "target": "נתההאא",
+          "columns": [
+            25
+          ],
+          "step": -4,
+          "positions": [
+            34,
+            30,
+            26,
+            22,
+            18,
+            14
+          ]
+        }
+      ]
+    }
+  ],
+  "geometry": [],
+  "top": [
+    {
+      "verse": "Ezek.45.17",
+      "gematria": 8408,
+      "letters": 118,
+      "observed": 49,
+      "expected": 29.766268538916112,
+      "residual": 19.233731461083888
+    },
+    {
+      "verse": "1Kgs.21.2",
+      "gematria": 6432,
+      "letters": 106,
+      "observed": 41,
+      "expected": 22.27693689957841,
+      "residual": 18.72306310042159
+    },
+    {
+      "verse": "Jer.27.8",
+      "gematria": 6640,
+      "letters": 119,
+      "observed": 40,
+      "expected": 22.548910046417525,
+      "residual": 17.451089953582475
+    },
+    {
+      "verse": "Ezek.38.10",
+      "gematria": 2725,
+      "letters": 53,
+      "observed": 32,
+      "expected": 15.174450041264691,
+      "residual": 16.82554995873531
+    },
+    {
+      "verse": "Isa.19.21",
+      "gematria": 2722,
+      "letters": 70,
+      "observed": 38,
+      "expected": 22.03677992936305,
+      "residual": 15.96322007063695
+    },
+    {
+      "verse": "Gen.14.14",
+      "gematria": 4860,
+      "letters": 64,
+      "observed": 29,
+      "expected": 13.183083717357913,
+      "residual": 15.816916282642087
+    },
+    {
+      "verse": "Amos.7.4",
+      "gematria": 3497,
+      "letters": 61,
+      "observed": 34,
+      "expected": 18.381726405483004,
+      "residual": 15.618273594516996
+    },
+    {
+      "verse": "Exod.12.12",
+      "gematria": 4460,
+      "letters": 84,
+      "observed": 39,
+      "expected": 23.48851853406658,
+      "residual": 15.511481465933421
+    }
+  ],
+  "sourceBooks": [
+    {
+      "book": "Gen",
+      "sourceBlob": "09ac9cab0a47c5fae8d747c2868f1cf50d6d1131",
+      "dataGitBlob": "246cefd9e78399e2b78dc36ca4735d7320e89eaf",
+      "verses": 1533
+    },
+    {
+      "book": "Exod",
+      "sourceBlob": "9397e001f25d14353793a3924d4e9c605cecfc6c",
+      "dataGitBlob": "ca4f045db88bfb4e3eaf55fcabf9aa70b14424e1",
+      "verses": 1210
+    },
+    {
+      "book": "Lev",
+      "sourceBlob": "71dca6003694912dd283b5d4f7e98d0790a123f6",
+      "dataGitBlob": "5a2c1bce8b979289655447a1ae0b9c478020cddf",
+      "verses": 859
+    },
+    {
+      "book": "Num",
+      "sourceBlob": "15339e5a99c7900cf37810f8d6d7f18c59ad0aa0",
+      "dataGitBlob": "5cf859fc2d0a0ee3c4a72fb8f479f5a9b7d6716d",
+      "verses": 1289
+    },
+    {
+      "book": "Deut",
+      "sourceBlob": "6966deedd88043fbef5a124d50e346711f652efa",
+      "dataGitBlob": "747361f45b4780b14810544110c3bb6302008f26",
+      "verses": 959
+    },
+    {
+      "book": "Esth",
+      "sourceBlob": "a644e4aedc0bcde6f609aff48bb17e3efa5d6fc1",
+      "dataGitBlob": "982f49e0772367d8c80afe3dd639cf82cba8a6fa",
+      "verses": 167
+    },
+    {
+      "book": "Ruth",
+      "sourceBlob": "1f4a59a804900a13ace95054f60f854f15a53bb1",
+      "dataGitBlob": "2d73aba45a8ac47cbb0117f10b6d8453a7d6fc5e",
+      "verses": 85
+    },
+    {
+      "book": "Obad",
+      "sourceBlob": "17496d001587f142484239a7337380c68a30e77e",
+      "dataGitBlob": "fb421a46bcf19f7213e92caf777bdd2c721e9556",
+      "verses": 21
+    },
+    {
+      "book": "Josh",
+      "sourceBlob": "8530c301a0211e8c7cb19ee868ca07bdac3aa2ab",
+      "dataGitBlob": "e214c7efe156c8d88c97059b631c940c2c80bcde",
+      "verses": 658
+    },
+    {
+      "book": "Judg",
+      "sourceBlob": "51062fc90a87e1cc2abedc78d8ec299cd154bbdf",
+      "dataGitBlob": "a3ed8004135d46141dec188947a641c1933ddb72",
+      "verses": 618
+    },
+    {
+      "book": "1Sam",
+      "sourceBlob": "a098d99be40bc22a77a2abe646410b6f717fc788",
+      "dataGitBlob": "4c1dcb0aeebcd1bd588cdcc13b51d615ef1561cc",
+      "verses": 811
+    },
+    {
+      "book": "2Sam",
+      "sourceBlob": "ae33a1ca6871cbf2ce849b5bebb8056c26e3b495",
+      "dataGitBlob": "a8038a052a8eb839b8098020c121f94de2ebbf92",
+      "verses": 695
+    },
+    {
+      "book": "1Kgs",
+      "sourceBlob": "f28c90fa0604154a92629d578da88c1cddae0263",
+      "dataGitBlob": "a1062fa31e746f294d3c3fb1aec03d554fb434b4",
+      "verses": 817
+    },
+    {
+      "book": "2Kgs",
+      "sourceBlob": "2a7134748a7292c858c4ee913f6d5bfeb59d33fd",
+      "dataGitBlob": "6c42e5ad3d197975f406d85e2f1429587ca3815f",
+      "verses": 719
+    },
+    {
+      "book": "Isa",
+      "sourceBlob": "b64ca328892a998d0540b5a6bf89ac6a19b574b0",
+      "dataGitBlob": "556f817314a45d32b15b628fbd4132bf3c60a32b",
+      "verses": 1291
+    },
+    {
+      "book": "Jer",
+      "sourceBlob": "de440367b576a694094ab7c6e6a861481c8c7f0d",
+      "dataGitBlob": "64788862626aa3f6fceff6f96137ce450e7c1e62",
+      "verses": 1364
+    },
+    {
+      "book": "Ezek",
+      "sourceBlob": "2b9cdaab9f434201f69d5a0d747d8a567f4b9432",
+      "dataGitBlob": "61c884b26f28c0ecc83f6c462574b3e686770a1f",
+      "verses": 1273
+    },
+    {
+      "book": "Hos",
+      "sourceBlob": "4e737ff7ae7bdf9f21a9c85eaa6e023005ed51cd",
+      "dataGitBlob": "ba68d865a47fbffd9ad9bb62d1032906b927422e",
+      "verses": 197
+    },
+    {
+      "book": "Joel",
+      "sourceBlob": "d1a160746190931dccd91014499558fae735586a",
+      "dataGitBlob": "35429e0eadc65cd3028f5eb867756b42f5ba8952",
+      "verses": 73
+    },
+    {
+      "book": "Amos",
+      "sourceBlob": "686510536da8691f7015ade8e472c17f8c50683f",
+      "dataGitBlob": "c7d651dc5c8f524778473ff437c5a1c2ce56ad6b",
+      "verses": 146
+    },
+    {
+      "book": "Jonah",
+      "sourceBlob": "158c18ecbf3026fa845105d34b8766d89bcd039e",
+      "dataGitBlob": "789c4a9f6698b7383048f6d8b2bbacbb4b57cc23",
+      "verses": 48
+    },
+    {
+      "book": "Mic",
+      "sourceBlob": "91f1eb9525085bdf34d5554d93e38943ea350452",
+      "dataGitBlob": "2a5ded4f58c6291b7dc0473c020bda64349b1d37",
+      "verses": 105
+    },
+    {
+      "book": "Nah",
+      "sourceBlob": "dc0341e8b053449e92daae8197cd28240fd57d00",
+      "dataGitBlob": "3d326752235ca31feaf41f83efcaa0b4f71558ba",
+      "verses": 47
+    },
+    {
+      "book": "Hab",
+      "sourceBlob": "f64d893d18e79842e85b6457ea643008a81a8f9c",
+      "dataGitBlob": "14ca0e707264a75816cdb3642a24fea46c7bbf26",
+      "verses": 56
+    },
+    {
+      "book": "Zeph",
+      "sourceBlob": "db77292abc38d6c4655c892f080246883b8180a3",
+      "dataGitBlob": "bc614ed7523f0c577fe97b1b4403e182d2d1d3e0",
+      "verses": 53
+    },
+    {
+      "book": "Hag",
+      "sourceBlob": "f2334fa92e2229a8da8b68d3386335e9836a18ac",
+      "dataGitBlob": "545124df5cc5574459e10485c096946707c2bee8",
+      "verses": 38
+    },
+    {
+      "book": "Zech",
+      "sourceBlob": "d2b0328e0611559396df3c1acbe9d8abe7238199",
+      "dataGitBlob": "f355c1e7b5257db3e7d943aba8e79a7d53a9f29d",
+      "verses": 211
+    },
+    {
+      "book": "Mal",
+      "sourceBlob": "cbc6a0ee566e2911b2c8c4a229d8ee4af82b587b",
+      "dataGitBlob": "f12c6468999b7c18bc17c981f78f3a04cdb9d255",
+      "verses": 55
+    },
+    {
+      "book": "Ps",
+      "sourceBlob": "5ab5d784cfbc879daac0587ceb350da3690526f6",
+      "dataGitBlob": "e89896d3405a21fe2f9ed01efae1afde843e20f1",
+      "verses": 2527
+    },
+    {
+      "book": "Prov",
+      "sourceBlob": "c999b67fd1b44bb9474ee9a2b2d66c2453ffdd90",
+      "dataGitBlob": "fd11b3fd2a487f7f90f27ffab82c24b3cbc3b010",
+      "verses": 915
+    },
+    {
+      "book": "Job",
+      "sourceBlob": "7145ccffb4bfe624c428acc90ecf3adf58974eab",
+      "dataGitBlob": "6d6fec95143998a3ebf2b18c65ff244ddd04dbe7",
+      "verses": 1070
+    },
+    {
+      "book": "Song",
+      "sourceBlob": "1feee17dd05ab7e51e5f6b684d092ef70e9aa0bc",
+      "dataGitBlob": "2136e54120b2e20628a47280343b39681dc22558",
+      "verses": 117
+    },
+    {
+      "book": "Lam",
+      "sourceBlob": "c971eb03fbe9562c19e206e013bf657cfba948e8",
+      "dataGitBlob": "1f47f2dbda5ce331021846938587ad86948bbe4f",
+      "verses": 154
+    },
+    {
+      "book": "Eccl",
+      "sourceBlob": "8e071f175b233629e75b227da78e407f8fdb2d69",
+      "dataGitBlob": "7b7dcb5f4fbcaba6be76aadecee7ce55453b80e4",
+      "verses": 222
+    },
+    {
+      "book": "Dan",
+      "sourceBlob": "2d3ede0464a1f313152276f8d4e97a0cf9e2d356",
+      "dataGitBlob": "0e2f7d9287fdf0a33557f5eec8428082e2465f70",
+      "verses": 357
+    },
+    {
+      "book": "Ezra",
+      "sourceBlob": "86c6763390817450141661d48ef3c177dcb97ee8",
+      "dataGitBlob": "b250c62de9201e7b163d97c25269ae8c9bfbf7a0",
+      "verses": 280
+    },
+    {
+      "book": "Neh",
+      "sourceBlob": "24319052ec0326b6ddaedb42f8607c2c21eb5b16",
+      "dataGitBlob": "832eed14df7c8d2ac328359c1b337481829a4fcb",
+      "verses": 405
+    },
+    {
+      "book": "1Chr",
+      "sourceBlob": "614ceb107774d9ed4010d3ecf33e46d189768a83",
+      "dataGitBlob": "3ee45caed1f3fd09aaf2f0411e7abc51a62df0c5",
+      "verses": 943
+    },
+    {
+      "book": "2Chr",
+      "sourceBlob": "52ff350ffcffaaa35ab22940d8f1f0d996746345",
+      "dataGitBlob": "c427b2af198830e7c994524863be716cc1e09bf6",
+      "verses": 822
+    }
+  ],
+  "qualification": "Descriptive exploratory census; occurrence categories overlap; source forms normalized only for matching; pair hits can be repetitive lexical patterns. No claim of encoding intention; ordered pairs do not yet have matched-null calibration. No browser or independent whole-corpus replication."
+}
