@@ -1,0 +1,71 @@
+{
+  "schema": "atc.flagship-regression/1",
+  "date": "2026-12-18",
+  "sourceCommit": "02ed71c28ca2fa4b0f424682121f7d74164b7775",
+  "environment": "connected JavaScript runtime; exact GitHub readbacks executed with isolated CommonJS adapters; no browser or native filesystem",
+  "stdout": [
+    "PASS 32 translation alignment assertions",
+    "PASS 30 discovery assertions",
+    "PASS 27 research journal assertions"
+  ],
+  "static": {
+    "uniqueHtmlIds": 137,
+    "missingJournalLiteralIds": [],
+    "duplicateIds": [],
+    "scriptOrder": true,
+    "syntax": "PASS"
+  },
+  "files": [
+    {
+      "path": "atc/translation-overlay.js",
+      "gitBlob": "663e1370ff381213576574dd99a87cbd25963205"
+    },
+    {
+      "path": "atc/translation-overlay.test.cjs",
+      "gitBlob": "4d7ed65ab2b4e4518f696f5210f31313e07043c4"
+    },
+    {
+      "path": "atc/discovery-paths.js",
+      "gitBlob": "13b125130e0c1471589d8b5e19e043294b1c54c0"
+    },
+    {
+      "path": "atc/discovery-paths.test.cjs",
+      "gitBlob": "1cd6cafd08e3dedff6159c10e7dfde1296151876"
+    },
+    {
+      "path": "atc/research-journal.js",
+      "gitBlob": "55fb8c6b27b14f3a90a46019b875990f3384d99f"
+    },
+    {
+      "path": "atc/research-journal.test.cjs",
+      "gitBlob": "20aa255febff15bbe6cff78f11e365b6dff871de"
+    },
+    {
+      "path": "atc/research-journal-ui.js",
+      "gitBlob": "3d105b2dd30825529a11359342be50bcb55cd44d"
+    },
+    {
+      "path": "atc/translation-overlay-ui.js",
+      "gitBlob": "2e8c85bef7c0e61c49b08f05cfd29f47f7acaefe"
+    },
+    {
+      "path": "atc/discovery-paths-ui.js",
+      "gitBlob": "7465be2912dd2bf3c42c07d64db91a1f10c37e78"
+    },
+    {
+      "path": "atc/app.js",
+      "gitBlob": "8dcffe40123ad4d53acb071695ffdb18762aaa16"
+    },
+    {
+      "path": "atc/index.html",
+      "gitBlob": "b77cdbfa08b12bf9459b02aafc542c2f1cff51c3"
+    }
+  ],
+  "outstanding": [
+    "Real browser and device storage, actual Web Crypto in browser, import/export and navigation lifecycle, privacy review",
+    "Public route deployment check",
+    "Edition-specific translation coordinate aliases and split/merged alignments",
+    "Native Cartographer intake and independent oracle",
+    "Cross-device live inheritance, consent and publication"
+  ]
+}
