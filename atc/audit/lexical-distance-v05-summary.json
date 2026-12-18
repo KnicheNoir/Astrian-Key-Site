@@ -1,0 +1,75 @@
+{
+  "schema": "atc.lexical-distance-audit/1",
+  "books": 39,
+  "queries": 117,
+  "method": "All count fields compared with direct bounded window scanning on each book; witnesses are sampled. Source annotation groups are not inferred senses.",
+  "summaries": [
+    {
+      "query": {
+        "origin": {
+          "mode": "base",
+          "value": "8064"
+        },
+        "destination": {
+          "mode": "base",
+          "value": "776"
+        },
+        "metric": "word",
+        "maxDistance": 50
+      },
+      "counts": {
+        "origins": 421,
+        "destinations": 2504,
+        "pairs": 728,
+        "forward": 418,
+        "reverse": 310,
+        "unmatchedOrigins": 98
+      }
+    },
+    {
+      "query": {
+        "origin": {
+          "mode": "base",
+          "value": "216"
+        },
+        "destination": {
+          "mode": "base",
+          "value": "215"
+        },
+        "metric": "word",
+        "maxDistance": 50
+      },
+      "counts": {
+        "origins": 121,
+        "destinations": 42,
+        "pairs": 13,
+        "forward": 4,
+        "reverse": 9,
+        "unmatchedOrigins": 109
+      }
+    },
+    {
+      "query": {
+        "origin": {
+          "mode": "form",
+          "value": "את"
+        },
+        "destination": {
+          "mode": "form",
+          "value": "את"
+        },
+        "metric": "verse",
+        "maxDistance": 1
+      },
+      "counts": {
+        "origins": 7366,
+        "destinations": 7366,
+        "pairs": 12532,
+        "forward": 6266,
+        "reverse": 6266,
+        "unmatchedOrigins": 1653
+      }
+    }
+  ],
+  "failures": []
+}
