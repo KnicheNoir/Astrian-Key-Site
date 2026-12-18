@@ -1,0 +1,21 @@
+const A=require("./observatory-report.js");
+let n=0;const ok=(x,m)=>{n++;if(!x)throw Error(m)},reject=(f,m)=>{let b=false;try{f()}catch(e){b=true}ok(b,m)};
+const books="Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Neh Esth Job Ps Prov Eccl Song Isa Jer Lam Ezek Dan Hos Joel Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal".split(" "),hash="a".repeat(64);
+const source={commit:"a".repeat(40),archive_sha256:hash,source:"https://github.com/openscriptures/morphhb",attribution:"Synthetic test",files:Object.fromEntries(books.map(b=>[b+".xml",hash]))};
+const config={version:"aes.cascade.relational-observatory/0.1",experiment_id:hash,engine_sha256:hash,books:["Obad","Ruth"],holdout_books:["Ruth"],controls:[...A.controls],features:[...A.features],text_policy:"main written w tokens, no note/qere, Hebrew letters only, final forms standard values",seed:1,trials:100,shard_size:2,limit:0};
+const m={config,source,verse_count:4,shard_count:2},coverage={},tests=[];
+for(const split of A.splits){coverage[split+"/verses"]=2;for(const control of A.controls){coverage[split+"/"+control+"/TESTED"]=2;for(const feature of A.features)tests.push({split,control,feature,eligible_verses:2,observed_mean:12,null_mean:10,null_min_mean:5,null_max_mean:15,difference:2,p_two_sided:0.5,p_holm:1})}}
+const r={schema:"aes.cascade.report/0.1",source,experiment_id:hash,planned_shards:2,completed_shards:2,planned_verses:4,completed_verses:4,trials_per_eligible_control:100,scope:"SUBSET",status:"COMPLETE",shards:[{index:0,sha256:hash},{index:1,sha256:hash}],coverage,pooled_tests:tests,records_sha256:hash};
+const v=A.validate(m,r);ok(v.complete&&v.inferenceReady&&v.adjustedBelow05===0,"complete null preserved");ok(v.holdoutBooks.join()==="Ruth","holdout identity");ok(v.tests.length===18,"full family");ok(v.coverage.every(x=>x.unknown===0),"coverage");
+reject(()=>A.validate(m,{...r,experiment_id:"b".repeat(64)}),"experiment mismatch");reject(()=>A.validate(m,{...r,source:{...source,commit:"b".repeat(40)}}),"source mismatch");reject(()=>A.validate(m,{...r,trials_per_eligible_control:101}),"trials mismatch");reject(()=>A.validate(m,{...r,shards:[r.shards[0],r.shards[0]]}),"duplicate shard");reject(()=>A.validate(m,{...r,completed_verses:3}),"shard count");reject(()=>A.validate(m,{...r,status:"PARTIAL"}),"false partial");reject(()=>A.validate(m,{...r,pooled_tests:[...tests.slice(1),tests[1]]}),"duplicate test");
+reject(()=>A.validate(m,{...r,pooled_tests:[{...tests[0],difference:99},...tests.slice(1)]}),"effect mismatch");reject(()=>A.validate(m,{...r,pooled_tests:[{...tests[0],p_holm:0.01},...tests.slice(1)]}),"adjustment mismatch");reject(()=>A.validate(m,{...r,pooled_tests:[{...tests[0],eligible_verses:1},...tests.slice(1)]}),"eligibility mismatch");reject(()=>A.validate(m,{...r,coverage:{...coverage,"discovery/letter_inventory/TESTED":3}}),"coverage overflow");
+const partialCoverage=Object.fromEntries(Object.entries(coverage).filter(([k])=>k.startsWith("discovery/")));
+const partial=A.validate(m,{...r,status:"PARTIAL",completed_shards:1,completed_verses:2,shards:[r.shards[0]],coverage:partialCoverage,pooled_tests:tests.filter(x=>x.split==="discovery")});
+ok(!partial.complete&&!partial.inferenceReady&&partial.adjustedBelow05===null,"partial inference suppressed");
+const unknown={...coverage,"discovery/morphology_slots/TESTED":1};const reduced=tests.map(t=>t.split==="discovery"&&t.control==="morphology_slots"?{...t,eligible_verses:1}:t);
+const u=A.validate(m,{...r,coverage:unknown,pooled_tests:reduced});ok(u.coverage.some(c=>c.unknown===1)&&!u.inferenceReady,"unknown not null");
+const excluded={...unknown,"discovery/morphology_slots/INELIGIBLE_NO_SCORE_MOVEMENT_POSSIBLE_BY_DESIGN":1};
+ok(A.validate(m,{...r,coverage:excluded,pooled_tests:reduced}).coverage.some(c=>c.ineligible===1),"ineligible explicit");
+ok(A.holm([{p_two_sided:.03},{p_two_sided:.01},{p_two_sided:.04}]).every((p,i)=>Math.abs(p-[.06,.03,.06][i])<1e-12),"Holm monotonic");
+reject(()=>A.validate(m,{...r,records_sha256:"unknown"}),"digest required");
+console.log("PASS "+n+" Observatory report assertions");
