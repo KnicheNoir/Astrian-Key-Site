@@ -42,7 +42,7 @@ function render(){
   });card.append(remove);list.append(card);
  }
 }
-async function act(fn){if(busy)return;setBusy(true);try{await fn()}catch(e){message(e.message)}finally{render();setBusy(false)}}
+async function act(fn){if(busy)return;setBusy(true);try{await fn()}catch(e){message(e.message)}finally{render();setBusy(false);globalThis.ATCVerseConstellationUI?.render()}}
 function readFile(input,max){const f=$(input).files[0];if(!f)throw Error("Choose a JSON file first.");if(f.size>max)throw Error("File exceeds the allowed size.");return f}
 async function readUTF8(file){return new TextDecoder("utf-8",{fatal:true,ignoreBOM:true}).decode(await file.arrayBuffer())}
 $("journalAdd").onclick=()=>act(async()=>{
@@ -84,5 +84,6 @@ $("journalExport").onclick=()=>act(async()=>{
  const a=el("a");a.href=url;a.download="atc-research-journal.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  message("Backup export requested. It may contain private research; share only deliberately.");
 });
+globalThis.ATCJournalUI=Object.freeze({related:(verse,source)=>(globalThis.ATCVerseConstellation?.related(journal.entries,verse,source)||[]).map(e=>({kind:e.kind,title:e.title}))});
 render();
 })();
