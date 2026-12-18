@@ -13,12 +13,14 @@ function validate(input){
  for(const r of input.rows){
   if(!r||!idOK(r.target))throw Error("Invalid Hebrew target coordinate");
   const sourceRef=textField(r.sourceRef,"translation reference");
+  if(sourceRef!==sourceRef.trim()||/[\u0000-\u001f\u007f]/.test(sourceRef))throw Error("Noncanonical translation reference");
+  const sourceKey=sourceRef.normalize("NFKC").replace(/\s+/gu," ").toLowerCase();
   if(index.has(r.target))throw Error("Duplicate Hebrew target "+r.target);
-  if(refs.has(sourceRef))throw Error("Duplicate translation reference "+sourceRef);
+  if(refs.has(sourceKey))throw Error("Duplicate translation reference "+sourceRef);
   if(!["reviewed","proposed"].includes(r.alignment))throw Error("Explicit reviewed or proposed alignment required");
   const row={target:r.target,sourceRef,alignment:r.alignment,text:textField(r.text,"translation text",30000),note:r.note===undefined?"":textField(r.note,"alignment note",3000)};
   if(r.target!==sourceRef&&r.alignment==="reviewed"&&!row.note)throw Error("Nonidentical reviewed coordinates require an alignment note");
-  refs.add(sourceRef);index.set(row.target,Object.freeze(row));
+  refs.add(sourceKey);index.set(row.target,Object.freeze(row));
  }
  return {edition:Object.freeze(edition),index};
 }
