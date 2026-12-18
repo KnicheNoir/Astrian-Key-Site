@@ -1,0 +1,991 @@
+{
+  "schema": "atc.verse-inheritance/1",
+  "book": "Esth",
+  "source": {
+    "source": "Open Scriptures Hebrew Bible / Westminster Leningrad Codex",
+    "blob": "a644e4aedc0bcde6f609aff48bb17e3efa5d6fc1",
+    "policy": "primary w elements outside notes; preserve source spelling and segmentation slash; no section markers in consonantal stream",
+    "license": "WLC public domain; OSHB annotations CC BY 4.0"
+  },
+  "provenance": {
+    "commit": "70809d6a08c0c63e222cbf9a7165c1f9e58b2c2a",
+    "auditGitBlob": "b2d04412139ba9d6a72c863167c9726e884ab9e6",
+    "auditPath": "atc/audit/esther-yhwh-traversals-v01.json"
+  },
+  "records": [
+    {
+      "kind": "path",
+      "target": "יהוה",
+      "method": "signed-skip",
+      "step": -1,
+      "occupants": [
+        {
+          "c": "י",
+          "verse": "Esth.1.18",
+          "letter": 3,
+          "word": 1,
+          "wordLetter": 3,
+          "verseGematria": 4786
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.1.18",
+          "letter": 2,
+          "word": 1,
+          "wordLetter": 2,
+          "verseGematria": 4786
+        },
+        {
+          "c": "ו",
+          "verse": "Esth.1.18",
+          "letter": 1,
+          "word": 1,
+          "wordLetter": 1,
+          "verseGematria": 4786
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.1.17",
+          "letter": 87,
+          "word": 21,
+          "wordLetter": 3,
+          "verseGematria": 4732
+        }
+      ]
+    },
+    {
+      "kind": "path",
+      "target": "יהוה",
+      "method": "signed-skip",
+      "step": -1,
+      "occupants": [
+        {
+          "c": "י",
+          "verse": "Esth.9.18",
+          "letter": 3,
+          "word": 1,
+          "wordLetter": 3,
+          "verseGematria": 6476
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.9.18",
+          "letter": 2,
+          "word": 1,
+          "wordLetter": 2,
+          "verseGematria": 6476
+        },
+        {
+          "c": "ו",
+          "verse": "Esth.9.18",
+          "letter": 1,
+          "word": 1,
+          "wordLetter": 1,
+          "verseGematria": 6476
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.9.17",
+          "letter": 52,
+          "word": 14,
+          "wordLetter": 5,
+          "verseGematria": 4686
+        }
+      ]
+    },
+    {
+      "kind": "path",
+      "target": "יהוה",
+      "method": "signed-skip",
+      "step": -1,
+      "occupants": [
+        {
+          "c": "י",
+          "verse": "Esth.9.28",
+          "letter": 3,
+          "word": 1,
+          "wordLetter": 3,
+          "verseGematria": 5231
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.9.28",
+          "letter": 2,
+          "word": 1,
+          "wordLetter": 2,
+          "verseGematria": 5231
+        },
+        {
+          "c": "ו",
+          "verse": "Esth.9.28",
+          "letter": 1,
+          "word": 1,
+          "wordLetter": 1,
+          "verseGematria": 5231
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.9.27",
+          "letter": 95,
+          "word": 23,
+          "wordLetter": 4,
+          "verseGematria": 4920
+        }
+      ]
+    },
+    {
+      "kind": "path",
+      "target": "יהוה",
+      "method": "signed-skip",
+      "step": 2,
+      "occupants": [
+        {
+          "c": "י",
+          "verse": "Esth.6.14",
+          "letter": 30,
+          "word": 7,
+          "wordLetter": 2,
+          "verseGematria": 4388
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.6.14",
+          "letter": 32,
+          "word": 7,
+          "wordLetter": 4,
+          "verseGematria": 4388
+        },
+        {
+          "c": "ו",
+          "verse": "Esth.6.14",
+          "letter": 34,
+          "word": 7,
+          "wordLetter": 6,
+          "verseGematria": 4388
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.6.14",
+          "letter": 36,
+          "word": 8,
+          "wordLetter": 2,
+          "verseGematria": 4388
+        }
+      ]
+    },
+    {
+      "kind": "path",
+      "target": "יהוה",
+      "method": "signed-skip",
+      "step": 2,
+      "occupants": [
+        {
+          "c": "י",
+          "verse": "Esth.8.16",
+          "letter": 9,
+          "word": 2,
+          "wordLetter": 2,
+          "verseGematria": 2068
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.8.16",
+          "letter": 11,
+          "word": 2,
+          "wordLetter": 4,
+          "verseGematria": 2068
+        },
+        {
+          "c": "ו",
+          "verse": "Esth.8.16",
+          "letter": 13,
+          "word": 3,
+          "wordLetter": 2,
+          "verseGematria": 2068
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.8.16",
+          "letter": 15,
+          "word": 3,
+          "wordLetter": 4,
+          "verseGematria": 2068
+        }
+      ]
+    },
+    {
+      "kind": "path",
+      "target": "יהוה",
+      "method": "signed-skip",
+      "step": -2,
+      "occupants": [
+        {
+          "c": "י",
+          "verse": "Esth.6.14",
+          "letter": 38,
+          "word": 8,
+          "wordLetter": 4,
+          "verseGematria": 4388
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.6.14",
+          "letter": 36,
+          "word": 8,
+          "wordLetter": 2,
+          "verseGematria": 4388
+        },
+        {
+          "c": "ו",
+          "verse": "Esth.6.14",
+          "letter": 34,
+          "word": 7,
+          "wordLetter": 6,
+          "verseGematria": 4388
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.6.14",
+          "letter": 32,
+          "word": 7,
+          "wordLetter": 4,
+          "verseGematria": 4388
+        }
+      ]
+    },
+    {
+      "kind": "path",
+      "target": "יהוה",
+      "method": "signed-skip",
+      "step": 3,
+      "occupants": [
+        {
+          "c": "י",
+          "verse": "Esth.2.5",
+          "letter": 8,
+          "word": 2,
+          "wordLetter": 5,
+          "verseGematria": 3510
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.2.5",
+          "letter": 11,
+          "word": 3,
+          "wordLetter": 3,
+          "verseGematria": 3510
+        },
+        {
+          "c": "ו",
+          "verse": "Esth.2.5",
+          "letter": 14,
+          "word": 4,
+          "wordLetter": 3,
+          "verseGematria": 3510
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.2.5",
+          "letter": 17,
+          "word": 5,
+          "wordLetter": 1,
+          "verseGematria": 3510
+        }
+      ]
+    },
+    {
+      "kind": "path",
+      "target": "יהוה",
+      "method": "signed-skip",
+      "step": 3,
+      "occupants": [
+        {
+          "c": "י",
+          "verse": "Esth.9.6",
+          "letter": 9,
+          "word": 2,
+          "wordLetter": 3,
+          "verseGematria": 2299
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.9.6",
+          "letter": 12,
+          "word": 3,
+          "wordLetter": 1,
+          "verseGematria": 2299
+        },
+        {
+          "c": "ו",
+          "verse": "Esth.9.6",
+          "letter": 15,
+          "word": 3,
+          "wordLetter": 4,
+          "verseGematria": 2299
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.9.6",
+          "letter": 18,
+          "word": 4,
+          "wordLetter": 3,
+          "verseGematria": 2299
+        }
+      ]
+    },
+    {
+      "kind": "path",
+      "target": "יהוה",
+      "method": "signed-skip",
+      "step": 3,
+      "occupants": [
+        {
+          "c": "י",
+          "verse": "Esth.9.12",
+          "letter": 27,
+          "word": 6,
+          "wordLetter": 3,
+          "verseGematria": 9596
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.9.12",
+          "letter": 30,
+          "word": 7,
+          "wordLetter": 1,
+          "verseGematria": 9596
+        },
+        {
+          "c": "ו",
+          "verse": "Esth.9.12",
+          "letter": 33,
+          "word": 7,
+          "wordLetter": 4,
+          "verseGematria": 9596
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.9.12",
+          "letter": 36,
+          "word": 8,
+          "wordLetter": 3,
+          "verseGematria": 9596
+        }
+      ]
+    },
+    {
+      "kind": "path",
+      "target": "יהוה",
+      "method": "signed-skip",
+      "step": -3,
+      "occupants": [
+        {
+          "c": "י",
+          "verse": "Esth.1.20",
+          "letter": 44,
+          "word": 12,
+          "wordLetter": 4,
+          "verseGematria": 4563
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.1.20",
+          "letter": 41,
+          "word": 12,
+          "wordLetter": 1,
+          "verseGematria": 4563
+        },
+        {
+          "c": "ו",
+          "verse": "Esth.1.20",
+          "letter": 38,
+          "word": 11,
+          "wordLetter": 1,
+          "verseGematria": 4563
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.1.20",
+          "letter": 35,
+          "word": 10,
+          "wordLetter": 1,
+          "verseGematria": 4563
+        }
+      ]
+    },
+    {
+      "kind": "path",
+      "target": "יהוה",
+      "method": "signed-skip",
+      "step": -3,
+      "occupants": [
+        {
+          "c": "י",
+          "verse": "Esth.9.6",
+          "letter": 21,
+          "word": 4,
+          "wordLetter": 6,
+          "verseGematria": 2299
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.9.6",
+          "letter": 18,
+          "word": 4,
+          "wordLetter": 3,
+          "verseGematria": 2299
+        },
+        {
+          "c": "ו",
+          "verse": "Esth.9.6",
+          "letter": 15,
+          "word": 3,
+          "wordLetter": 4,
+          "verseGematria": 2299
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.9.6",
+          "letter": 12,
+          "word": 3,
+          "wordLetter": 1,
+          "verseGematria": 2299
+        }
+      ]
+    },
+    {
+      "kind": "path",
+      "target": "יהוה",
+      "method": "signed-skip",
+      "step": -3,
+      "occupants": [
+        {
+          "c": "י",
+          "verse": "Esth.9.12",
+          "letter": 39,
+          "word": 8,
+          "wordLetter": 6,
+          "verseGematria": 9596
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.9.12",
+          "letter": 36,
+          "word": 8,
+          "wordLetter": 3,
+          "verseGematria": 9596
+        },
+        {
+          "c": "ו",
+          "verse": "Esth.9.12",
+          "letter": 33,
+          "word": 7,
+          "wordLetter": 4,
+          "verseGematria": 9596
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.9.12",
+          "letter": 30,
+          "word": 7,
+          "wordLetter": 1,
+          "verseGematria": 9596
+        }
+      ]
+    },
+    {
+      "kind": "path",
+      "target": "יהוה",
+      "method": "signed-skip",
+      "step": 4,
+      "occupants": [
+        {
+          "c": "י",
+          "verse": "Esth.5.4",
+          "letter": 21,
+          "word": 7,
+          "wordLetter": 1,
+          "verseGematria": 3945
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.5.4",
+          "letter": 25,
+          "word": 8,
+          "wordLetter": 1,
+          "verseGematria": 3945
+        },
+        {
+          "c": "ו",
+          "verse": "Esth.5.4",
+          "letter": 29,
+          "word": 9,
+          "wordLetter": 1,
+          "verseGematria": 3945
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.5.4",
+          "letter": 33,
+          "word": 10,
+          "wordLetter": 1,
+          "verseGematria": 3945
+        }
+      ]
+    },
+    {
+      "kind": "path",
+      "target": "יהוה",
+      "method": "signed-skip",
+      "step": 4,
+      "occupants": [
+        {
+          "c": "י",
+          "verse": "Esth.7.7",
+          "letter": 65,
+          "word": 18,
+          "wordLetter": 2,
+          "verseGematria": 6076
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.7.7",
+          "letter": 69,
+          "word": 19,
+          "wordLetter": 4,
+          "verseGematria": 6076
+        },
+        {
+          "c": "ו",
+          "verse": "Esth.7.7",
+          "letter": 73,
+          "word": 20,
+          "wordLetter": 4,
+          "verseGematria": 6076
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.7.7",
+          "letter": 77,
+          "word": 21,
+          "wordLetter": 4,
+          "verseGematria": 6076
+        }
+      ]
+    },
+    {
+      "kind": "path",
+      "target": "יהוה",
+      "method": "signed-skip",
+      "step": -4,
+      "occupants": [
+        {
+          "c": "י",
+          "verse": "Esth.3.5",
+          "letter": 9,
+          "word": 3,
+          "wordLetter": 2,
+          "verseGematria": 2003
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.3.5",
+          "letter": 5,
+          "word": 2,
+          "wordLetter": 1,
+          "verseGematria": 2003
+        },
+        {
+          "c": "ו",
+          "verse": "Esth.3.5",
+          "letter": 1,
+          "word": 1,
+          "wordLetter": 1,
+          "verseGematria": 2003
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.3.4",
+          "letter": 78,
+          "word": 20,
+          "wordLetter": 2,
+          "verseGematria": 3113
+        }
+      ]
+    },
+    {
+      "kind": "path",
+      "target": "יהוה",
+      "method": "signed-skip",
+      "step": -4,
+      "occupants": [
+        {
+          "c": "י",
+          "verse": "Esth.5.9",
+          "letter": 9,
+          "word": 3,
+          "wordLetter": 2,
+          "verseGematria": 3786
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.5.9",
+          "letter": 5,
+          "word": 2,
+          "wordLetter": 1,
+          "verseGematria": 3786
+        },
+        {
+          "c": "ו",
+          "verse": "Esth.5.9",
+          "letter": 1,
+          "word": 1,
+          "wordLetter": 1,
+          "verseGematria": 3786
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.5.8",
+          "letter": 95,
+          "word": 27,
+          "wordLetter": 1,
+          "verseGematria": 8032
+        }
+      ]
+    },
+    {
+      "kind": "path",
+      "target": "יהוה",
+      "method": "signed-skip",
+      "step": 5,
+      "occupants": [
+        {
+          "c": "י",
+          "verse": "Esth.1.16",
+          "letter": 51,
+          "word": 13,
+          "wordLetter": 2,
+          "verseGematria": 5839
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.1.16",
+          "letter": 56,
+          "word": 16,
+          "wordLetter": 1,
+          "verseGematria": 5839
+        },
+        {
+          "c": "ו",
+          "verse": "Esth.1.16",
+          "letter": 61,
+          "word": 17,
+          "wordLetter": 1,
+          "verseGematria": 5839
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.1.16",
+          "letter": 66,
+          "word": 19,
+          "wordLetter": 1,
+          "verseGematria": 5839
+        }
+      ]
+    },
+    {
+      "kind": "path",
+      "target": "יהוה",
+      "method": "signed-skip",
+      "step": 5,
+      "occupants": [
+        {
+          "c": "י",
+          "verse": "Esth.9.26",
+          "letter": 68,
+          "word": 22,
+          "wordLetter": 3,
+          "verseGematria": 3901
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.9.26",
+          "letter": 73,
+          "word": 23,
+          "wordLetter": 4,
+          "verseGematria": 3901
+        },
+        {
+          "c": "ו",
+          "verse": "Esth.9.27",
+          "letter": 4,
+          "word": 1,
+          "wordLetter": 4,
+          "verseGematria": 4920
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.9.27",
+          "letter": 9,
+          "word": 3,
+          "wordLetter": 1,
+          "verseGematria": 4920
+        }
+      ]
+    },
+    {
+      "kind": "path",
+      "target": "יהוה",
+      "method": "signed-skip",
+      "step": -5,
+      "occupants": [
+        {
+          "c": "י",
+          "verse": "Esth.5.12",
+          "letter": 2,
+          "word": 1,
+          "wordLetter": 2,
+          "verseGematria": 4933
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.5.11",
+          "letter": 67,
+          "word": 20,
+          "wordLetter": 1,
+          "verseGematria": 5014
+        },
+        {
+          "c": "ו",
+          "verse": "Esth.5.11",
+          "letter": 62,
+          "word": 19,
+          "wordLetter": 1,
+          "verseGematria": 5014
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.5.11",
+          "letter": 57,
+          "word": 18,
+          "wordLetter": 1,
+          "verseGematria": 5014
+        }
+      ]
+    },
+    {
+      "kind": "path",
+      "target": "יהוה",
+      "method": "signed-skip",
+      "step": -5,
+      "occupants": [
+        {
+          "c": "י",
+          "verse": "Esth.9.27",
+          "letter": 14,
+          "word": 3,
+          "wordLetter": 6,
+          "verseGematria": 4920
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.9.27",
+          "letter": 9,
+          "word": 3,
+          "wordLetter": 1,
+          "verseGematria": 4920
+        },
+        {
+          "c": "ו",
+          "verse": "Esth.9.27",
+          "letter": 4,
+          "word": 1,
+          "wordLetter": 4,
+          "verseGematria": 4920
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.9.26",
+          "letter": 73,
+          "word": 23,
+          "wordLetter": 4,
+          "verseGematria": 3901
+        }
+      ]
+    },
+    {
+      "kind": "path",
+      "target": "יהוה",
+      "method": "word-edge",
+      "edge": "first",
+      "direction": "forward",
+      "boundary": "verse",
+      "occupants": [
+        {
+          "c": "י",
+          "verse": "Esth.5.4",
+          "letter": 21,
+          "word": 7,
+          "wordLetter": 1,
+          "verseGematria": 3945
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.5.4",
+          "letter": 25,
+          "word": 8,
+          "wordLetter": 1,
+          "verseGematria": 3945
+        },
+        {
+          "c": "ו",
+          "verse": "Esth.5.4",
+          "letter": 29,
+          "word": 9,
+          "wordLetter": 1,
+          "verseGematria": 3945
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.5.4",
+          "letter": 33,
+          "word": 10,
+          "wordLetter": 1,
+          "verseGematria": 3945
+        }
+      ]
+    },
+    {
+      "kind": "path",
+      "target": "יהוה",
+      "method": "word-edge",
+      "edge": "first",
+      "direction": "reverse",
+      "boundary": "verse",
+      "occupants": [
+        {
+          "c": "י",
+          "verse": "Esth.1.20",
+          "letter": 46,
+          "word": 13,
+          "wordLetter": 1,
+          "verseGematria": 4563
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.1.20",
+          "letter": 41,
+          "word": 12,
+          "wordLetter": 1,
+          "verseGematria": 4563
+        },
+        {
+          "c": "ו",
+          "verse": "Esth.1.20",
+          "letter": 38,
+          "word": 11,
+          "wordLetter": 1,
+          "verseGematria": 4563
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.1.20",
+          "letter": 35,
+          "word": 10,
+          "wordLetter": 1,
+          "verseGematria": 4563
+        }
+      ]
+    },
+    {
+      "kind": "path",
+      "target": "יהוה",
+      "method": "word-edge",
+      "edge": "last",
+      "direction": "forward",
+      "boundary": "verse",
+      "occupants": [
+        {
+          "c": "י",
+          "verse": "Esth.7.7",
+          "letter": 65,
+          "word": 18,
+          "wordLetter": 2,
+          "verseGematria": 6076
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.7.7",
+          "letter": 69,
+          "word": 19,
+          "wordLetter": 4,
+          "verseGematria": 6076
+        },
+        {
+          "c": "ו",
+          "verse": "Esth.7.7",
+          "letter": 73,
+          "word": 20,
+          "wordLetter": 4,
+          "verseGematria": 6076
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.7.7",
+          "letter": 77,
+          "word": 21,
+          "wordLetter": 4,
+          "verseGematria": 6076
+        }
+      ]
+    },
+    {
+      "kind": "path",
+      "target": "יהוה",
+      "method": "word-edge",
+      "edge": "last",
+      "direction": "reverse",
+      "boundary": "verse",
+      "occupants": [
+        {
+          "c": "י",
+          "verse": "Esth.5.13",
+          "letter": 15,
+          "word": 5,
+          "wordLetter": 2,
+          "verseGematria": 3526
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.5.13",
+          "letter": 13,
+          "word": 4,
+          "wordLetter": 3,
+          "verseGematria": 3526
+        },
+        {
+          "c": "ו",
+          "verse": "Esth.5.13",
+          "letter": 10,
+          "word": 3,
+          "wordLetter": 5,
+          "verseGematria": 3526
+        },
+        {
+          "c": "ה",
+          "verse": "Esth.5.13",
+          "letter": 5,
+          "word": 2,
+          "wordLetter": 2,
+          "verseGematria": 3526
+        }
+      ]
+    },
+    {
+      "kind": "book-null",
+      "target": "יהוה",
+      "method": "explicit-word",
+      "count": 0
+    }
+  ]
+}
