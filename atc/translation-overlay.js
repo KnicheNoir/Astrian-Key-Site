@@ -22,7 +22,8 @@ function validate(input){
   if(r.target!==sourceRef&&r.alignment==="reviewed"&&!row.note)throw Error("Nonidentical reviewed coordinates require an alignment note");
   refs.add(sourceKey);index.set(row.target,Object.freeze(row));
  }
- return {edition:Object.freeze(edition),index};
+ const lookup=Object.freeze({get:id=>index.get(id),has:id=>index.has(id),size:index.size});
+ return Object.freeze({edition:Object.freeze(edition),index:lookup});
 }
 function coverage(model,rows){
  const found=[],proposed=[],missing=[],seen=new Set();
@@ -33,5 +34,5 @@ function evidence(model,rows,sources,identity){
  const c=coverage(model,rows);
  return {schema:"atc.translation-observation/1",edition:model.edition,identity,hebrewSources:sources,selected:c.selected,reviewed:c.reviewed,proposed:c.proposed,missing:c.missing,qualification:"Imported alignment assertions; reviewed is a supplier label, not independent semantic or manuscript verification."};
 }
-g.ATCTranslation={validate,coverage,evidence,idOK};if(typeof module!=="undefined")module.exports=g.ATCTranslation;
+g.ATCTranslation=Object.freeze({validate,coverage,evidence,idOK});if(typeof module!=="undefined")module.exports=g.ATCTranslation;
 })(globalThis);
