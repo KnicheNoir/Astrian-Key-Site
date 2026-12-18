@@ -1,0 +1,8 @@
+const W=require("./word-edge-traversal.js"),A=require("./engine.js");let n=0;const ok=(x,m)=>{n++;if(!x)throw Error(m)};
+const row=(id,words)=>[id,words.split(" ").map(w=>[w,"",""])];
+const rows=[row("Esth.1.20","היא וכל הנשים יתנו"),row("Esth.5.4","יבוא המלך והמן היום"),row("Esth.5.13","זה איננו שוה לי"),row("Esth.7.7","כי כלתה אליו הרעה")];
+const r=W.scan(rows,"יהוה","both","both","verse",A);
+ok(r.totalHits===4,"four controls");ok(r.counts.every(c=>c.count===1),"each edge/direction");ok(r.samples.every(s=>s.occupants.map(x=>x.c).join("")==="יהוה"),"exact target");ok(r.samples.find(s=>s.edge==="first"&&s.direction==="reverse").occupants[0].word===4,"reverse coordinate");
+ok(r.samples.find(s=>s.edge==="last"&&s.direction==="forward").occupants.map(x=>x.letter).join(",")==="2,6,10,14","final coordinates");
+const cross=[row("Gen.1.1","יבוא המלך"),row("Gen.1.2","והמן היום")];ok(W.scan(cross,"יהוה","first","forward","verse",A).totalHits===0,"verse boundary");ok(W.scan(cross,"יהוה","first","forward","book",A).totalHits===1,"explicit book scope");ok(W.scan([cross[0],row("Exod.1.1","והמן היום")],"יהוה","first","forward","book",A).totalHits===0,"book boundary");ok(W.scan(rows,"יהוה","both","both","verse",A,0).totalHits===4,"complete counts without witnesses");
+let fail=false;try{W.scan(rows,"יהוה","invalid","both","verse",A)}catch(e){fail=true}ok(fail,"invalid control");console.log("PASS "+n+" word edge assertions");
