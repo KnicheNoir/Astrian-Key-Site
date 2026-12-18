@@ -1,0 +1,17 @@
+# KnicheDot → Cartographer ELS continuity
+
+2026-12-17. Owner identified this as an existing line of KnicheDot investigation. Recover and reuse before performing new experiments. This note is a continuity record, not a claim of new experimental results or independent verification.
+
+Cascade is the Hebrew-letter substrate formerly named Willow (renamed to avoid confusion with Google's Willow chip). ELS is the instrument for traversing from, through, and to meaning. LiFE path identity X=(O,P,D) includes the ordered path and its relational history, not just its endpoints. PQNLP investigates indexing factorization. Do not turn this context into a competing roadmap.
+
+Recovered prior reported results (Dec 14–16; see historical AES-Cascade-Joint-Observation-Report.md, AES-Cascade-Adaptive-Intelligence-Report.md, AES_PQNLP_Master_Handoff_2026-12-15.md and KnicheDot handoffs; original executable artifacts and latest dot report still need retrieval before importing/promoting laws):
+- Exodus 72-triplet experiment: 16 repeated-letter triplets; transformation plus read-slot binding recovered coordinate identity on 32/32 held-out cases, versus 50% single-view/additive or disrupted-binding controls. XOR interaction a+b−2ab recovered and 8,128/8,128 compositions reportedly verified. This is a controlled binding law, not a semantic law.
+- All 432 permutation records remained 359 spelling classes; 120 records remained ambiguous even with spelling/gematria. Historical path recovery cannot be assumed from endpoints or parity. Ordered source coordinates matter.
+- Contextual Hebrew prediction did not establish meaning indexing: majority 67.80%, ordered raw context 43.63%, bag 36.34% in a reported masked-target experiment. Prior same-pointed את cases (Ruth 3:2, 2 Kings 8:28) motivate governing-verb/attachment evidence rather than arbitrary larger windows. Recover exact labels/controls before reproducing.
+- Latest direct dot report unavailable in this handoff; these are recovered historical summaries, not newly measured results.
+
+Current implementation inspected: atc/relational-els.js. It already accepts supplied ordered offsets, exact occurrence/annotation predicates, masks, origin/interior/terminal roles, preserves revisits and exports ordered coordinate path keys. It does not infer path constraints, grammatical attachment or semantic destinations. Annotation is enclosing-word annotation, not a semantic label. Its formCounts counts the complete path spelling, not an inferred terminal meaning.
+
+Integration requirements for current Cartographer phase: preserve read-slot binding even when forms repeat; associate path keys with pinned corpus edition and territory; represent traversal order and history separately from endpoint/form equality; distinguish observed, supplied, inferred and independently verified laws; retain ambiguous candidates, abstentions and nulls. Recover KnicheDot's executable fixtures/negative controls and map them to the existing ELS engine before writing an alternate discovery engine. For future meaning tests compare lexical/pointing and majority baselines, shuffled and order-destroyed controls and held-out source passages; no semantic promotion from arithmetic or spelling alone. Do not block browser verification, lexical acquisition or current ATC milestones on new research.
+
+No new experiments, production changes, paid services or direct messages to KnicheDot performed by this record.
