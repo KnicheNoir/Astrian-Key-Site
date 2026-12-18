@@ -3,7 +3,7 @@
 const MAX=2500000, LIMIT=250;
 const books=new Set("Gen Exod Lev Num Deut Josh Judg 1Sam 2Sam 1Kgs 2Kgs Isa Jer Ezek Hos Joel Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal Ps Prov Job Song Ruth Lam Eccl Esth Dan Ezra Neh 1Chr 2Chr".split(" "));
 const sections=new Set(["Tanakh","Torah","Prophets","Writings"]);
-const schemas=new Set(["atc.els-sweep/1","atc.els-relational-path/1","atc.lexical-distance/1","atc.exodus-triplets/1","atc.investigation/0.3","atc.relationships/0.1","atc.lexical-observation/0.1","atc.translation-observation/1"]);
+const schemas=new Set(["atc.els-sweep/1","atc.els-relational-path/1","atc.lexical-distance/1","atc.exodus-triplets/1","atc.investigation/0.3","atc.relationships/0.1","atc.lexical-observation/0.1","atc.translation-observation/1","atc.verse-profile/1"]);
 function str(v,max,allowEmpty=false){if(typeof v!=="string"||v.length>max||(!allowEmpty&&!v.trim()))throw Error("Invalid journal text");return v}
 function integer(v,max=100000){if(!Number.isSafeInteger(v)||v<1||v>max)throw Error("Invalid journal number");return v}
 function coord(v){if(typeof v!=="string"||!/^([A-Za-z0-9]+)\.[1-9]\d*\.[1-9]\d*$/.test(v)||!books.has(v.split(".")[0]))throw Error("Invalid verse coordinate");return v}
