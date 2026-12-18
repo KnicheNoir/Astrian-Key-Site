@@ -1,0 +1,146 @@
+{
+  "schema": "atc.observatory-report.regression/1",
+  "date": "2026-12-18",
+  "implementationCommit": "106039b9b77e2c3ae6ac44546e48039556734df1",
+  "execution": "Connected JavaScript runtime; exact pinned GitHub readbacks with isolated CommonJS adapters; not browser or native filesystem execution",
+  "stdout": [
+    "PASS 20 Observatory report assertions",
+    "PASS 23 verse constellation assertions",
+    "PASS 32 translation alignment assertions",
+    "PASS 30 discovery assertions",
+    "PASS 27 research journal assertions"
+  ],
+  "actualPilot": {
+    "experimentId": "b8e37a902183359a5836def78c2ab59df3a96a743eb9785f50c27e04e235cbe3",
+    "sourceCommit": "6a5db284c715c18b239422e57bb89684e6a19f00",
+    "completedVerses": 106,
+    "tests": 18,
+    "adjustedBelow05": 0,
+    "coverage": [
+      {
+        "split": "discovery",
+        "control": "letter_inventory",
+        "verses": 21,
+        "tested": 21,
+        "ineligible": 0,
+        "unknown": 0
+      },
+      {
+        "split": "discovery",
+        "control": "word_inventory",
+        "verses": 21,
+        "tested": 21,
+        "ineligible": 0,
+        "unknown": 0
+      },
+      {
+        "split": "discovery",
+        "control": "morphology_slots",
+        "verses": 21,
+        "tested": 17,
+        "ineligible": 4,
+        "unknown": 0
+      },
+      {
+        "split": "holdout",
+        "control": "letter_inventory",
+        "verses": 85,
+        "tested": 85,
+        "ineligible": 0,
+        "unknown": 0
+      },
+      {
+        "split": "holdout",
+        "control": "word_inventory",
+        "verses": 85,
+        "tested": 85,
+        "ineligible": 0,
+        "unknown": 0
+      },
+      {
+        "split": "holdout",
+        "control": "morphology_slots",
+        "verses": 85,
+        "tested": 76,
+        "ineligible": 9,
+        "unknown": 0
+      }
+    ],
+    "reportedRecordsDigest": "34464a636b68446fb6644a992844e4e2664c74784fa6c5e3ec75b8e8ce255ede",
+    "holmRecomputed": true,
+    "scope": "SUBSET"
+  },
+  "actualFullManifest": {
+    "experimentId": "52ae288c6e5f19087ede2af8c2b72808d2f531de8e495d8d37a0543c3e4b3316",
+    "plannedVerses": 23213,
+    "plannedShards": 1451,
+    "trials": 2000,
+    "manifestAccepted": true,
+    "pilotReportRejected": true,
+    "fullReportAvailable": false
+  },
+  "static": {
+    "uniqueHtmlIds": 155,
+    "requiredUIIds": 11,
+    "missing": [],
+    "duplicate": [],
+    "scriptOrder": true,
+    "syntax": "PASS"
+  },
+  "fileBlobs": [
+    {
+      "path": "atc/observatory-report.js",
+      "gitBlob": "d29c962db1a58644e7b73bb612f4c3cfff3f13fc"
+    },
+    {
+      "path": "atc/observatory-report.test.cjs",
+      "gitBlob": "8c6574dc8e5a3b8e5b1e96cd1e5f2109c09a2795"
+    },
+    {
+      "path": "atc/verse-constellation.js",
+      "gitBlob": "bbc9b25a9e85bb4e8b2b88a2badffc73b8ff6439"
+    },
+    {
+      "path": "atc/verse-constellation.test.cjs",
+      "gitBlob": "4ec95f4a9fd21faad1ce706f499bc5285a919cb7"
+    },
+    {
+      "path": "atc/translation-overlay.js",
+      "gitBlob": "663e1370ff381213576574dd99a87cbd25963205"
+    },
+    {
+      "path": "atc/translation-overlay.test.cjs",
+      "gitBlob": "4d7ed65ab2b4e4518f696f5210f31313e07043c4"
+    },
+    {
+      "path": "atc/discovery-paths.js",
+      "gitBlob": "13b125130e0c1471589d8b5e19e043294b1c54c0"
+    },
+    {
+      "path": "atc/discovery-paths.test.cjs",
+      "gitBlob": "1cd6cafd08e3dedff6159c10e7dfde1296151876"
+    },
+    {
+      "path": "atc/research-journal.js",
+      "gitBlob": "d70da03b22c5713e8afab94523b2f683c0e0cc75"
+    },
+    {
+      "path": "atc/research-journal.test.cjs",
+      "gitBlob": "20aa255febff15bbe6cff78f11e365b6dff871de"
+    },
+    {
+      "path": "atc/observatory-report-ui.js",
+      "gitBlob": "c701bd002d2517ea3f96b0d8432c6f3c810f3ffd"
+    },
+    {
+      "path": "atc/index.html",
+      "gitBlob": "0e78afce4d71b29224b817581907470bd22f44fb"
+    }
+  ],
+  "limits": [
+    "No source archive, shard or records byte verification",
+    "No recomputation of original permutation null distributions",
+    "No browser Web Crypto, DOM or mobile testing",
+    "No per-verse association or publication"
+  ]
+}
