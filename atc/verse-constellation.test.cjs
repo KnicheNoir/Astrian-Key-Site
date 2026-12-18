@@ -1,0 +1,13 @@
+const A=require("./verse-constellation.js");
+let n=0;const ok=(v,m)=>{n++;if(!v)throw Error(m)};
+const w=["בראשית","ברא","אלהים","את","השמים","ואת","הארץ"],row=["Gen.1.1",w.map(s=>[s,"fixture","fixture"])];
+const p=A.profile(row);ok(p.wordCount===7,"7 words");ok(p.letters===28,"28 letters");ok(p.gematria===2701,"2701");ok(p.triangularIndex===73,"T73");ok(p.factorPairs.some(x=>x[0]===37&&x[1]===73),"37 x 73");ok(p.words.map(w=>w.gematria).join(",")==="913,203,86,401,395,407,296","word values");ok(p.words[6].end===28,"coordinate endpoint");
+const q=A.profile(["Gen.1.3",[["אוֹר","216","HN"],["אור","216","HN"],["רוֹא","fixture","HN"],["ךםןףץ","fixture","HN"]]]);
+ok(q.repeatedForms[0].ordinals.join(",")==="1,2","occurrences retain identity");ok(q.equalValues[0].ordinals.join(",")==="1,2,3","same sum not same spelling");ok(q.words[3].gematria===280,"standard finals");ok(q.words[1].start===4,"diacritics not coordinates");ok(q.words[1].sourceSpelling==="אור","source retained");
+const source={source:"fixture",blob:"a".repeat(40),policy:"fixture",license:"fixture"};
+const t={book:"Gen",firstId:"Gen.1.1",lastId:"Gen.1.10",sources:[source]},e={id:"a",territory:t};
+ok(A.related([e],"Gen.1.2",source).length===1,"range match");ok(A.related([e],"Gen.1.11",source).length===0,"outside range");ok(A.related([e],"Exod.1.2",source).length===0,"other book");ok(A.related([e],"Gen.1.2",{...source,blob:"b".repeat(40)}).length===0,"different revision");ok(A.related([e],"Gen.1.2",{...source,policy:"changed"}).length===0,"different policy");ok(A.related([{...e,territory:null}],"Gen.1.2",source).length===0,"no invented receipt coordinates");ok(A.related([{...e,territory:{...t,book:"Tanakh"}}],"Gen.1.2",source).length===0,"multi-book conservative exclusion");
+const o=A.observation(row,source);ok(o.profile.gematria===2701&&o.source.blob===source.blob,"source-bound export");ok(!("journal" in o),"no journal in export");
+let rejected=false;try{A.observation(row,{...source,blob:"unknown"})}catch(e){rejected=true}ok(rejected,"missing pin rejected");
+ok(A.triangular(703)===37&&A.triangular(2700)===null&&A.triangular(0)===null,"triangular boundaries");
+console.log("PASS "+n+" verse constellation assertions");
