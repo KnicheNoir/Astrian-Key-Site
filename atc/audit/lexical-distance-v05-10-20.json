@@ -1,0 +1,2758 @@
+{
+  "start": 10,
+  "end": 20,
+  "records": [
+    {
+      "book": "Esth",
+      "blob": "982f49e0772367d8c80afe3dd639cf82cba8a6fa",
+      "results": [
+        {
+          "query": {
+            "origin": {
+              "mode": "base",
+              "value": "8064"
+            },
+            "destination": {
+              "mode": "base",
+              "value": "776"
+            },
+            "metric": "word",
+            "maxDistance": 50
+          },
+          "counts": {
+            "origins": 0,
+            "destinations": 2,
+            "pairs": 0,
+            "forward": 0,
+            "reverse": 0,
+            "unmatchedOrigins": 0
+          },
+          "samples": []
+        },
+        {
+          "query": {
+            "origin": {
+              "mode": "base",
+              "value": "216"
+            },
+            "destination": {
+              "mode": "base",
+              "value": "215"
+            },
+            "metric": "word",
+            "maxDistance": 50
+          },
+          "counts": {
+            "origins": 0,
+            "destinations": 0,
+            "pairs": 0,
+            "forward": 0,
+            "reverse": 0,
+            "unmatchedOrigins": 0
+          },
+          "samples": []
+        },
+        {
+          "query": {
+            "origin": {
+              "mode": "form",
+              "value": "את"
+            },
+            "destination": {
+              "mode": "form",
+              "value": "את"
+            },
+            "metric": "verse",
+            "maxDistance": 1
+          },
+          "counts": {
+            "origins": 75,
+            "destinations": 75,
+            "pairs": 86,
+            "forward": 43,
+            "reverse": 43,
+            "unmatchedOrigins": 20
+          },
+          "samples": [
+            {
+              "book": "Esth",
+              "origin": {
+                "verse": "Esth.1.10",
+                "word": 18,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "854",
+                "morph": "HR",
+                "letter": 80,
+                "bookLetter": 618,
+                "bookWord": 150,
+                "bookVerse": 10,
+                "wordGematria": 401,
+                "verseGematria": 7121
+              },
+              "destination": {
+                "verse": "Esth.1.11",
+                "word": 2,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 6,
+                "bookLetter": 639,
+                "bookWord": 155,
+                "bookVerse": 11,
+                "wordGematria": 401,
+                "verseGematria": 5231
+              },
+              "distance": 1,
+              "direction": "forward"
+            },
+            {
+              "book": "Esth",
+              "origin": {
+                "verse": "Esth.1.10",
+                "word": 18,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "854",
+                "morph": "HR",
+                "letter": 80,
+                "bookLetter": 618,
+                "bookWord": 150,
+                "bookVerse": 10,
+                "wordGematria": 401,
+                "verseGematria": 7121
+              },
+              "destination": {
+                "verse": "Esth.1.11",
+                "word": 12,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 51,
+                "bookLetter": 684,
+                "bookWord": 165,
+                "bookVerse": 11,
+                "wordGematria": 401,
+                "verseGematria": 5231
+              },
+              "distance": 1,
+              "direction": "forward"
+            },
+            {
+              "book": "Esth",
+              "origin": {
+                "verse": "Esth.1.11",
+                "word": 2,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 6,
+                "bookLetter": 639,
+                "bookWord": 155,
+                "bookVerse": 11,
+                "wordGematria": 401,
+                "verseGematria": 5231
+              },
+              "destination": {
+                "verse": "Esth.1.10",
+                "word": 18,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "854",
+                "morph": "HR",
+                "letter": 80,
+                "bookLetter": 618,
+                "bookWord": 150,
+                "bookVerse": 10,
+                "wordGematria": 401,
+                "verseGematria": 7121
+              },
+              "distance": -1,
+              "direction": "reverse"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "book": "Exod",
+      "blob": "ca4f045db88bfb4e3eaf55fcabf9aa70b14424e1",
+      "results": [
+        {
+          "query": {
+            "origin": {
+              "mode": "base",
+              "value": "8064"
+            },
+            "destination": {
+              "mode": "base",
+              "value": "776"
+            },
+            "metric": "word",
+            "maxDistance": 50
+          },
+          "counts": {
+            "origins": 14,
+            "destinations": 136,
+            "pairs": 30,
+            "forward": 21,
+            "reverse": 9,
+            "unmatchedOrigins": 3
+          },
+          "samples": [
+            {
+              "book": "Exod",
+              "origin": {
+                "verse": "Exod.9.8",
+                "word": 15,
+                "sourceForm": "הַ/שָּׁמַ֖יְמָ/ה",
+                "consonants": "השמימה",
+                "lemma": "d/8064",
+                "morph": "HTd/Ncmpa/Sd",
+                "letter": 52,
+                "bookLetter": 11940,
+                "bookWord": 3102,
+                "bookVerse": 218,
+                "wordGematria": 400,
+                "verseGematria": 3494
+              },
+              "destination": {
+                "verse": "Exod.9.5",
+                "word": 10,
+                "sourceForm": "בָּ/אָֽרֶץ",
+                "consonants": "בארץ",
+                "lemma": "b/776",
+                "morph": "HRd/Ncbsa",
+                "letter": 35,
+                "bookLetter": 11773,
+                "bookWord": 3055,
+                "bookVerse": 215,
+                "wordGematria": 293,
+                "verseGematria": 1953
+              },
+              "distance": -47,
+              "direction": "reverse"
+            },
+            {
+              "book": "Exod",
+              "origin": {
+                "verse": "Exod.9.8",
+                "word": 15,
+                "sourceForm": "הַ/שָּׁמַ֖יְמָ/ה",
+                "consonants": "השמימה",
+                "lemma": "d/8064",
+                "morph": "HTd/Ncmpa/Sd",
+                "letter": 52,
+                "bookLetter": 11940,
+                "bookWord": 3102,
+                "bookVerse": 218,
+                "wordGematria": 400,
+                "verseGematria": 3494
+              },
+              "destination": {
+                "verse": "Exod.9.9",
+                "word": 5,
+                "sourceForm": "אֶ֣רֶץ",
+                "consonants": "ארץ",
+                "lemma": "776",
+                "morph": "HNcbsc",
+                "letter": 13,
+                "bookLetter": 11967,
+                "bookWord": 3109,
+                "bookVerse": 219,
+                "wordGematria": 291,
+                "verseGematria": 3273
+              },
+              "distance": 7,
+              "direction": "forward"
+            },
+            {
+              "book": "Exod",
+              "origin": {
+                "verse": "Exod.9.8",
+                "word": 15,
+                "sourceForm": "הַ/שָּׁמַ֖יְמָ/ה",
+                "consonants": "השמימה",
+                "lemma": "d/8064",
+                "morph": "HTd/Ncmpa/Sd",
+                "letter": 52,
+                "bookLetter": 11940,
+                "bookWord": 3102,
+                "bookVerse": 218,
+                "wordGematria": 400,
+                "verseGematria": 3494
+              },
+              "destination": {
+                "verse": "Exod.9.9",
+                "word": 16,
+                "sourceForm": "אֶ֥רֶץ",
+                "consonants": "ארץ",
+                "lemma": "776",
+                "morph": "HNcbsc",
+                "letter": 56,
+                "bookLetter": 12010,
+                "bookWord": 3120,
+                "bookVerse": 219,
+                "wordGematria": 291,
+                "verseGematria": 3273
+              },
+              "distance": 18,
+              "direction": "forward"
+            }
+          ]
+        },
+        {
+          "query": {
+            "origin": {
+              "mode": "base",
+              "value": "216"
+            },
+            "destination": {
+              "mode": "base",
+              "value": "215"
+            },
+            "metric": "word",
+            "maxDistance": 50
+          },
+          "counts": {
+            "origins": 1,
+            "destinations": 3,
+            "pairs": 0,
+            "forward": 0,
+            "reverse": 0,
+            "unmatchedOrigins": 1
+          },
+          "samples": []
+        },
+        {
+          "query": {
+            "origin": {
+              "mode": "form",
+              "value": "את"
+            },
+            "destination": {
+              "mode": "form",
+              "value": "את"
+            },
+            "metric": "verse",
+            "maxDistance": 1
+          },
+          "counts": {
+            "origins": 651,
+            "destinations": 651,
+            "pairs": 1404,
+            "forward": 702,
+            "reverse": 702,
+            "unmatchedOrigins": 118
+          },
+          "samples": [
+            {
+              "book": "Exod",
+              "origin": {
+                "verse": "Exod.1.13",
+                "word": 3,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 12,
+                "bookLetter": 460,
+                "bookWord": 119,
+                "bookVerse": 13,
+                "wordGematria": 401,
+                "verseGematria": 1784
+              },
+              "destination": {
+                "verse": "Exod.1.14",
+                "word": 2,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 7,
+                "bookLetter": 480,
+                "bookWord": 124,
+                "bookVerse": 14,
+                "wordGematria": 401,
+                "verseGematria": 4163
+              },
+              "distance": 1,
+              "direction": "forward"
+            },
+            {
+              "book": "Exod",
+              "origin": {
+                "verse": "Exod.1.13",
+                "word": 3,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 12,
+                "bookLetter": 460,
+                "bookWord": 119,
+                "bookVerse": 13,
+                "wordGematria": 401,
+                "verseGematria": 1784
+              },
+              "destination": {
+                "verse": "Exod.1.14",
+                "word": 11,
+                "sourceForm": "אֵ֚ת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 45,
+                "bookLetter": 518,
+                "bookWord": 133,
+                "bookVerse": 14,
+                "wordGematria": 401,
+                "verseGematria": 4163
+              },
+              "distance": 1,
+              "direction": "forward"
+            },
+            {
+              "book": "Exod",
+              "origin": {
+                "verse": "Exod.1.14",
+                "word": 2,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 7,
+                "bookLetter": 480,
+                "bookWord": 124,
+                "bookVerse": 14,
+                "wordGematria": 401,
+                "verseGematria": 4163
+              },
+              "destination": {
+                "verse": "Exod.1.13",
+                "word": 3,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 12,
+                "bookLetter": 460,
+                "bookWord": 119,
+                "bookVerse": 13,
+                "wordGematria": 401,
+                "verseGematria": 1784
+              },
+              "distance": -1,
+              "direction": "reverse"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "book": "Ezek",
+      "blob": "61c884b26f28c0ecc83f6c462574b3e686770a1f",
+      "results": [
+        {
+          "query": {
+            "origin": {
+              "mode": "base",
+              "value": "8064"
+            },
+            "destination": {
+              "mode": "base",
+              "value": "776"
+            },
+            "metric": "word",
+            "maxDistance": 50
+          },
+          "counts": {
+            "origins": 9,
+            "destinations": 198,
+            "pairs": 22,
+            "forward": 11,
+            "reverse": 11,
+            "unmatchedOrigins": 1
+          },
+          "samples": [
+            {
+              "book": "Ezek",
+              "origin": {
+                "verse": "Ezek.1.1",
+                "word": 14,
+                "sourceForm": "הַ/שָּׁמַ֔יִם",
+                "consonants": "השמים",
+                "lemma": "d/8064",
+                "morph": "HTd/Ncmpa",
+                "letter": 55,
+                "bookLetter": 55,
+                "bookWord": 14,
+                "bookVerse": 1,
+                "wordGematria": 395,
+                "verseGematria": 5065
+              },
+              "destination": {
+                "verse": "Ezek.1.3",
+                "word": 10,
+                "sourceForm": "בְּ/אֶ֥רֶץ",
+                "consonants": "בארץ",
+                "lemma": "b/776",
+                "morph": "HR/Ncbsc",
+                "letter": 32,
+                "bookLetter": 144,
+                "bookWord": 35,
+                "bookVerse": 3,
+                "wordGematria": 293,
+                "verseGematria": 2777
+              },
+              "distance": 21,
+              "direction": "forward"
+            },
+            {
+              "book": "Ezek",
+              "origin": {
+                "verse": "Ezek.8.3",
+                "word": 13,
+                "sourceForm": "הַ/שָּׁמַ֡יִם",
+                "consonants": "השמים",
+                "lemma": "d/8064",
+                "morph": "HTd/Ncmpa",
+                "letter": 49,
+                "bookLetter": 8381,
+                "bookWord": 2102,
+                "bookVerse": 143,
+                "wordGematria": 395,
+                "verseGematria": 10557
+              },
+              "destination": {
+                "verse": "Ezek.8.3",
+                "word": 11,
+                "sourceForm": "הָ/אָ֣רֶץ",
+                "consonants": "הארץ",
+                "lemma": "d/776",
+                "morph": "HTd/Ncbsa",
+                "letter": 41,
+                "bookLetter": 8373,
+                "bookWord": 2100,
+                "bookVerse": 143,
+                "wordGematria": 296,
+                "verseGematria": 10557
+              },
+              "distance": -2,
+              "direction": "reverse"
+            },
+            {
+              "book": "Ezek",
+              "origin": {
+                "verse": "Ezek.29.5",
+                "word": 19,
+                "sourceForm": "הַ/שָּׁמַ֖יִם",
+                "consonants": "השמים",
+                "lemma": "d/8064",
+                "morph": "HTd/Ncmpa",
+                "letter": 70,
+                "bookLetter": 41190,
+                "bookWord": 10383,
+                "bookVerse": 724,
+                "wordGematria": 395,
+                "verseGematria": 7151
+              },
+              "destination": {
+                "verse": "Ezek.29.5",
+                "word": 17,
+                "sourceForm": "הָ/אָ֛רֶץ",
+                "consonants": "הארץ",
+                "lemma": "d/776",
+                "morph": "HTd/Ncbsa",
+                "letter": 61,
+                "bookLetter": 41181,
+                "bookWord": 10381,
+                "bookVerse": 724,
+                "wordGematria": 296,
+                "verseGematria": 7151
+              },
+              "distance": -2,
+              "direction": "reverse"
+            }
+          ]
+        },
+        {
+          "query": {
+            "origin": {
+              "mode": "base",
+              "value": "216"
+            },
+            "destination": {
+              "mode": "base",
+              "value": "215"
+            },
+            "metric": "word",
+            "maxDistance": 50
+          },
+          "counts": {
+            "origins": 2,
+            "destinations": 2,
+            "pairs": 2,
+            "forward": 0,
+            "reverse": 2,
+            "unmatchedOrigins": 0
+          },
+          "samples": [
+            {
+              "book": "Ezek",
+              "origin": {
+                "verse": "Ezek.32.7",
+                "word": 13,
+                "sourceForm": "אוֹרֽ/וֹ",
+                "consonants": "אורו",
+                "lemma": "216",
+                "morph": "HNcbsc/Sp3ms",
+                "letter": 54,
+                "bookLetter": 45171,
+                "bookWord": 11395,
+                "bookVerse": 791,
+                "wordGematria": 213,
+                "verseGematria": 4207
+              },
+              "destination": {
+                "verse": "Ezek.32.7",
+                "word": 12,
+                "sourceForm": "יָאִ֥יר",
+                "consonants": "יאיר",
+                "lemma": "215",
+                "morph": "HVhi3ms",
+                "letter": 50,
+                "bookLetter": 45167,
+                "bookWord": 11394,
+                "bookVerse": 791,
+                "wordGematria": 221,
+                "verseGematria": 4207
+              },
+              "distance": -1,
+              "direction": "reverse"
+            },
+            {
+              "book": "Ezek",
+              "origin": {
+                "verse": "Ezek.32.8",
+                "word": 3,
+                "sourceForm": "אוֹר֙",
+                "consonants": "אור",
+                "lemma": "216",
+                "morph": "HNcbsa",
+                "letter": 8,
+                "bookLetter": 45182,
+                "bookWord": 11398,
+                "bookVerse": 792,
+                "wordGematria": 207,
+                "verseGematria": 3178
+              },
+              "destination": {
+                "verse": "Ezek.32.7",
+                "word": 12,
+                "sourceForm": "יָאִ֥יר",
+                "consonants": "יאיר",
+                "lemma": "215",
+                "morph": "HVhi3ms",
+                "letter": 50,
+                "bookLetter": 45167,
+                "bookWord": 11394,
+                "bookVerse": 791,
+                "wordGematria": 221,
+                "verseGematria": 4207
+              },
+              "distance": -4,
+              "direction": "reverse"
+            }
+          ]
+        },
+        {
+          "query": {
+            "origin": {
+              "mode": "form",
+              "value": "את"
+            },
+            "destination": {
+              "mode": "form",
+              "value": "את"
+            },
+            "metric": "verse",
+            "maxDistance": 1
+          },
+          "counts": {
+            "origins": 388,
+            "destinations": 388,
+            "pairs": 526,
+            "forward": 263,
+            "reverse": 263,
+            "unmatchedOrigins": 112
+          },
+          "samples": [
+            {
+              "book": "Ezek",
+              "origin": {
+                "verse": "Ezek.1.23",
+                "word": 16,
+                "sourceForm": "אֵ֖ת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 66,
+                "bookLetter": 1253,
+                "bookWord": 293,
+                "bookVerse": 23,
+                "wordGematria": 401,
+                "verseGematria": 7372
+              },
+              "destination": {
+                "verse": "Ezek.1.24",
+                "word": 2,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 6,
+                "bookLetter": 1267,
+                "bookWord": 296,
+                "bookVerse": 24,
+                "wordGematria": 401,
+                "verseGematria": 4210
+              },
+              "distance": 1,
+              "direction": "forward"
+            },
+            {
+              "book": "Ezek",
+              "origin": {
+                "verse": "Ezek.1.24",
+                "word": 2,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 6,
+                "bookLetter": 1267,
+                "bookWord": 296,
+                "bookVerse": 24,
+                "wordGematria": 401,
+                "verseGematria": 4210
+              },
+              "destination": {
+                "verse": "Ezek.1.23",
+                "word": 16,
+                "sourceForm": "אֵ֖ת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 66,
+                "bookLetter": 1253,
+                "bookWord": 293,
+                "bookVerse": 23,
+                "wordGematria": 401,
+                "verseGematria": 7372
+              },
+              "distance": -1,
+              "direction": "reverse"
+            },
+            {
+              "book": "Ezek",
+              "origin": {
+                "verse": "Ezek.2.7",
+                "word": 2,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 6,
+                "bookLetter": 1989,
+                "bookWord": 486,
+                "bookVerse": 35,
+                "wordGematria": 401,
+                "verseGematria": 2217
+              },
+              "destination": {
+                "verse": "Ezek.2.8",
+                "word": 5,
+                "sourceForm": "אֵ֤ת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 13,
+                "bookLetter": 2035,
+                "bookWord": 500,
+                "bookVerse": 36,
+                "wordGematria": 401,
+                "verseGematria": 5438
+              },
+              "distance": 1,
+              "direction": "forward"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "book": "Ezra",
+      "blob": "b250c62de9201e7b163d97c25269ae8c9bfbf7a0",
+      "results": [
+        {
+          "query": {
+            "origin": {
+              "mode": "base",
+              "value": "8064"
+            },
+            "destination": {
+              "mode": "base",
+              "value": "776"
+            },
+            "metric": "word",
+            "maxDistance": 50
+          },
+          "counts": {
+            "origins": 2,
+            "destinations": 13,
+            "pairs": 2,
+            "forward": 1,
+            "reverse": 1,
+            "unmatchedOrigins": 0
+          },
+          "samples": [
+            {
+              "book": "Ezra",
+              "origin": {
+                "verse": "Ezra.1.2",
+                "word": 13,
+                "sourceForm": "הַ/שָּׁמָ֑יִם",
+                "consonants": "השמים",
+                "lemma": "d/8064",
+                "morph": "HTd/Ncmpa",
+                "letter": 40,
+                "bookLetter": 130,
+                "bookWord": 37,
+                "bookVerse": 2,
+                "wordGematria": 395,
+                "verseGematria": 5474
+              },
+              "destination": {
+                "verse": "Ezra.1.2",
+                "word": 8,
+                "sourceForm": "הָ/אָ֔רֶץ",
+                "consonants": "הארץ",
+                "lemma": "d/776",
+                "morph": "HTd/Ncbsa",
+                "letter": 23,
+                "bookLetter": 113,
+                "bookWord": 32,
+                "bookVerse": 2,
+                "wordGematria": 296,
+                "verseGematria": 5474
+              },
+              "distance": -5,
+              "direction": "reverse"
+            },
+            {
+              "book": "Ezra",
+              "origin": {
+                "verse": "Ezra.9.6",
+                "word": 17,
+                "sourceForm": "לַ/שָּׁמָֽיִם",
+                "consonants": "לשמים",
+                "lemma": "l/8064",
+                "morph": "HRd/Ncmpa",
+                "letter": 70,
+                "bookLetter": 12931,
+                "bookWord": 3105,
+                "bookVerse": 227,
+                "wordGematria": 420,
+                "verseGematria": 4943
+              },
+              "destination": {
+                "verse": "Ezra.9.7",
+                "word": 16,
+                "sourceForm": "הָ/אֲרָצ֗וֹת",
+                "consonants": "הארצות",
+                "lemma": "d/776",
+                "morph": "HTd/Ncbpa",
+                "letter": 71,
+                "bookLetter": 13006,
+                "bookWord": 3121,
+                "bookVerse": 228,
+                "wordGematria": 702,
+                "verseGematria": 5098
+              },
+              "distance": 16,
+              "direction": "forward"
+            }
+          ]
+        },
+        {
+          "query": {
+            "origin": {
+              "mode": "base",
+              "value": "216"
+            },
+            "destination": {
+              "mode": "base",
+              "value": "215"
+            },
+            "metric": "word",
+            "maxDistance": 50
+          },
+          "counts": {
+            "origins": 0,
+            "destinations": 1,
+            "pairs": 0,
+            "forward": 0,
+            "reverse": 0,
+            "unmatchedOrigins": 0
+          },
+          "samples": []
+        },
+        {
+          "query": {
+            "origin": {
+              "mode": "form",
+              "value": "את"
+            },
+            "destination": {
+              "mode": "form",
+              "value": "את"
+            },
+            "metric": "verse",
+            "maxDistance": 1
+          },
+          "counts": {
+            "origins": 23,
+            "destinations": 23,
+            "pairs": 10,
+            "forward": 5,
+            "reverse": 5,
+            "unmatchedOrigins": 13
+          },
+          "samples": [
+            {
+              "book": "Ezra",
+              "origin": {
+                "verse": "Ezra.1.5",
+                "word": 11,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 54,
+                "bookLetter": 397,
+                "bookWord": 99,
+                "bookVerse": 5,
+                "wordGematria": 401,
+                "verseGematria": 5573
+              },
+              "destination": {
+                "verse": "Ezra.1.5",
+                "word": 15,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 70,
+                "bookLetter": 413,
+                "bookWord": 103,
+                "bookVerse": 5,
+                "wordGematria": 401,
+                "verseGematria": 5573
+              },
+              "distance": 0,
+              "direction": "forward"
+            },
+            {
+              "book": "Ezra",
+              "origin": {
+                "verse": "Ezra.1.5",
+                "word": 15,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 70,
+                "bookLetter": 413,
+                "bookWord": 103,
+                "bookVerse": 5,
+                "wordGematria": 401,
+                "verseGematria": 5573
+              },
+              "destination": {
+                "verse": "Ezra.1.5",
+                "word": 11,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 54,
+                "bookLetter": 397,
+                "bookWord": 99,
+                "bookVerse": 5,
+                "wordGematria": 401,
+                "verseGematria": 5573
+              },
+              "distance": 0,
+              "direction": "reverse"
+            },
+            {
+              "book": "Ezra",
+              "origin": {
+                "verse": "Ezra.3.10",
+                "word": 3,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 11,
+                "bookLetter": 3751,
+                "bookWord": 898,
+                "bookVerse": 91,
+                "wordGematria": 401,
+                "verseGematria": 4392
+              },
+              "destination": {
+                "verse": "Ezra.3.10",
+                "word": 15,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 70,
+                "bookLetter": 3810,
+                "bookWord": 910,
+                "bookVerse": 91,
+                "wordGematria": 401,
+                "verseGematria": 4392
+              },
+              "distance": 0,
+              "direction": "forward"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "book": "Gen",
+      "blob": "246cefd9e78399e2b78dc36ca4735d7320e89eaf",
+      "results": [
+        {
+          "query": {
+            "origin": {
+              "mode": "base",
+              "value": "8064"
+            },
+            "destination": {
+              "mode": "base",
+              "value": "776"
+            },
+            "metric": "word",
+            "maxDistance": 50
+          },
+          "counts": {
+            "origins": 41,
+            "destinations": 311,
+            "pairs": 135,
+            "forward": 76,
+            "reverse": 59,
+            "unmatchedOrigins": 6
+          },
+          "samples": [
+            {
+              "book": "Gen",
+              "origin": {
+                "verse": "Gen.1.1",
+                "word": 5,
+                "sourceForm": "הַ/שָּׁמַ֖יִם",
+                "consonants": "השמים",
+                "lemma": "d/8064",
+                "morph": "HTd/Ncmpa",
+                "letter": 17,
+                "bookLetter": 17,
+                "bookWord": 5,
+                "bookVerse": 1,
+                "wordGematria": 395,
+                "verseGematria": 2701
+              },
+              "destination": {
+                "verse": "Gen.1.1",
+                "word": 7,
+                "sourceForm": "הָ/אָֽרֶץ",
+                "consonants": "הארץ",
+                "lemma": "d/776",
+                "morph": "HTd/Ncbsa",
+                "letter": 25,
+                "bookLetter": 25,
+                "bookWord": 7,
+                "bookVerse": 1,
+                "wordGematria": 296,
+                "verseGematria": 2701
+              },
+              "distance": 2,
+              "direction": "forward"
+            },
+            {
+              "book": "Gen",
+              "origin": {
+                "verse": "Gen.1.1",
+                "word": 5,
+                "sourceForm": "הַ/שָּׁמַ֖יִם",
+                "consonants": "השמים",
+                "lemma": "d/8064",
+                "morph": "HTd/Ncmpa",
+                "letter": 17,
+                "bookLetter": 17,
+                "bookWord": 5,
+                "bookVerse": 1,
+                "wordGematria": 395,
+                "verseGematria": 2701
+              },
+              "destination": {
+                "verse": "Gen.1.2",
+                "word": 1,
+                "sourceForm": "וְ/הָ/אָ֗רֶץ",
+                "consonants": "והארץ",
+                "lemma": "c/d/776",
+                "morph": "HC/Td/Ncbsa",
+                "letter": 1,
+                "bookLetter": 29,
+                "bookWord": 8,
+                "bookVerse": 2,
+                "wordGematria": 302,
+                "verseGematria": 3546
+              },
+              "distance": 3,
+              "direction": "forward"
+            },
+            {
+              "book": "Gen",
+              "origin": {
+                "verse": "Gen.1.8",
+                "word": 4,
+                "sourceForm": "שָׁמָ֑יִם",
+                "consonants": "שמים",
+                "lemma": "8064",
+                "morph": "HNcmpa",
+                "letter": 16,
+                "bookLetter": 322,
+                "bookWord": 84,
+                "bookVerse": 8,
+                "wordGematria": 390,
+                "verseGematria": 2255
+              },
+              "destination": {
+                "verse": "Gen.1.10",
+                "word": 4,
+                "sourceForm": "אֶ֔רֶץ",
+                "consonants": "ארץ",
+                "lemma": "776",
+                "morph": "HNcbsa",
+                "letter": 16,
+                "bookLetter": 413,
+                "bookWord": 107,
+                "bookVerse": 10,
+                "wordGematria": 291,
+                "verseGematria": 2074
+              },
+              "distance": 23,
+              "direction": "forward"
+            }
+          ]
+        },
+        {
+          "query": {
+            "origin": {
+              "mode": "base",
+              "value": "216"
+            },
+            "destination": {
+              "mode": "base",
+              "value": "215"
+            },
+            "metric": "word",
+            "maxDistance": 50
+          },
+          "counts": {
+            "origins": 6,
+            "destinations": 3,
+            "pairs": 2,
+            "forward": 0,
+            "reverse": 2,
+            "unmatchedOrigins": 5
+          },
+          "samples": [
+            {
+              "book": "Gen",
+              "origin": {
+                "verse": "Gen.1.18",
+                "word": 6,
+                "sourceForm": "הָ/א֖וֹר",
+                "consonants": "האור",
+                "lemma": "d/216",
+                "morph": "HTd/Ncbsa",
+                "letter": 26,
+                "bookLetter": 855,
+                "bookWord": 216,
+                "bookVerse": 18,
+                "wordGematria": 212,
+                "verseGematria": 1659
+              },
+              "destination": {
+                "verse": "Gen.1.15",
+                "word": 5,
+                "sourceForm": "לְ/הָאִ֖יר",
+                "consonants": "להאיר",
+                "lemma": "l/215",
+                "morph": "HR/Vhc",
+                "letter": 21,
+                "bookLetter": 701,
+                "bookWord": 180,
+                "bookVerse": 15,
+                "wordGematria": 246,
+                "verseGematria": 2224
+              },
+              "distance": -36,
+              "direction": "reverse"
+            },
+            {
+              "book": "Gen",
+              "origin": {
+                "verse": "Gen.1.18",
+                "word": 6,
+                "sourceForm": "הָ/א֖וֹר",
+                "consonants": "האור",
+                "lemma": "d/216",
+                "morph": "HTd/Ncbsa",
+                "letter": 26,
+                "bookLetter": 855,
+                "bookWord": 216,
+                "bookVerse": 18,
+                "wordGematria": 212,
+                "verseGematria": 1659
+              },
+              "destination": {
+                "verse": "Gen.1.17",
+                "word": 6,
+                "sourceForm": "לְ/הָאִ֖יר",
+                "consonants": "להאיר",
+                "lemma": "l/215",
+                "morph": "HR/Vhc",
+                "letter": 23,
+                "bookLetter": 819,
+                "bookWord": 208,
+                "bookVerse": 17,
+                "wordGematria": 246,
+                "verseGematria": 2412
+              },
+              "distance": -8,
+              "direction": "reverse"
+            }
+          ]
+        },
+        {
+          "query": {
+            "origin": {
+              "mode": "form",
+              "value": "את"
+            },
+            "destination": {
+              "mode": "form",
+              "value": "את"
+            },
+            "metric": "verse",
+            "maxDistance": 1
+          },
+          "counts": {
+            "origins": 668,
+            "destinations": 668,
+            "pairs": 1038,
+            "forward": 519,
+            "reverse": 519,
+            "unmatchedOrigins": 180
+          },
+          "samples": [
+            {
+              "book": "Gen",
+              "origin": {
+                "verse": "Gen.1.16",
+                "word": 3,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 10,
+                "bookLetter": 727,
+                "bookWord": 187,
+                "bookVerse": 16,
+                "wordGematria": 401,
+                "verseGematria": 5820
+              },
+              "destination": {
+                "verse": "Gen.1.16",
+                "word": 7,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 26,
+                "bookLetter": 743,
+                "bookWord": 191,
+                "bookVerse": 16,
+                "wordGematria": 401,
+                "verseGematria": 5820
+              },
+              "distance": 0,
+              "direction": "forward"
+            },
+            {
+              "book": "Gen",
+              "origin": {
+                "verse": "Gen.1.16",
+                "word": 7,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 26,
+                "bookLetter": 743,
+                "bookWord": 191,
+                "bookVerse": 16,
+                "wordGematria": 401,
+                "verseGematria": 5820
+              },
+              "destination": {
+                "verse": "Gen.1.16",
+                "word": 3,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 10,
+                "bookLetter": 727,
+                "bookWord": 187,
+                "bookVerse": 16,
+                "wordGematria": 401,
+                "verseGematria": 5820
+              },
+              "distance": 0,
+              "direction": "reverse"
+            },
+            {
+              "book": "Gen",
+              "origin": {
+                "verse": "Gen.1.21",
+                "word": 3,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 11,
+                "bookLetter": 970,
+                "bookWord": 246,
+                "bookVerse": 21,
+                "wordGematria": 401,
+                "verseGematria": 5834
+              },
+              "destination": {
+                "verse": "Gen.1.22",
+                "word": 8,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 30,
+                "bookLetter": 1078,
+                "bookWord": 274,
+                "bookVerse": 22,
+                "wordGematria": 401,
+                "verseGematria": 2889
+              },
+              "distance": 1,
+              "direction": "forward"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "book": "Hab",
+      "blob": "14ca0e707264a75816cdb3642a24fea46c7bbf26",
+      "results": [
+        {
+          "query": {
+            "origin": {
+              "mode": "base",
+              "value": "8064"
+            },
+            "destination": {
+              "mode": "base",
+              "value": "776"
+            },
+            "metric": "word",
+            "maxDistance": 50
+          },
+          "counts": {
+            "origins": 1,
+            "destinations": 10,
+            "pairs": 4,
+            "forward": 3,
+            "reverse": 1,
+            "unmatchedOrigins": 0
+          },
+          "samples": [
+            {
+              "book": "Hab",
+              "origin": {
+                "verse": "Hab.3.3",
+                "word": 9,
+                "sourceForm": "שָׁמַ֨יִם֙",
+                "consonants": "שמים",
+                "lemma": "8064",
+                "morph": "HNcmpa",
+                "letter": 32,
+                "bookLetter": 1864,
+                "bookWord": 488,
+                "bookVerse": 40,
+                "wordGematria": 390,
+                "verseGematria": 3403
+              },
+              "destination": {
+                "verse": "Hab.2.20",
+                "word": 7,
+                "sourceForm": "הָ/אָֽרֶץ",
+                "consonants": "הארץ",
+                "lemma": "d/776",
+                "morph": "HTd/Ncbsa",
+                "letter": 24,
+                "bookLetter": 1742,
+                "bookWord": 459,
+                "bookVerse": 37,
+                "wordGematria": 296,
+                "verseGematria": 1106
+              },
+              "distance": -29,
+              "direction": "reverse"
+            },
+            {
+              "book": "Hab",
+              "origin": {
+                "verse": "Hab.3.3",
+                "word": 9,
+                "sourceForm": "שָׁמַ֨יִם֙",
+                "consonants": "שמים",
+                "lemma": "8064",
+                "morph": "HNcmpa",
+                "letter": 32,
+                "bookLetter": 1864,
+                "bookWord": 488,
+                "bookVerse": 40,
+                "wordGematria": 390,
+                "verseGematria": 3403
+              },
+              "destination": {
+                "verse": "Hab.3.3",
+                "word": 13,
+                "sourceForm": "הָ/אָֽרֶץ",
+                "consonants": "הארץ",
+                "lemma": "d/776",
+                "morph": "HTd/Ncbsa",
+                "letter": 50,
+                "bookLetter": 1882,
+                "bookWord": 492,
+                "bookVerse": 40,
+                "wordGematria": 296,
+                "verseGematria": 3403
+              },
+              "distance": 4,
+              "direction": "forward"
+            },
+            {
+              "book": "Hab",
+              "origin": {
+                "verse": "Hab.3.3",
+                "word": 9,
+                "sourceForm": "שָׁמַ֨יִם֙",
+                "consonants": "שמים",
+                "lemma": "8064",
+                "morph": "HNcmpa",
+                "letter": 32,
+                "bookLetter": 1864,
+                "bookWord": 488,
+                "bookVerse": 40,
+                "wordGematria": 390,
+                "verseGematria": 3403
+              },
+              "destination": {
+                "verse": "Hab.3.6",
+                "word": 3,
+                "sourceForm": "אֶ֗רֶץ",
+                "consonants": "ארץ",
+                "lemma": "776",
+                "morph": "HNcbsa",
+                "letter": 9,
+                "bookLetter": 1952,
+                "bookWord": 510,
+                "bookVerse": 43,
+                "wordGematria": 291,
+                "verseGematria": 4115
+              },
+              "distance": 22,
+              "direction": "forward"
+            }
+          ]
+        },
+        {
+          "query": {
+            "origin": {
+              "mode": "base",
+              "value": "216"
+            },
+            "destination": {
+              "mode": "base",
+              "value": "215"
+            },
+            "metric": "word",
+            "maxDistance": 50
+          },
+          "counts": {
+            "origins": 2,
+            "destinations": 0,
+            "pairs": 0,
+            "forward": 0,
+            "reverse": 0,
+            "unmatchedOrigins": 2
+          },
+          "samples": []
+        },
+        {
+          "query": {
+            "origin": {
+              "mode": "form",
+              "value": "את"
+            },
+            "destination": {
+              "mode": "form",
+              "value": "את"
+            },
+            "metric": "verse",
+            "maxDistance": 1
+          },
+          "counts": {
+            "origins": 4,
+            "destinations": 4,
+            "pairs": 0,
+            "forward": 0,
+            "reverse": 0,
+            "unmatchedOrigins": 4
+          },
+          "samples": []
+        }
+      ]
+    },
+    {
+      "book": "Hag",
+      "blob": "545124df5cc5574459e10485c096946707c2bee8",
+      "results": [
+        {
+          "query": {
+            "origin": {
+              "mode": "base",
+              "value": "8064"
+            },
+            "destination": {
+              "mode": "base",
+              "value": "776"
+            },
+            "metric": "word",
+            "maxDistance": 50
+          },
+          "counts": {
+            "origins": 3,
+            "destinations": 5,
+            "pairs": 5,
+            "forward": 4,
+            "reverse": 1,
+            "unmatchedOrigins": 0
+          },
+          "samples": [
+            {
+              "book": "Hag",
+              "origin": {
+                "verse": "Hag.1.10",
+                "word": 5,
+                "sourceForm": "שָמַ֖יִם",
+                "consonants": "שמים",
+                "lemma": "8064",
+                "morph": "HNcmpa",
+                "letter": 14,
+                "bookLetter": 503,
+                "bookWord": 134,
+                "bookVerse": 10,
+                "wordGematria": 390,
+                "verseGematria": 1277
+              },
+              "destination": {
+                "verse": "Hag.1.10",
+                "word": 7,
+                "sourceForm": "וְ/הָ/אָ֖רֶץ",
+                "consonants": "והארץ",
+                "lemma": "c/d/776",
+                "morph": "HC/Td/Ncbsa",
+                "letter": 21,
+                "bookLetter": 510,
+                "bookWord": 136,
+                "bookVerse": 10,
+                "wordGematria": 302,
+                "verseGematria": 1277
+              },
+              "distance": 2,
+              "direction": "forward"
+            },
+            {
+              "book": "Hag",
+              "origin": {
+                "verse": "Hag.1.10",
+                "word": 5,
+                "sourceForm": "שָמַ֖יִם",
+                "consonants": "שמים",
+                "lemma": "8064",
+                "morph": "HNcmpa",
+                "letter": 14,
+                "bookLetter": 503,
+                "bookWord": 134,
+                "bookVerse": 10,
+                "wordGematria": 390,
+                "verseGematria": 1277
+              },
+              "destination": {
+                "verse": "Hag.1.11",
+                "word": 4,
+                "sourceForm": "הָ/אָ֣רֶץ",
+                "consonants": "הארץ",
+                "lemma": "d/776",
+                "morph": "HTd/Ncbsa",
+                "letter": 11,
+                "bookLetter": 534,
+                "bookWord": 142,
+                "bookVerse": 11,
+                "wordGematria": 296,
+                "verseGematria": 4778
+              },
+              "distance": 8,
+              "direction": "forward"
+            },
+            {
+              "book": "Hag",
+              "origin": {
+                "verse": "Hag.2.6",
+                "word": 13,
+                "sourceForm": "הַ/שָּׁמַ֣יִם",
+                "consonants": "השמים",
+                "lemma": "d/8064",
+                "morph": "HTd/Ncmpa",
+                "letter": 40,
+                "bookLetter": 1295,
+                "bookWord": 335,
+                "bookVerse": 21,
+                "wordGematria": 395,
+                "verseGematria": 4720
+              },
+              "destination": {
+                "verse": "Hag.2.4",
+                "word": 15,
+                "sourceForm": "הָ/אָ֛רֶץ",
+                "consonants": "הארץ",
+                "lemma": "d/776",
+                "morph": "HTd/Ncbsa",
+                "letter": 54,
+                "bookLetter": 1169,
+                "bookWord": 301,
+                "bookVerse": 19,
+                "wordGematria": 296,
+                "verseGematria": 4105
+              },
+              "distance": -34,
+              "direction": "reverse"
+            }
+          ]
+        },
+        {
+          "query": {
+            "origin": {
+              "mode": "base",
+              "value": "216"
+            },
+            "destination": {
+              "mode": "base",
+              "value": "215"
+            },
+            "metric": "word",
+            "maxDistance": 50
+          },
+          "counts": {
+            "origins": 0,
+            "destinations": 0,
+            "pairs": 0,
+            "forward": 0,
+            "reverse": 0,
+            "unmatchedOrigins": 0
+          },
+          "samples": []
+        },
+        {
+          "query": {
+            "origin": {
+              "mode": "form",
+              "value": "את"
+            },
+            "destination": {
+              "mode": "form",
+              "value": "את"
+            },
+            "metric": "verse",
+            "maxDistance": 1
+          },
+          "counts": {
+            "origins": 9,
+            "destinations": 9,
+            "pairs": 8,
+            "forward": 4,
+            "reverse": 4,
+            "unmatchedOrigins": 5
+          },
+          "samples": [
+            {
+              "book": "Hag",
+              "origin": {
+                "verse": "Hag.2.5",
+                "word": 1,
+                "sourceForm": "אֶֽת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 1,
+                "bookLetter": 1205,
+                "bookWord": 311,
+                "bookVerse": 20,
+                "wordGematria": 401,
+                "verseGematria": 5057
+              },
+              "destination": {
+                "verse": "Hag.2.6",
+                "word": 12,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 38,
+                "bookLetter": 1293,
+                "bookWord": 334,
+                "bookVerse": 21,
+                "wordGematria": 401,
+                "verseGematria": 4720
+              },
+              "distance": 1,
+              "direction": "forward"
+            },
+            {
+              "book": "Hag",
+              "origin": {
+                "verse": "Hag.2.6",
+                "word": 12,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 38,
+                "bookLetter": 1293,
+                "bookWord": 334,
+                "bookVerse": 21,
+                "wordGematria": 401,
+                "verseGematria": 4720
+              },
+              "destination": {
+                "verse": "Hag.2.5",
+                "word": 1,
+                "sourceForm": "אֶֽת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 1,
+                "bookLetter": 1205,
+                "bookWord": 311,
+                "bookVerse": 20,
+                "wordGematria": 401,
+                "verseGematria": 5057
+              },
+              "distance": -1,
+              "direction": "reverse"
+            },
+            {
+              "book": "Hag",
+              "origin": {
+                "verse": "Hag.2.6",
+                "word": 12,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 38,
+                "bookLetter": 1293,
+                "bookWord": 334,
+                "bookVerse": 21,
+                "wordGematria": 401,
+                "verseGematria": 4720
+              },
+              "destination": {
+                "verse": "Hag.2.7",
+                "word": 2,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 8,
+                "bookLetter": 1328,
+                "bookWord": 343,
+                "bookVerse": 22,
+                "wordGematria": 401,
+                "verseGematria": 4207
+              },
+              "distance": 1,
+              "direction": "forward"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "book": "Hos",
+      "blob": "ba68d865a47fbffd9ad9bb62d1032906b927422e",
+      "results": [
+        {
+          "query": {
+            "origin": {
+              "mode": "base",
+              "value": "8064"
+            },
+            "destination": {
+              "mode": "base",
+              "value": "776"
+            },
+            "metric": "word",
+            "maxDistance": 50
+          },
+          "counts": {
+            "origins": 4,
+            "destinations": 20,
+            "pairs": 11,
+            "forward": 6,
+            "reverse": 5,
+            "unmatchedOrigins": 1
+          },
+          "samples": [
+            {
+              "book": "Hos",
+              "origin": {
+                "verse": "Hos.2.20",
+                "word": 11,
+                "sourceForm": "הַ/שָּׁמַ֔יִם",
+                "consonants": "השמים",
+                "lemma": "d/8064",
+                "morph": "HTd/Ncmpa",
+                "letter": 36,
+                "bookLetter": 1598,
+                "bookWord": 410,
+                "bookVerse": 29,
+                "wordGematria": 395,
+                "verseGematria": 6386
+              },
+              "destination": {
+                "verse": "Hos.2.17",
+                "word": 17,
+                "sourceForm": "מֵ/אֶֽרֶץ",
+                "consonants": "מארץ",
+                "lemma": "m/776",
+                "morph": "HR/Ncbsc",
+                "letter": 63,
+                "bookLetter": 1472,
+                "bookWord": 377,
+                "bookVerse": 26,
+                "wordGematria": 331,
+                "verseGematria": 6494
+              },
+              "distance": -33,
+              "direction": "reverse"
+            },
+            {
+              "book": "Hos",
+              "origin": {
+                "verse": "Hos.2.20",
+                "word": 11,
+                "sourceForm": "הַ/שָּׁמַ֔יִם",
+                "consonants": "השמים",
+                "lemma": "d/8064",
+                "morph": "HTd/Ncmpa",
+                "letter": 36,
+                "bookLetter": 1598,
+                "bookWord": 410,
+                "bookVerse": 29,
+                "wordGematria": 395,
+                "verseGematria": 6386
+              },
+              "destination": {
+                "verse": "Hos.2.20",
+                "word": 19,
+                "sourceForm": "הָ/אָ֔רֶץ",
+                "consonants": "הארץ",
+                "lemma": "d/776",
+                "morph": "HTd/Ncbsa",
+                "letter": 71,
+                "bookLetter": 1633,
+                "bookWord": 418,
+                "bookVerse": 29,
+                "wordGematria": 296,
+                "verseGematria": 6386
+              },
+              "distance": 8,
+              "direction": "forward"
+            },
+            {
+              "book": "Hos",
+              "origin": {
+                "verse": "Hos.2.20",
+                "word": 11,
+                "sourceForm": "הַ/שָּׁמַ֔יִם",
+                "consonants": "השמים",
+                "lemma": "d/8064",
+                "morph": "HTd/Ncmpa",
+                "letter": 36,
+                "bookLetter": 1598,
+                "bookWord": 410,
+                "bookVerse": 29,
+                "wordGematria": 395,
+                "verseGematria": 6386
+              },
+              "destination": {
+                "verse": "Hos.2.23",
+                "word": 13,
+                "sourceForm": "הָ/אָֽרֶץ",
+                "consonants": "הארץ",
+                "lemma": "d/776",
+                "morph": "HTd/Ncbsa",
+                "letter": 44,
+                "bookLetter": 1763,
+                "bookWord": 448,
+                "bookVerse": 32,
+                "wordGematria": 296,
+                "verseGematria": 2150
+              },
+              "distance": 38,
+              "direction": "forward"
+            }
+          ]
+        },
+        {
+          "query": {
+            "origin": {
+              "mode": "base",
+              "value": "216"
+            },
+            "destination": {
+              "mode": "base",
+              "value": "215"
+            },
+            "metric": "word",
+            "maxDistance": 50
+          },
+          "counts": {
+            "origins": 1,
+            "destinations": 0,
+            "pairs": 0,
+            "forward": 0,
+            "reverse": 0,
+            "unmatchedOrigins": 1
+          },
+          "samples": []
+        },
+        {
+          "query": {
+            "origin": {
+              "mode": "form",
+              "value": "את"
+            },
+            "destination": {
+              "mode": "form",
+              "value": "את"
+            },
+            "metric": "verse",
+            "maxDistance": 1
+          },
+          "counts": {
+            "origins": 36,
+            "destinations": 36,
+            "pairs": 42,
+            "forward": 21,
+            "reverse": 21,
+            "unmatchedOrigins": 14
+          },
+          "samples": [
+            {
+              "book": "Hos",
+              "origin": {
+                "verse": "Hos.1.3",
+                "word": 3,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 9,
+                "bookLetter": 167,
+                "bookWord": 45,
+                "bookVerse": 3,
+                "wordGematria": 401,
+                "verseGematria": 2461
+              },
+              "destination": {
+                "verse": "Hos.1.4",
+                "word": 11,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 40,
+                "bookLetter": 230,
+                "bookWord": 63,
+                "bookVerse": 4,
+                "wordGematria": 401,
+                "verseGematria": 5643
+              },
+              "distance": 1,
+              "direction": "forward"
+            },
+            {
+              "book": "Hos",
+              "origin": {
+                "verse": "Hos.1.4",
+                "word": 11,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 40,
+                "bookLetter": 230,
+                "bookWord": 63,
+                "bookVerse": 4,
+                "wordGematria": 401,
+                "verseGematria": 5643
+              },
+              "destination": {
+                "verse": "Hos.1.3",
+                "word": 3,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 9,
+                "bookLetter": 167,
+                "bookWord": 45,
+                "bookVerse": 3,
+                "wordGematria": 401,
+                "verseGematria": 2461
+              },
+              "distance": -1,
+              "direction": "reverse"
+            },
+            {
+              "book": "Hos",
+              "origin": {
+                "verse": "Hos.1.4",
+                "word": 11,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 40,
+                "bookLetter": 230,
+                "bookWord": 63,
+                "bookVerse": 4,
+                "wordGematria": 401,
+                "verseGematria": 5643
+              },
+              "destination": {
+                "verse": "Hos.1.5",
+                "word": 5,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 19,
+                "bookLetter": 288,
+                "bookWord": 77,
+                "bookVerse": 5,
+                "wordGematria": 401,
+                "verseGematria": 3291
+              },
+              "distance": 1,
+              "direction": "forward"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "book": "Isa",
+      "blob": "556f817314a45d32b15b628fbd4132bf3c60a32b",
+      "results": [
+        {
+          "query": {
+            "origin": {
+              "mode": "base",
+              "value": "8064"
+            },
+            "destination": {
+              "mode": "base",
+              "value": "776"
+            },
+            "metric": "word",
+            "maxDistance": 50
+          },
+          "counts": {
+            "origins": 33,
+            "destinations": 190,
+            "pairs": 64,
+            "forward": 40,
+            "reverse": 24,
+            "unmatchedOrigins": 4
+          },
+          "samples": [
+            {
+              "book": "Isa",
+              "origin": {
+                "verse": "Isa.1.2",
+                "word": 2,
+                "sourceForm": "שָׁמַ֨יִם֙",
+                "consonants": "שמים",
+                "lemma": "8064",
+                "morph": "HNcmpa",
+                "letter": 5,
+                "bookLetter": 73,
+                "bookWord": 18,
+                "bookVerse": 2,
+                "wordGematria": 390,
+                "verseGematria": 3218
+              },
+              "destination": {
+                "verse": "Isa.1.2",
+                "word": 4,
+                "sourceForm": "אֶ֔רֶץ",
+                "consonants": "ארץ",
+                "lemma": "776",
+                "morph": "HNcbsa",
+                "letter": 16,
+                "bookLetter": 84,
+                "bookWord": 20,
+                "bookVerse": 2,
+                "wordGematria": 291,
+                "verseGematria": 3218
+              },
+              "distance": 2,
+              "direction": "forward"
+            },
+            {
+              "book": "Isa",
+              "origin": {
+                "verse": "Isa.13.5",
+                "word": 5,
+                "sourceForm": "הַ/שָּׁמָ֑יִם",
+                "consonants": "השמים",
+                "lemma": "d/8064",
+                "morph": "HTd/Ncmpa",
+                "letter": 17,
+                "bookLetter": 12598,
+                "bookWord": 3171,
+                "bookVerse": 257,
+                "wordGematria": 395,
+                "verseGematria": 1993
+              },
+              "destination": {
+                "verse": "Isa.13.5",
+                "word": 2,
+                "sourceForm": "מֵ/אֶ֥רֶץ",
+                "consonants": "מארץ",
+                "lemma": "m/776",
+                "morph": "HR/Ncbsc",
+                "letter": 5,
+                "bookLetter": 12586,
+                "bookWord": 3168,
+                "bookVerse": 257,
+                "wordGematria": 331,
+                "verseGematria": 1993
+              },
+              "distance": -3,
+              "direction": "reverse"
+            },
+            {
+              "book": "Isa",
+              "origin": {
+                "verse": "Isa.13.5",
+                "word": 5,
+                "sourceForm": "הַ/שָּׁמָ֑יִם",
+                "consonants": "השמים",
+                "lemma": "d/8064",
+                "morph": "HTd/Ncmpa",
+                "letter": 17,
+                "bookLetter": 12598,
+                "bookWord": 3171,
+                "bookVerse": 257,
+                "wordGematria": 395,
+                "verseGematria": 1993
+              },
+              "destination": {
+                "verse": "Isa.13.5",
+                "word": 11,
+                "sourceForm": "הָ/אָֽרֶץ",
+                "consonants": "הארץ",
+                "lemma": "d/776",
+                "morph": "HTd/Ncbsa",
+                "letter": 40,
+                "bookLetter": 12621,
+                "bookWord": 3177,
+                "bookVerse": 257,
+                "wordGematria": 296,
+                "verseGematria": 1993
+              },
+              "distance": 6,
+              "direction": "forward"
+            }
+          ]
+        },
+        {
+          "query": {
+            "origin": {
+              "mode": "base",
+              "value": "216"
+            },
+            "destination": {
+              "mode": "base",
+              "value": "215"
+            },
+            "metric": "word",
+            "maxDistance": 50
+          },
+          "counts": {
+            "origins": 27,
+            "destinations": 3,
+            "pairs": 5,
+            "forward": 1,
+            "reverse": 4,
+            "unmatchedOrigins": 22
+          },
+          "samples": [
+            {
+              "book": "Isa",
+              "origin": {
+                "verse": "Isa.60.1",
+                "word": 5,
+                "sourceForm": "אוֹרֵ֑/ךְ",
+                "consonants": "אורך",
+                "lemma": "216",
+                "morph": "HNcbsc/Sp2fs",
+                "letter": 13,
+                "bookLetter": 59892,
+                "bookWord": 15185,
+                "bookVerse": 1168,
+                "wordGematria": 227,
+                "verseGematria": 1042
+              },
+              "destination": {
+                "verse": "Isa.60.1",
+                "word": 2,
+                "sourceForm": "א֖וֹרִי",
+                "consonants": "אורי",
+                "lemma": "215",
+                "morph": "HVqv2fs",
+                "letter": 5,
+                "bookLetter": 59884,
+                "bookWord": 15182,
+                "bookVerse": 1168,
+                "wordGematria": 217,
+                "verseGematria": 1042
+              },
+              "distance": -3,
+              "direction": "reverse"
+            },
+            {
+              "book": "Isa",
+              "origin": {
+                "verse": "Isa.60.3",
+                "word": 3,
+                "sourceForm": "לְ/אוֹרֵ֑/ךְ",
+                "consonants": "לאורך",
+                "lemma": "l/216",
+                "morph": "HR/Ncbsc/Sp2fs",
+                "letter": 10,
+                "bookLetter": 59974,
+                "bookWord": 15205,
+                "bookVerse": 1170,
+                "wordGematria": 257,
+                "verseGematria": 852
+              },
+              "destination": {
+                "verse": "Isa.60.1",
+                "word": 2,
+                "sourceForm": "א֖וֹרִי",
+                "consonants": "אורי",
+                "lemma": "215",
+                "morph": "HVqv2fs",
+                "letter": 5,
+                "bookLetter": 59884,
+                "bookWord": 15182,
+                "bookVerse": 1168,
+                "wordGematria": 217,
+                "verseGematria": 1042
+              },
+              "distance": -23,
+              "direction": "reverse"
+            },
+            {
+              "book": "Isa",
+              "origin": {
+                "verse": "Isa.60.19",
+                "word": 6,
+                "sourceForm": "לְ/א֣וֹר",
+                "consonants": "לאור",
+                "lemma": "l/216",
+                "morph": "HR/Ncbsa",
+                "letter": 16,
+                "bookLetter": 60898,
+                "bookWord": 15425,
+                "bookVerse": 1186,
+                "wordGematria": 237,
+                "verseGematria": 3476
+              },
+              "destination": {
+                "verse": "Isa.60.19",
+                "word": 11,
+                "sourceForm": "יָאִ֣יר",
+                "consonants": "יאיר",
+                "lemma": "215",
+                "morph": "HVhi3ms",
+                "letter": 35,
+                "bookLetter": 60917,
+                "bookWord": 15430,
+                "bookVerse": 1186,
+                "wordGematria": 221,
+                "verseGematria": 3476
+              },
+              "distance": 5,
+              "direction": "forward"
+            }
+          ]
+        },
+        {
+          "query": {
+            "origin": {
+              "mode": "form",
+              "value": "את"
+            },
+            "destination": {
+              "mode": "form",
+              "value": "את"
+            },
+            "metric": "verse",
+            "maxDistance": 1
+          },
+          "counts": {
+            "origins": 166,
+            "destinations": 166,
+            "pairs": 170,
+            "forward": 85,
+            "reverse": 85,
+            "unmatchedOrigins": 60
+          },
+          "samples": [
+            {
+              "book": "Isa",
+              "origin": {
+                "verse": "Isa.1.4",
+                "word": 12,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 41,
+                "bookLetter": 206,
+                "bookWord": 53,
+                "bookVerse": 4,
+                "wordGematria": 401,
+                "verseGematria": 4356
+              },
+              "destination": {
+                "verse": "Isa.1.4",
+                "word": 15,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 51,
+                "bookLetter": 216,
+                "bookWord": 56,
+                "bookVerse": 4,
+                "wordGematria": 401,
+                "verseGematria": 4356
+              },
+              "distance": 0,
+              "direction": "forward"
+            },
+            {
+              "book": "Isa",
+              "origin": {
+                "verse": "Isa.1.4",
+                "word": 15,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 51,
+                "bookLetter": 216,
+                "bookWord": 56,
+                "bookVerse": 4,
+                "wordGematria": 401,
+                "verseGematria": 4356
+              },
+              "destination": {
+                "verse": "Isa.1.4",
+                "word": 12,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 41,
+                "bookLetter": 206,
+                "bookWord": 53,
+                "bookVerse": 4,
+                "wordGematria": 401,
+                "verseGematria": 4356
+              },
+              "distance": 0,
+              "direction": "reverse"
+            },
+            {
+              "book": "Isa",
+              "origin": {
+                "verse": "Isa.6.1",
+                "word": 6,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 22,
+                "bookLetter": 5495,
+                "bookWord": 1341,
+                "bookVerse": 116,
+                "wordGematria": 401,
+                "verseGematria": 4110
+              },
+              "destination": {
+                "verse": "Isa.6.1",
+                "word": 15,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 53,
+                "bookLetter": 5526,
+                "bookWord": 1350,
+                "bookVerse": 116,
+                "wordGematria": 401,
+                "verseGematria": 4110
+              },
+              "distance": 0,
+              "direction": "forward"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "book": "Jer",
+      "blob": "64788862626aa3f6fceff6f96137ce450e7c1e62",
+      "results": [
+        {
+          "query": {
+            "origin": {
+              "mode": "base",
+              "value": "8064"
+            },
+            "destination": {
+              "mode": "base",
+              "value": "776"
+            },
+            "metric": "word",
+            "maxDistance": 50
+          },
+          "counts": {
+            "origins": 33,
+            "destinations": 271,
+            "pairs": 59,
+            "forward": 31,
+            "reverse": 28,
+            "unmatchedOrigins": 6
+          },
+          "samples": [
+            {
+              "book": "Jer",
+              "origin": {
+                "verse": "Jer.2.12",
+                "word": 2,
+                "sourceForm": "שָׁמַ֖יִם",
+                "consonants": "שמים",
+                "lemma": "8064",
+                "morph": "HNcmpa",
+                "letter": 4,
+                "bookLetter": 1667,
+                "bookWord": 424,
+                "bookVerse": 31,
+                "wordGematria": 390,
+                "verseGematria": 2204
+              },
+              "destination": {
+                "verse": "Jer.2.15",
+                "word": 7,
+                "sourceForm": "אַרְצ/וֹ֙",
+                "consonants": "ארצו",
+                "lemma": "776",
+                "morph": "HNcbsc/Sp3ms",
+                "letter": 29,
+                "bookLetter": 1823,
+                "bookWord": 466,
+                "bookVerse": 34,
+                "wordGematria": 297,
+                "verseGematria": 4097
+              },
+              "distance": 42,
+              "direction": "forward"
+            },
+            {
+              "book": "Jer",
+              "origin": {
+                "verse": "Jer.4.23",
+                "word": 8,
+                "sourceForm": "הַ/שָּׁמַ֖יִם",
+                "consonants": "השמים",
+                "lemma": "d/8064",
+                "morph": "HTd/Ncmpa",
+                "letter": 26,
+                "bookLetter": 5822,
+                "bookWord": 1495,
+                "bookVerse": 104,
+                "wordGematria": 395,
+                "verseGematria": 2560
+              },
+              "destination": {
+                "verse": "Jer.4.20",
+                "word": 8,
+                "sourceForm": "הָ/אָ֑רֶץ",
+                "consonants": "הארץ",
+                "lemma": "d/776",
+                "morph": "HTd/Ncbsa",
+                "letter": 21,
+                "bookLetter": 5681,
+                "bookWord": 1457,
+                "bookVerse": 101,
+                "wordGematria": 296,
+                "verseGematria": 3998
+              },
+              "distance": -38,
+              "direction": "reverse"
+            },
+            {
+              "book": "Jer",
+              "origin": {
+                "verse": "Jer.4.23",
+                "word": 8,
+                "sourceForm": "הַ/שָּׁמַ֖יִם",
+                "consonants": "השמים",
+                "lemma": "d/8064",
+                "morph": "HTd/Ncmpa",
+                "letter": 26,
+                "bookLetter": 5822,
+                "bookWord": 1495,
+                "bookVerse": 104,
+                "wordGematria": 395,
+                "verseGematria": 2560
+              },
+              "destination": {
+                "verse": "Jer.4.23",
+                "word": 3,
+                "sourceForm": "הָ/אָ֔רֶץ",
+                "consonants": "הארץ",
+                "lemma": "d/776",
+                "morph": "HTd/Ncbsa",
+                "letter": 8,
+                "bookLetter": 5804,
+                "bookWord": 1490,
+                "bookVerse": 104,
+                "wordGematria": 296,
+                "verseGematria": 2560
+              },
+              "distance": -5,
+              "direction": "reverse"
+            }
+          ]
+        },
+        {
+          "query": {
+            "origin": {
+              "mode": "base",
+              "value": "216"
+            },
+            "destination": {
+              "mode": "base",
+              "value": "215"
+            },
+            "metric": "word",
+            "maxDistance": 50
+          },
+          "counts": {
+            "origins": 5,
+            "destinations": 0,
+            "pairs": 0,
+            "forward": 0,
+            "reverse": 0,
+            "unmatchedOrigins": 5
+          },
+          "samples": []
+        },
+        {
+          "query": {
+            "origin": {
+              "mode": "form",
+              "value": "את"
+            },
+            "destination": {
+              "mode": "form",
+              "value": "את"
+            },
+            "metric": "verse",
+            "maxDistance": 1
+          },
+          "counts": {
+            "origins": 535,
+            "destinations": 535,
+            "pairs": 820,
+            "forward": 410,
+            "reverse": 410,
+            "unmatchedOrigins": 118
+          },
+          "samples": [
+            {
+              "book": "Jer",
+              "origin": {
+                "verse": "Jer.2.19",
+                "word": 11,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 42,
+                "bookLetter": 2001,
+                "bookWord": 514,
+                "bookVerse": 38,
+                "wordGematria": 401,
+                "verseGematria": 5344
+              },
+              "destination": {
+                "verse": "Jer.2.20",
+                "word": 19,
+                "sourceForm": "אַ֖תְּ",
+                "consonants": "את",
+                "lemma": "859 c",
+                "morph": "HPp2fs",
+                "letter": 66,
+                "bookLetter": 2105,
+                "bookWord": 542,
+                "bookVerse": 39,
+                "wordGematria": 401,
+                "verseGematria": 6006
+              },
+              "distance": 1,
+              "direction": "forward"
+            },
+            {
+              "book": "Jer",
+              "origin": {
+                "verse": "Jer.2.20",
+                "word": 19,
+                "sourceForm": "אַ֖תְּ",
+                "consonants": "את",
+                "lemma": "859 c",
+                "morph": "HPp2fs",
+                "letter": 66,
+                "bookLetter": 2105,
+                "bookWord": 542,
+                "bookVerse": 39,
+                "wordGematria": 401,
+                "verseGematria": 6006
+              },
+              "destination": {
+                "verse": "Jer.2.19",
+                "word": 11,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 42,
+                "bookLetter": 2001,
+                "bookWord": 514,
+                "bookVerse": 38,
+                "wordGematria": 401,
+                "verseGematria": 5344
+              },
+              "distance": -1,
+              "direction": "reverse"
+            },
+            {
+              "book": "Jer",
+              "origin": {
+                "verse": "Jer.2.33",
+                "word": 8,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 25,
+                "bookLetter": 2809,
+                "bookWord": 720,
+                "bookVerse": 52,
+                "wordGematria": 401,
+                "verseGematria": 3529
+              },
+              "destination": {
+                "verse": "Jer.2.33",
+                "word": 11,
+                "sourceForm": "אֶת",
+                "consonants": "את",
+                "lemma": "853",
+                "morph": "HTo",
+                "letter": 37,
+                "bookLetter": 2821,
+                "bookWord": 723,
+                "bookVerse": 52,
+                "wordGematria": 401,
+                "verseGematria": 3529
+              },
+              "distance": 0,
+              "direction": "forward"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "failures": []
+}
