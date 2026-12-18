@@ -1,0 +1,10 @@
+(function(){
+"use strict";
+let result=null;const ids=["distanceOriginMode","distanceOrigin","distanceDestMode","distanceDest","distanceMetric","distanceMax"];
+function reset(){result=null;$("distanceExport").disabled=true;$("distanceStatus").textContent="";$("distanceBooks").replaceChildren();$("distanceWitnesses").replaceChildren();}
+for(const id of [...ids,"book","scope","chapter","first","lastChapter","last"])$(id).addEventListener("change",reset);
+for(const id of ["distanceOrigin","distanceDest","distanceMax"])$(id).addEventListener("input",reset);
+$("load").addEventListener("click",reset);
+$("distanceRun").onclick=()=>{reset();try{if(loading||!rows.length)throw Error("Load a passage first.");const q={origin:{mode:$("distanceOriginMode").value,value:$("distanceOrigin").value},destination:{mode:$("distanceDestMode").value,value:$("distanceDest").value},metric:$("distanceMetric").value,maxDistance:Number($("distanceMax").value)};const r=ATCDistance.measure(rows,q,ATC);result={...r,sources};const c=r.counts;$("distanceStatus").textContent=c.origins+" origins · "+c.destinations+" destinations · "+c.pairs+" ordered pairs · "+c.unmatchedOrigins+" unmatched origins. "+(r.completeWitnesses?"All witnesses retained.":r.samples.length+" sampled witnesses; counts complete.");for(const b of r.byBook)$("distanceBooks").append(el("p",b.book+": "+b.pairs+" pairs ("+b.forward+" forward, "+b.reverse+" reverse); "+b.unmatchedOrigins+" unmatched origins."));for(const p of r.samples){const a=p.origin,b=p.destination;const node=el("p",a.sourceForm+" · "+a.verse+" word "+a.word+" [verse gematria "+a.verseGematria+"] → "+b.sourceForm+" · "+b.verse+" word "+b.word+" [verse gematria "+b.verseGematria+"] · "+p.direction+" "+p.distance+" "+q.metric);$("distanceWitnesses").append(node)}$("distanceExport").disabled=false;}catch(e){$("distanceStatus").textContent=e.message;}};
+$("distanceExport").onclick=()=>{if(!result)return;const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)+"\n"],{type:"application/json"})),a=el("a");a.href=url;a.download="atc-lexical-distance.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+})();
