@@ -1,0 +1,26 @@
+const A=require("./translation-overlay.js");
+const assertions=(function tests(A){
+ const edition={title:"Synthetic edition",language:"en",credit:"Test only",license:"Test only",sourceURL:"https://example.invalid/edition",revision:"fixture-1",versification:"Synthetic"};
+ const row={target:"Gen.1.1",sourceRef:"Gen.1.1",alignment:"reviewed",text:"Fixture one"};
+ const input={schema:"atc.translation-alignment/1",edition,rows:[row,{target:"Gen.1.2",sourceRef:"Gen.1.3",alignment:"proposed",text:"Fixture two"}]};
+ let assertions=0;const ok=(c,m)=>{assertions++;if(!c)throw Error(m)};const reject=(f,m)=>{let threw=false;try{f()}catch(e){threw=true}ok(threw,m)};
+ const v=A.validate(input), c=A.coverage(v,[["Gen.1.1"],["Gen.1.2"],["Gen.1.3"]]);
+ ok(c.selected===3,"selection");ok(c.reviewed.length===1,"reviewed");ok(c.proposed.length===1,"proposed");ok(c.missing[0]==="Gen.1.3","missing");ok(c.reviewed[0].text==="Fixture one","literal text");
+ ok(A.coverage(v,[["Gen.1.3"]]).reviewed.length===0,"no positional fallback");
+ ok(A.evidence(v,[["Gen.1.1"]],[{blob:"fixture"}],{sha256:"fixture"}).hebrewSources[0].blob==="fixture","source provenance");
+ ok(A.idOK("Nah.1.1")&&!A.idOK("Nahum.1.1")&&!A.idOK("Gen.0.1"),"book and verse validation");
+ reject(()=>A.validate({...input,rows:[row,row]}),"duplicate targets");
+ reject(()=>A.validate({...input,rows:[row,{...row,target:"Gen.1.2",note:"fixture"}]}),"duplicate translation reference");
+ reject(()=>A.validate({...input,rows:[{...row,target:"Gen.1.2"}]}),"unexplained alignment shift");
+ ok(A.validate({...input,rows:[{...row,target:"Gen.1.2",note:"Explicit fixture shift"}]}).index.size===1,"reviewed shift");
+ reject(()=>A.validate({...input,rows:[{...row,alignment:"verified"}]}),"invalid status");
+ reject(()=>A.validate({...input,rows:[{...row,text:""}]}),"empty translation");
+ reject(()=>A.validate({...input,rows:[{...row,target:"Bad.1.1"}]}),"unknown book");
+ reject(()=>A.validate({...input,edition:{...edition,license:""}}),"missing license");
+ reject(()=>A.validate({...input,edition:{...edition,sourceURL:"javascript:bad"}}),"unsafe source URL");
+ reject(()=>A.coverage(v,[["Gen.1.1"],["Gen.1.1"]]),"duplicate corpus coordinate");
+ reject(()=>A.validate({...input,schema:"other"}),"schema");
+ ok(A.validate({...input,rows:[{...row,text:"<script>fixture</script>"}]}).index.get("Gen.1.1").text==="<script>fixture</script>","preserve text for textContent rendering");
+ return assertions;
+})(A);
+console.log("PASS "+assertions+" translation alignment assertions");
