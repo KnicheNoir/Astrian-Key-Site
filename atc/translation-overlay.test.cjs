@@ -21,6 +21,11 @@ const assertions=(function tests(A){
  reject(()=>A.coverage(v,[["Gen.1.1"],["Gen.1.1"]]),"duplicate corpus coordinate");
  reject(()=>A.validate({...input,schema:"other"}),"schema");
  ok(A.validate({...input,rows:[{...row,text:"<script>fixture</script>"}]}).index.get("Gen.1.1").text==="<script>fixture</script>","preserve text for textContent rendering");
+ reject(()=>A.validate({...input,rows:[row,{...row,target:"Gen.1.2",sourceRef:"Gen.1.1 ",note:"shift"}]}),"trailing whitespace bypass");
+ reject(()=>A.validate({...input,rows:[row,{...row,target:"Gen.1.2",sourceRef:"gen.1.1",note:"shift"}]}),"case variant bypass");
+ reject(()=>A.validate({...input,rows:[row,{...row,target:"Gen.1.2",sourceRef:"Ｇｅｎ.１.１",note:"shift"}]}),"compatibility character bypass");
+ reject(()=>A.validate({...input,rows:[{...row,sourceRef:"Gen.1.1\n"}]}),"control character");
+ ok(A.validate({...input,rows:[{...row,sourceRef:"Genesis 1:1",note:"Edition coordinate format"}]}).index.get("Gen.1.1").sourceRef==="Genesis 1:1","preserve distinct source convention");
  return assertions;
 })(A);
 console.log("PASS "+assertions+" translation alignment assertions");
