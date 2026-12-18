@@ -1,0 +1,17 @@
+const I=require("./verse-inheritance.js"),A=require("./engine.js");
+let n=0;const ok=(x,m)=>{n++;if(!x)throw Error(m)},reject=(f,m)=>{let b=false;try{f()}catch(e){b=true}ok(b,m)};
+const src={source:"fixture",blob:"a".repeat(40),policy:"fixture",license:"fixture"},row=(id,s)=>[id,s.split(" ").map(w=>[w,"",""])];
+const d={...src,rows:[row("Esth.1.1","יא"),row("Esth.1.2","אא"),row("Esth.1.3","הו"),row("Esth.1.4","ה") ]};
+const stream=A.stream(d.rows),occ=[0,4].map(i=>({...stream[i],verseGematria:A.gematria(d.rows.find(r=>r[0]===stream[i].verse)[1].map(w=>w[0]).join(""))}));
+const path={kind:"path",target:"יה",method:"signed-skip",step:4,occupants:occ};
+const nullRecord={kind:"book-null",method:"explicit-word",target:"יה",count:0};
+const bundle={schema:"atc.verse-inheritance/1",book:"Esth",source:src,provenance:{commit:"b".repeat(40),auditGitBlob:"c".repeat(40),auditPath:"atc/audit/fixture.json"},records:[path,nullRecord]};
+const model=I.admit(bundle,d,A);ok(model.size===2,"records");ok(model.lookup("Esth.1.1",src).touching.length===1,"origin");ok(model.lookup("Esth.1.3",src).touching.length===1,"destination");ok(model.lookup("Esth.1.2",src).crossing.length===1,"span distinct");ok(model.lookup("Esth.1.2",src).touching.length===0,"crossing not occupant");ok(model.lookup("Esth.1.4",src).state==="no-indexed-paths","absence not null");ok(model.lookup("Esth.1.4",src).bookContext.length===1,"scope null separate");
+ok(model.lookup("Esth.1.1",{...src,blob:"d".repeat(40)}).state==="source-mismatch-or-unavailable","revision mismatch");ok(model.lookup("Esth.1.1",{...src,policy:"changed"}).touching.length===0,"policy mismatch");
+reject(()=>I.admit({...bundle,records:[{...path,step:3}]},d,A),"wrong skip");reject(()=>I.admit({...bundle,records:[{...path,occupants:[{...occ[0],verseGematria:0},occ[1]]}]},d,A),"wrong gematria");reject(()=>I.admit({...bundle,records:[path,path]},d,A),"duplicate");reject(()=>I.admit({...bundle,records:[{...nullRecord,target:"יא"}]},d,A),"false null");
+ok(Object.isFrozen(model.lookup("Esth.1.1",src).touching[0].occupants[0]),"immutable witness");
+ok(I.admit(model.exportCollection(),d,A).size===2,"portable replay");ok(model.exportCollection().records.every(r=>!r.evidenceStatus),"no claimed trust in export");
+const d2={...src,rows:[row("Esth.1.1","יבוא המלך והמן היום")]},a=A.stream(d2.rows),w=[0,4,8,12].map(i=>({...a[i],verseGematria:A.gematria(d2.rows[0][1].map(w=>w[0]).join(""))}));
+const edge={kind:"path",target:"יהוה",method:"word-edge",edge:"first",direction:"forward",boundary:"verse",occupants:w};
+ok(I.admit({...bundle,records:[edge]},d2,A).lookup("Esth.1.1",src).touching.length===1,"word edge replay");reject(()=>I.admit({...bundle,records:[{...edge,edge:"last"}]},d2,A),"wrong edge");
+console.log("PASS "+n+" inheritance assertions");
