@@ -8,7 +8,7 @@ function show(){
  button.disabled=true;
  if(!current){out.textContent="No translation edition loaded.";return}
  const {model,identity}=current;
- if(!rows.length){out.textContent="Edition loaded. Load Hebrew territory to compare.";return}
+ if(loading||!rows.length){out.textContent="Edition loaded. Load Hebrew territory to compare.";return}
  try{
   const c=ATCTranslation.coverage(model,rows);
   out.textContent=model.edition.title+" · "+model.edition.credit+" · "+model.edition.license+" · "+c.reviewed.length+" reviewed-label, "+c.proposed.length+" proposed, "+c.missing.length+" missing of "+c.selected+" selected verses. Imported alignment; not independently verified. SHA-256 "+identity.sha256+" ("+(identity.pinMatched?"supplied pin matched":"fingerprinted only")+")";
