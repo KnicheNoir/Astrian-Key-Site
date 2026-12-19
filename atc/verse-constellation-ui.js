@@ -23,7 +23,7 @@ function render(){
   $("verseConstellationExport").disabled=false;$("verseConstellationFocus").disabled=rows.length===1;
   const hub=el("div");hub.className="verseHub";
   hub.append(el("small","SOURCE VERSE · "+p.verse));
-  const heb=el("p",p.words.map(w=>w.sourceSpelling.replaceAll("/","")).join(" "));heb.className="he";heb.lang="he";hub.append(heb);
+  const heb=el("p",p.words.map(w=>w.sourceSpelling.replaceAll("/","")).join(" "));heb.className="he";heb.lang="he";hub.append(heb);const translation=beginnerVerseEnglish(p.verse);if(translation)hub.append(el("p","English reading (ATC introductory rendering): "+translation));else hub.append(el("small","See the word meanings below. A contextual English edition is not loaded here."));
   const metrics=el("div");metrics.className="verseMetrics";
   for(const [v,l] of [[p.wordCount,"words"],[p.letters,"letters"],[p.gematria,"standard gematria"]]){const m=el("div");m.append(el("strong",String(v)),el("small",l));metrics.append(m)}hub.append(metrics);out.append(hub);
   const grid=el("div");grid.className="verseLensGrid";
@@ -32,12 +32,12 @@ function render(){
   math.append(el("p",p.prefixes.length?p.prefixes.map(x=>"Words 1–"+x.throughWord+": "+x.value+" = T"+x.triangularIndex).join(" · "):"No triangular word-boundary prefixes."));
   grid.append(math);
   const forms=panel("Form and occurrence","Inspect source spelling, lexical annotation and morphology. Occurrences never merge merely because they look alike.");
-  for(const w of p.words){const b=button(w.consonants+" · "+w.gematria+" · #"+w.ordinal,()=>inspectWord(row,w.ordinal-1));b.lang="he";forms.append(b)}
+  for(const w of p.words){const pair=el("div"),b=button(w.consonants+" · "+w.gematria+" · #"+w.ordinal,()=>inspectWord(row,w.ordinal-1)),gloss=el("small");b.lang="he";pair.append(b,gloss);forms.append(pair);englishGloss(w.lemma,gloss)}
   forms.append(el("p",p.repeatedForms.length?p.repeatedForms.map(x=>x.value+": words "+x.ordinals.join(", ")).join(" · "):"No repeated exact consonantal forms in this verse."));
   forms.append(el("p",p.equalValues.length?p.equalValues.map(x=>x.value+": words "+x.ordinals.join(", ")).join(" · "):"No repeated word gematria values in this verse."));
   grid.append(forms);
   const grammar=panel("Grammar and vocabulary","Source morphological tags are annotations, not a complete syntactic parse.");
-  for(const w of p.words)grammar.append(el("p","#"+w.ordinal+" "+w.consonants+" · "+w.lemma+" · "+w.morph));jump(grammar,"subject");grid.append(grammar);
+  for(const w of p.words){const line=el("p","#"+w.ordinal+" "+w.consonants+" · "+w.lemma+" · "+w.morph),gloss=el("small");line.append(el("br"),gloss);grammar.append(line);englishGloss(w.lemma,gloss)}jump(grammar,"subject");grid.append(grammar);
   const traverse=panel("Paths and relationships","Investigate exact traversals, compare lexical distances and preserve source coordinates.");
   for(const [label,id] of [["Signed skips","elsSweep"],["Word-boundary paths","wordEdges"],["Relational paths","relationalELS"],["Lexical distances","lexicalDistance"],["72 triplets","tripletAtlas"]])traverse.append(button(label,()=>scroll(id)));grid.append(traverse);
   const art=panel("Sonic and geometric Atelier","Create from the focused Hebrew text. Numerical artistic mapping, not historical cantillation.");
