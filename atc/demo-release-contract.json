@@ -1,6 +1,6 @@
 {
   "schema": "aes.atc.release-contract/1",
-  "sourceCommit": "a47f13925c7c85391c5248ef9fc8a6c615abd1b3",
+  "sourceCommit": "29a8e205f3d24d37e9f7ff11cd4b74d2cfc87c51",
   "files": [
     "atc/app.js",
     "atc/atelier-ui.js",
@@ -22,6 +22,7 @@
     "atc/data/Gen.json",
     "atc/data/Hab.json",
     "atc/data/Hag.json",
+    "atc/data/HebrewStrong.xml",
     "atc/data/Hos.json",
     "atc/data/Isa.json",
     "atc/data/Jer.json",
@@ -74,5 +75,5 @@
     "atc/word-edge-traversal-ui.js",
     "atc/word-edge-traversal.js"
   ],
-  "totalBytes": 12689948
+  "totalBytes": 15439550
 }
