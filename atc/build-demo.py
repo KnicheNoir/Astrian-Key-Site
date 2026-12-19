@@ -34,12 +34,25 @@ def build(manifest, read_blob):
         raise ValueError("Missing entry point")
     return out.getvalue()
 
+def validate_contract(manifest, contract):
+    if contract.get("schema") != "aes.atc.release-contract/1":
+        raise ValueError("Unsupported release contract")
+    if manifest["sourceCommit"] != contract["sourceCommit"]:
+        raise ValueError("Release commit mismatch")
+    paths = sorted(f["path"] for f in manifest["files"])
+    if paths != sorted(contract["files"]) or len(paths) != len(set(paths)):
+        raise ValueError("Release inventory mismatch")
+    if sum(f["size"] for f in manifest["files"]) != contract["totalBytes"]:
+        raise ValueError("Release size mismatch")
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("output", type=Path)
     args = p.parse_args()
     root = Path(__file__).resolve().parent.parent
     manifest = json.loads((root / "atc/demo-allowlist.json").read_text(encoding="utf-8"))
+    contract = json.loads((root / "atc/demo-release-contract.json").read_text(encoding="utf-8"))
+    validate_contract(manifest, contract)
     def read_blob(pin, path):
         return subprocess.check_output(["git", "show", pin + ":" + path], cwd=root)
     data = build(manifest, read_blob)
