@@ -37,6 +37,7 @@ with sync_playwright() as engine:
         assert 'positions 6' in out.inner_text()
         p.wait_for_function("ahqiProgress.textContent.includes('8 of 8')")
         panel=L('#ahqiCompare')
+        assert 'Identical lexical IDs — supported within verse' in panel.text_content()
         assert 'Matching annotations' in panel.inner_text()
         panel.locator('summary').click()
         assert 'Source spelling different' in panel.inner_text()
@@ -55,9 +56,23 @@ with sync_playwright() as engine:
         assert '2 with differing annotations' in panel.inner_text()
         assert panel.inner_text().count('Grammar code different')==2
         assert 'H2232' in panel.inner_text() and 'H2233' in panel.inner_text()
-        panel.get_by_text('Inspect word 10',exact=True).click()
+        import json
+        assert 'Identical lexical IDs — contradicted' in panel.inner_text(),panel.inner_text()
+        with p.expect_download() as download:
+            panel.get_by_text('Export comparison').click()
+        record=json.loads(download.value.path().read_text())
+        assert record['verseGematria']==6158 and len(record['occurrences'])==4
+        panel.get_by_text('Inspect word 10' ,exact=True).click()
         p.wait_for_function("ahqiProgress.textContent.includes('8 of 8')")
         assert 'word 10 ·' in out.inner_text() and 'positions 9, 23, 24' in out.inner_text()
+        panel.locator('summary').click()
+        for change in ['none','source','position','verdict']:
+            candidate=json.loads(json.dumps(record))
+            if change=='source':candidate['source']['blob']='0'*40
+            if change=='position':candidate['occurrences'][0]['word']=8
+            if change=='verdict':candidate['sameMorphology']='supported within verse'
+            panel.locator('input').set_input_files(dict(name='check.json',mimeType='application/json',buffer=json.dumps(candidate,sort_keys=True).encode()))
+            panel.get_by_text('Verified against' if change=='none' else 'Rejected.').wait_for()
         print(out.inner_text())
         p.keyboard.press('Escape')
         p.evaluate("document.getElementById('chapter').dispatchEvent(new Event('change'))")
