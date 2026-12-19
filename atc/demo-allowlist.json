@@ -1,11 +1,11 @@
 {
   "schema": "aes.atc.demo-allowlist/1",
-  "sourceCommit": "a47f13925c7c85391c5248ef9fc8a6c615abd1b3",
+  "sourceCommit": "29a8e205f3d24d37e9f7ff11cd4b74d2cfc87c51",
   "files": [
     {
       "path": "atc/index.html",
-      "sha": "7ec5854a7aa3d4591dded01205200f50dcf630f1",
-      "size": 93562
+      "sha": "e7b70e656cd086bc19541e26e7ac489a2fd4ece4",
+      "size": 93617
     },
     {
       "path": "atc/founding-preview.html",
@@ -14,8 +14,8 @@
     },
     {
       "path": "atc/sources.html",
-      "sha": "33d529034140c3574c72fe065f5fd9bb66079b58",
-      "size": 1662
+      "sha": "185cb424d8080d3fca764730c43e74f06a184586",
+      "size": 1982
     },
     {
       "path": "atc/engine.js",
@@ -29,8 +29,8 @@
     },
     {
       "path": "atc/lexicon.js",
-      "sha": "d241bbc364204ddcc8338f15365e068024c52dae",
-      "size": 2678
+      "sha": "eb928b457cee7ace484bb71db671f5e65313c78e",
+      "size": 2863
     },
     {
       "path": "atc/navigation.js",
@@ -356,6 +356,11 @@
       "path": "atc/data/knowledge/Esth-v01.json",
       "sha": "55ede2f58a557b27e805228590636a692cf59bbb",
       "size": 21408
+    },
+    {
+      "path": "atc/data/HebrewStrong.xml",
+      "sha": "6ea1abdaf8c095a634097014dea43428ea5f358f",
+      "size": 2749042
     }
   ],
   "externalRuntime": [
