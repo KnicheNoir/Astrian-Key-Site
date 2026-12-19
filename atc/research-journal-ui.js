@@ -34,7 +34,7 @@ function render(){
    for(const [id,v] of [["chapter",t.chapter],["first",t.first],["lastChapter",t.lastChapter],["last",t.last]])if(v!==null)$(id).value=String(v);
    selectionChanged();await load();
    if(!loadedTerritory||!J.sameTerritory(t,loadedTerritory))throw Error("Current corpus does not reproduce the saved source territory. No investigation was run.");
-   message("Source territory reopened. No investigation was run.");$("territory").scrollIntoView({block:"start"});
+   message("Source territory reopened. No investigation was run.");if(globalThis.ATCRevealInstrument)ATCRevealInstrument("territory",{block:"start"});else $("territory").scrollIntoView({block:"start"});
   });card.append(b);}
   const remove=el("button","Remove from journal");remove.onclick=()=>act(async()=>{
    if(!confirm("Remove this entry from the session journal? Save explicitly to update the device copy."))return;
