@@ -16,6 +16,7 @@ class Reservations:
         if not identity.startswith("synthetic:") or not consent_version or ttl <= 0 or interest not in ("atc","arg","both"):
             raise ValueError("Synthetic identity, consent and positive TTL required")
         with self.db:
+            self.db.execute("UPDATE reservations SET state='expired' WHERE identity=? AND state='pending' AND expires<=?",(identity,now))
             self.db.execute("INSERT OR IGNORE INTO reservations VALUES(?,?,'pending',?,?,?)",
                             (identity,interest,consent_version,now,now+ttl))
             self.db.execute("UPDATE reservations SET interest=?,state='pending',consent_version=?,created=?,expires=? WHERE identity=? AND state IN ('cancelled','expired')",(interest,consent_version,now,now+ttl,identity))
@@ -76,6 +77,11 @@ def selftest():
     assert r.counts()=={"people":3,"atc_interest":1,"arg_interest":3,"both":1}
     assert r.request("synthetic:3","atc","v2",7)=="pending"
     assert r.counts()["people"]==3
+    assert r.request("synthetic:4","atc","v1",10,1)=="pending"
+    assert r.request("synthetic:4","both","v2",11,10)=="pending"
+    assert r.confirm("synthetic:4",12)=="confirmed"
+    assert r.counts()=={"people":4,"atc_interest":2,"arg_interest":4,"both":2}
+    assert r.db.execute("SELECT consent_version FROM reservations WHERE identity='synthetic:4'").fetchone()==("v2",)
     print("PASS: synthetic lifecycle, amendment, re-enrollment and aggregate accounting")
 
 if __name__=="__main__": selftest()
