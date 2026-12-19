@@ -352,34 +352,61 @@ function compareOccurrences(job){
  compare.hidden=false;
  job.compared=true;
 }
-// Index the reader page once. Keep each occurrence tied to its original row.
-const elsewhere=$("ahqiElsewhere");
-let pageIndex;
-function relatedWords(job){
- const {row,word}=job;
- const data=cache.get(word.verse.split(".")[0]);
- if(!data||!sources.some(s=>ATCInheritance.sameSource(s,data)))return;
- if(pageIndex?.rows!==rows||pageIndex.page!==page||pageIndex.data!==data){
-  const forms=new Map(),valid=new Set(data.rows);
-  for(const other of rows.slice(page*100,page*100+100)){
-   if(!valid.has(other))continue;
-   other[1].forEach((item,i)=>{
-    const form=ATC.letters(item[0]);
-    if(!forms.has(form))forms.set(form,[]);
-    forms.get(form).push({row:other,i});
-   });
+// One reusable index per loaded selection. Yield between chunks on large corpora.
+const elsewhere=$("ahqiElsewhere"),indexes=new WeakMap();
+async function indexSelection(selection,editions){
+ const forms=new Map(),books=new Map();
+ for(let offset=0;offset<selection.length;offset++){
+  if(offset&&offset%300===0){
+   await new Promise(resolve=>setTimeout(resolve,0));
+   if(selection!==rows)return null;
   }
-  pageIndex={rows,page,data,forms,valid};
+  const row=selection[offset],book=row[0].split(".")[0];
+  if(!books.has(book)){
+   const data=cache.get(book);
+   if(!data||!editions.some(s=>ATCInheritance.sameSource(s,data)))return null;
+   books.set(book,new Set(data.rows));
+  }
+  if(!books.get(book).has(row))return null;
+  row[1].forEach((item,i)=>{
+   const form=ATC.letters(item[0]);
+   if(!forms.has(form))forms.set(form,[]);
+   forms.get(form).push({row,i,offset,book});
+  });
  }
- if(!pageIndex.valid.has(row)||!word.consonants)return;
- const hits=(pageIndex.forms.get(word.consonants)||[]).filter(x=>x.row!==row);
- const summary=document.createElement("summary");
- summary.textContent=hits.length+(hits.length===1?" match":" matches")+" in other verses · same book and page";
- elsewhere.replaceChildren(summary);
- const note=document.createElement("p");
- note.textContent="Exact consonants · same book on this reader page. Each verse keeps its own findings.";
- elsewhere.append(note);
+ return {forms,books};
+}
+async function relatedWords(job){
+ const {row,word}=job,selection=rows;
+ if(!word.consonants)return;
  elsewhere.hidden=false;
+ const summary=document.createElement("summary");
+ summary.textContent="Checking "+selection.length+" loaded verses…";
+ elsewhere.replaceChildren(summary);
+ if(!indexes.has(selection))indexes.set(selection,indexSelection(selection,sources));
+ const index=await indexes.get(selection);
+ if(job!==batch||selection!==rows)return;
+ if(!index){summary.textContent="Source unavailable · comparison incomplete";return}
+ const all=(index.forms.get(word.consonants)||[]).filter(x=>x.row!==row);
+ let hits=all;
+ summary.textContent=all.length+(all.length===1?" match":" matches")+" in other verses · "+selection.length+" verses loaded";
+ const note=document.createElement("p");
+ note.textContent="Exact consonants across the loaded selection. Each verse keeps its own findings.";
+ elsewhere.append(note);
+ const filter=document.createElement("select"),cards=document.createElement("div");
+ filter.setAttribute("aria-label","Filter matches by book");
+ filter.add(new Option("All loaded books",""));
+ const counts=new Map();
+ for(const hit of all)counts.set(hit.book,(counts.get(hit.book)||0)+1);
+ for(const book of index.books.keys())filter.add(new Option(book+" · "+(counts.get(book)||0),book));
+ if(index.books.size>1)elsewhere.append(filter);
+ elsewhere.append(cards);
+ filter.onchange=()=>{
+  hits=filter.value?all.filter(x=>x.book===filter.value):all;
+  cursor=0;cards.replaceChildren();
+  if(!hits.length)cards.textContent="No matches in other verses in this selection.";
+  expand();
+ };
  let cursor=0;
  const more=document.createElement("button");
  more.type="button";more.textContent="Show more matches";
@@ -390,17 +417,19 @@ function relatedWords(job){
    const card=document.createElement("article"),jump=document.createElement("button");
    jump.type="button";jump.textContent=other.verse+" · word "+other.word+" · "+other.sourceSpelling;
    jump.onclick=()=>{
-    if(job!==batch)return;
+    if(job!==batch||selection!==rows)return;
+    const destination=Math.floor(hit.offset/100);
+    if(destination!==page){page=destination;window.render()}
     syncStudy(hit.row,hit.i);
     wordPick.focus();
    };
    const line=document.createElement("p");
    const same=(a,b)=>!a?.length||!b?.length?"unknown":JSON.stringify(a)===JSON.stringify(b)?"same":"different";
    line.textContent="Lexical IDs "+same(word.lexicalIds,other.lexicalIds)+" ("+(other.lexicalIds.map(id=>"H"+id).join(", ")||"unknown")+") · Grammar "+same(word.morph,other.morph)+" ("+(other.morph||"unknown")+") · Verse gematria "+other.verseGematria;
-   card.append(jump,line);elsewhere.append(card);
+   card.append(jump,line);cards.append(card);
   }
   cursor+=8;
-  if(cursor<hits.length)elsewhere.append(more);
+  if(cursor<hits.length)cards.append(more);
  }
  more.onclick=expand;
  expand();
