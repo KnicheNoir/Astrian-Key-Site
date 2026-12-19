@@ -1,11 +1,11 @@
 {
   "schema": "aes.atc.demo-allowlist/1",
-  "sourceCommit": "83e01f3b9e1e67cd3e4582739abe9b6da2ad9084",
+  "sourceCommit": "45aa90b46cd476c1b45d26fc7408ad0a695c63b5",
   "files": [
     {
       "path": "atc/index.html",
-      "sha": "57d698a067f0f920db8a00ebd7ba1543afccce7d",
-      "size": 45850
+      "sha": "399a0b572e71428abfd9c5a76be56411cde37728",
+      "size": 50981
     },
     {
       "path": "atc/founding-preview.html",
