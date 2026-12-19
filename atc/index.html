@@ -257,6 +257,63 @@ function runBatch(row,position){
  }catch{fallback()}
 }
 const compare=$("ahqiCompare");
+function repeatRecord(row,target){
+ const data=cache.get(row[0].split(".")[0]);
+ if(!data?.rows.includes(row)||!sources.some(s=>ATCInheritance.sameSource(s,data)))throw Error("Source unavailable");
+ const {source,blob,policy,license}=data;
+ const occurrences=[];
+ row[1].forEach((item,i)=>{
+  if(ATC.letters(item[0])!==target)return;
+  const w=ATCNavigation.describeWord(row,i,ATC);
+  occurrences.push({word:w.word,start:w.start,end:w.end,spelling:w.sourceSpelling,
+   lemma:w.lemma,ids:w.lexicalIds,morph:w.morph});
+ });
+ if(occurrences.length<2)throw Error("No repeated form");
+ function assess(key){
+  const known=occurrences.filter(x=>x[key]?.length);
+  if(new Set(known.map(x=>JSON.stringify(x[key]))).size>1)return "contradicted";
+  return known.length===occurrences.length?"supported within verse":"inconclusive";
+ }
+ return {schema:"atc.ahqi-repeat/1",source:{source,blob,policy,license},verse:row[0],target,
+  verseGematria:ATC.gematria(row[1].map(x=>x[0]).join("")),occurrences,
+  sameLexicalIDs:assess("ids"),sameMorphology:assess("morph")};
+}
+function equalEvidence(a,b){
+ if(a===b)return true;
+ if(!a||!b||typeof a!=="object"||typeof b!=="object"||Array.isArray(a)!==Array.isArray(b))return false;
+ const keys=Object.keys(b);
+ return keys.length===Object.keys(a).length&&keys.every(k=>Object.hasOwn(a,k)&&equalEvidence(a[k],b[k]));
+}
+function evidenceControls(job,body,line){
+ const record=repeatRecord(job.row,job.word.consonants);
+ line("Across all "+record.occurrences.length+" occurrences in "+record.verse);
+ line("Identical lexical IDs — "+record.sameLexicalIDs);
+ line("Identical grammar codes — "+record.sameMorphology);
+ const save=document.createElement("button"),label=document.createElement("label"),
+ file=document.createElement("input"),status=document.createElement("p");
+ save.type="button";save.textContent="Export comparison";
+ save.onclick=()=>{
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:"application/json"}));
+  a.download=record.verse+"-comparison.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ };
+ label.textContent="Verify a comparison for this form and verse";
+ file.type="file";file.accept=".json";file.style.maxWidth="100%";
+ status.setAttribute("role","status");
+ file.onchange=async()=>{
+  const input=file.files[0];status.textContent="";
+  if(!input)return;
+  try{
+   if(input.size>250000)throw Error();
+   const incoming=JSON.parse(await input.text());
+   if(batch!==job||file.files[0]!==input)return;
+   const replay=repeatRecord(job.row,job.word.consonants);
+   if(!ATCInheritance.sameSource(incoming.source,replay.source)||!equalEvidence(incoming,replay))throw Error();
+   status.textContent="Verified against the loaded verse. All occurrences and conclusions match.";
+  }catch{if(file.files[0]===input)status.textContent="Rejected. Check the source, verse, form and exported record."}
+ };
+ label.append(file);body.append(save,label,status);
+}
 function compareOccurrences(job){
  const {row,word,results}=job;
  const positions=results[6]?.matches;
@@ -291,6 +348,7 @@ function compareOccurrences(job){
   body.append(jump);
  }
  compare.firstElementChild.textContent="Compare repeats · "+(different?different+" with differing annotations":unknown?"Incomplete annotations":"Matching annotations");
+ try{evidenceControls(job,body,line)}catch{line("Source replay unavailable for this selection.")}
  compare.hidden=false;
  job.compared=true;
 }
