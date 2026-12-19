@@ -1,0 +1,735 @@
+{
+  "schema": "aes.atc.preview-inventory/1",
+  "sourceCommit": "d5ed38ce7a7ac8f03f14a499dd5afb7429811c7c",
+  "treeComplete": true,
+  "files": [
+    {
+      "path": "atc/CARTOGRAPHER-0.5.md",
+      "sha": "6c068022a4de8e2fdc5b60bc69757bd50725f15c",
+      "size": 3904
+    },
+    {
+      "path": "atc/COMMERCIAL-AUTHENTICITY.md",
+      "sha": "3d5feba8fe03f56c0940504c2898cd1e6a13204e",
+      "size": 1887
+    },
+    {
+      "path": "atc/DISCOVERY-FIRST-REQUIREMENTS.md",
+      "sha": "aff073aa719cf5f274adcaf20f44813796ed4349",
+      "size": 11825
+    },
+    {
+      "path": "atc/FLAGSHIP-HANDOFF.md",
+      "sha": "42bbd6ac86225b2c63ee504bcf43eb9d95c1d788",
+      "size": 4849
+    },
+    {
+      "path": "atc/GAMES-STUDIO.md",
+      "sha": "576024788364f1962517cf89d5a59a6d80ebbd86",
+      "size": 2497
+    },
+    {
+      "path": "atc/INHERITANCE-HANDOFF.md",
+      "sha": "61e1467b26aedcaf568b58898f193856f1f50b4e",
+      "size": 3395
+    },
+    {
+      "path": "atc/JOURNAL-HANDOFF.md",
+      "sha": "a4a15ed7552296a033caee58fd606d3069a09162",
+      "size": 4379
+    },
+    {
+      "path": "atc/KNICHEDOT-ELS-HANDOFF.md",
+      "sha": "43267fbdf283b2af44a4e5a90104e8bebd5aa8a2",
+      "size": 3451
+    },
+    {
+      "path": "atc/OBSERVATORY-HANDOFF.md",
+      "sha": "428c7488903d1ac6e7ddb7a9998de97016a6db22",
+      "size": 4160
+    },
+    {
+      "path": "atc/PEDIGREE.md",
+      "sha": "427671373ca6598204fa8de2628c5ca730a7b94a",
+      "size": 3083
+    },
+    {
+      "path": "atc/PHASE1-FULL-CORPUS.md",
+      "sha": "6077af7a989905d6d2cf3fbc00feb9b8708d93bd",
+      "size": 6614
+    },
+    {
+      "path": "atc/PHASE1-LEXICAL-MILESTONE.md",
+      "sha": "d59099b3de242604144539750a15719b10e5d976",
+      "size": 3689
+    },
+    {
+      "path": "atc/VERSE-CONSTELLATION-HANDOFF.md",
+      "sha": "bd3266d2bb494b3d70ac56ef0719f28a8788972f",
+      "size": 5151
+    },
+    {
+      "path": "atc/app.js",
+      "sha": "6460e62f14280129205e2771c387de6a1d98c920",
+      "size": 15664
+    },
+    {
+      "path": "atc/atelier-ui.js",
+      "sha": "9ca6ae117f869086d903e9a744e31c57b50118fc",
+      "size": 2466
+    },
+    {
+      "path": "atc/atelier.js",
+      "sha": "ad302ab16738f2e2bb2177ae1619f520959493fc",
+      "size": 2335
+    },
+    {
+      "path": "atc/audit/corpus-part-1.json",
+      "sha": "bcc50ced9395d59369fbd211dec761cd0fb5a4e2",
+      "size": 3263
+    },
+    {
+      "path": "atc/audit/corpus-part-2.json",
+      "sha": "ecdb7de258768b7c22676cd25037123bdee272e9",
+      "size": 3246
+    },
+    {
+      "path": "atc/audit/corpus-part-3.json",
+      "sha": "3625b667a32634b52605e469d974e8ef1d809ef0",
+      "size": 1422
+    },
+    {
+      "path": "atc/audit/corpus-summary.json",
+      "sha": "8c9ee608f74ecaac3a7fbb4941c7f7f50052adc8",
+      "size": 8847
+    },
+    {
+      "path": "atc/audit/esther-yhwh-traversals-v01.json",
+      "sha": "b2d04412139ba9d6a72c863167c9726e884ab9e6",
+      "size": 416070
+    },
+    {
+      "path": "atc/audit/exodus-triplets-v05.json",
+      "sha": "1572f0b0b7874adf53a594598d8e4d5012fd0f7c",
+      "size": 56179
+    },
+    {
+      "path": "atc/audit/flagship-journal-regression-v01.json",
+      "sha": "d8b3386ca6a9d89609b5f7fe534ab6213abcf53f",
+      "size": 2242
+    },
+    {
+      "path": "atc/audit/lexical-distance-controls-v05.json",
+      "sha": "787e6d303bdb4e5996dae696d94ab17e98606de0",
+      "size": 1617
+    },
+    {
+      "path": "atc/audit/lexical-distance-v05-0-10.json",
+      "sha": "4646492a11eb7f5193e272576e17a4d05a322ea0",
+      "size": 82274
+    },
+    {
+      "path": "atc/audit/lexical-distance-v05-10-20.json",
+      "sha": "e0f509a7988465392e3b66147f01cdeb2e1899ef",
+      "size": 82095
+    },
+    {
+      "path": "atc/audit/lexical-distance-v05-20-30.json",
+      "sha": "8c7749693bb3c27e6a66c244c38d284518c462b4",
+      "size": 69991
+    },
+    {
+      "path": "atc/audit/lexical-distance-v05-30-39.json",
+      "sha": "e9137d27c3beabc4002176ad510e873d1c99b031",
+      "size": 59397
+    },
+    {
+      "path": "atc/audit/lexical-distance-v05-summary.json",
+      "sha": "5dacf62fc79b63e574247fea70f367c475d9620d",
+      "size": 1610
+    },
+    {
+      "path": "atc/audit/observatory-report-v01.json",
+      "sha": "9a19d6b1d3ecba2eacc74cefa16444f4ee1230e2",
+      "size": 4122
+    },
+    {
+      "path": "atc/audit/relational-els-v05.json",
+      "sha": "74f52b47d8fb0a5391337ca7d2ada6a8d5e4f0ff",
+      "size": 20731
+    },
+    {
+      "path": "atc/audit/runtime-v05-0-10.json",
+      "sha": "4a6ac111e82b3bd73087400142c4f6452fab3cb0",
+      "size": 2992
+    },
+    {
+      "path": "atc/audit/runtime-v05-10-20.json",
+      "sha": "4cf45d8212aea69b09aa1a1a4d6d2ffba0065348",
+      "size": 2980
+    },
+    {
+      "path": "atc/audit/runtime-v05-20-30.json",
+      "sha": "85761165345e33628ff90a38d0cec6ddcf2229ad",
+      "size": 2958
+    },
+    {
+      "path": "atc/audit/runtime-v05-30-39.json",
+      "sha": "8fc44f916b99464997ba4d13f91330a97a746976",
+      "size": 2695
+    },
+    {
+      "path": "atc/audit/runtime-v05-summary.json",
+      "sha": "759d20b40493a3a076f170fcd7dd26c56ec1d6b5",
+      "size": 11501
+    },
+    {
+      "path": "atc/audit/sweep-v05-0-10.json",
+      "sha": "69d67fd515a8003f830ff87138c387d0cd3ccece",
+      "size": 181759
+    },
+    {
+      "path": "atc/audit/sweep-v05-10-20.json",
+      "sha": "b3e9f402b92ebe8154ce76f4f3fd270fee6652d1",
+      "size": 181272
+    },
+    {
+      "path": "atc/audit/sweep-v05-20-30.json",
+      "sha": "dc439d326a90f3d51a641a440e4591c980cece62",
+      "size": 181112
+    },
+    {
+      "path": "atc/audit/sweep-v05-30-39.json",
+      "sha": "19dd3a5ecc62e7b257bada198ed9906d1aa14038",
+      "size": 162939
+    },
+    {
+      "path": "atc/audit/sweep-v05-summary.json",
+      "sha": "93a1f2b134d8318f20b8761e722277ab24e51927",
+      "size": 10582
+    },
+    {
+      "path": "atc/audit/triplet-census-part1.json",
+      "sha": "7771ebed47b484f7ae9a206bf8f32a41b07876e5",
+      "size": 41651
+    },
+    {
+      "path": "atc/audit/triplet-census-part2.json",
+      "sha": "61c6f62a3f663d159a5853c0308219250988f00d",
+      "size": 67523
+    },
+    {
+      "path": "atc/audit/triplet-census-part3.json",
+      "sha": "013d3d1a82bad0c27ad46c17a378404671e7fdfb",
+      "size": 57338
+    },
+    {
+      "path": "atc/audit/triplet-census-part4.json",
+      "sha": "01cfd3d0b83ec937b6fc90b95c6e0acd0d59307d",
+      "size": 45802
+    },
+    {
+      "path": "atc/audit/triplet-census-summary-v01.json",
+      "sha": "65b205e63873a572b751399013a599976de19f22",
+      "size": 32204
+    },
+    {
+      "path": "atc/audit/verse-constellation-v01.json",
+      "sha": "f7e563262788aa51376344362fe0ed7a4c33609d",
+      "size": 3576
+    },
+    {
+      "path": "atc/browser-regression.py",
+      "sha": "69fee8ceb055a335829006d70192e441c7129844",
+      "size": 6999
+    },
+    {
+      "path": "atc/corpus-audit.json",
+      "sha": "84e75274fc98a74455003f3957ac347b56b890f8",
+      "size": 1414
+    },
+    {
+      "path": "atc/corpus-runtime-audit.js",
+      "sha": "5e948ede1c98524f0aa4f3bb9a6cc96daaf4fa7b",
+      "size": 2378
+    },
+    {
+      "path": "atc/data/1Chr.json",
+      "sha": "3ee45caed1f3fd09aaf2f0411e7abc51a62df0c5",
+      "size": 442745
+    },
+    {
+      "path": "atc/data/1Kgs.json",
+      "sha": "a1062fa31e746f294d3c3fb1aec03d554fb434b4",
+      "size": 528972
+    },
+    {
+      "path": "atc/data/1Sam.json",
+      "sha": "4c1dcb0aeebcd1bd588cdcc13b51d615ef1561cc",
+      "size": 533112
+    },
+    {
+      "path": "atc/data/2Chr.json",
+      "sha": "c427b2af198830e7c994524863be716cc1e09bf6",
+      "size": 551581
+    },
+    {
+      "path": "atc/data/2Kgs.json",
+      "sha": "6c42e5ad3d197975f406d85e2f1429587ca3815f",
+      "size": 492838
+    },
+    {
+      "path": "atc/data/2Sam.json",
+      "sha": "a8038a052a8eb839b8098020c121f94de2ebbf92",
+      "size": 440939
+    },
+    {
+      "path": "atc/data/Amos.json",
+      "sha": "c7d651dc5c8f524778473ff437c5a1c2ce56ad6b",
+      "size": 82332
+    },
+    {
+      "path": "atc/data/Dan.json",
+      "sha": "0e2f7d9287fdf0a33557f5eec8428082e2465f70",
+      "size": 244662
+    },
+    {
+      "path": "atc/data/Deut.json",
+      "sha": "747361f45b4780b14810544110c3bb6302008f26",
+      "size": 582126
+    },
+    {
+      "path": "atc/data/Eccl.json",
+      "sha": "7b7dcb5f4fbcaba6be76aadecee7ce55453b80e4",
+      "size": 118709
+    },
+    {
+      "path": "atc/data/Esth.json",
+      "sha": "982f49e0772367d8c80afe3dd639cf82cba8a6fa",
+      "size": 125524
+    },
+    {
+      "path": "atc/data/Exod.json",
+      "sha": "ca4f045db88bfb4e3eaf55fcabf9aa70b14424e1",
+      "size": 675411
+    },
+    {
+      "path": "atc/data/Ezek.json",
+      "sha": "61c884b26f28c0ecc83f6c462574b3e686770a1f",
+      "size": 771739
+    },
+    {
+      "path": "atc/data/Ezra.json",
+      "sha": "b250c62de9201e7b163d97c25269ae8c9bfbf7a0",
+      "size": 156428
+    },
+    {
+      "path": "atc/data/Gen.json",
+      "sha": "246cefd9e78399e2b78dc36ca4735d7320e89eaf",
+      "size": 825994
+    },
+    {
+      "path": "atc/data/Hab.json",
+      "sha": "14ca0e707264a75816cdb3642a24fea46c7bbf26",
+      "size": 27603
+    },
+    {
+      "path": "atc/data/Hag.json",
+      "sha": "545124df5cc5574459e10485c096946707c2bee8",
+      "size": 24220
+    },
+    {
+      "path": "atc/data/Hos.json",
+      "sha": "ba68d865a47fbffd9ad9bb62d1032906b927422e",
+      "size": 97401
+    },
+    {
+      "path": "atc/data/Isa.json",
+      "sha": "556f817314a45d32b15b628fbd4132bf3c60a32b",
+      "size": 691262
+    },
+    {
+      "path": "atc/data/Jer.json",
+      "sha": "64788862626aa3f6fceff6f96137ce450e7c1e62",
+      "size": 870057
+    },
+    {
+      "path": "atc/data/Job.json",
+      "sha": "6d6fec95143998a3ebf2b18c65ff244ddd04dbe7",
+      "size": 345420
+    },
+    {
+      "path": "atc/data/Joel.json",
+      "sha": "35429e0eadc65cd3028f5eb867756b42f5ba8952",
+      "size": 39709
+    },
+    {
+      "path": "atc/data/Jonah.json",
+      "sha": "789c4a9f6698b7383048f6d8b2bbacbb4b57cc23",
+      "size": 28306
+    },
+    {
+      "path": "atc/data/Josh.json",
+      "sha": "e214c7efe156c8d88c97059b631c940c2c80bcde",
+      "size": 407562
+    },
+    {
+      "path": "atc/data/Judg.json",
+      "sha": "a3ed8004135d46141dec188947a641c1933ddb72",
+      "size": 400611
+    },
+    {
+      "path": "atc/data/Lam.json",
+      "sha": "1f47f2dbda5ce331021846938587ad86948bbe4f",
+      "size": 63480
+    },
+    {
+      "path": "atc/data/Lev.json",
+      "sha": "5a2c1bce8b979289655447a1ae0b9c478020cddf",
+      "size": 480304
+    },
+    {
+      "path": "atc/data/Mal.json",
+      "sha": "f12c6468999b7c18bc17c981f78f3a04cdb9d255",
+      "size": 35429
+    },
+    {
+      "path": "atc/data/Mic.json",
+      "sha": "2a5ded4f58c6291b7dc0473c020bda64349b1d37",
+      "size": 57457
+    },
+    {
+      "path": "atc/data/Nah.json",
+      "sha": "3d326752235ca31feaf41f83efcaa0b4f71558ba",
+      "size": 23582
+    },
+    {
+      "path": "atc/data/Neh.json",
+      "sha": "832eed14df7c8d2ac328359c1b337481829a4fcb",
+      "size": 223987
+    },
+    {
+      "path": "atc/data/Num.json",
+      "sha": "5cf859fc2d0a0ee3c4a72fb8f479f5a9b7d6716d",
+      "size": 664740
+    },
+    {
+      "path": "atc/data/Obad.json",
+      "sha": "fb421a46bcf19f7213e92caf777bdd2c721e9556",
+      "size": 11967
+    },
+    {
+      "path": "atc/data/Prov.json",
+      "sha": "fd11b3fd2a487f7f90f27ffab82c24b3cbc3b010",
+      "size": 285609
+    },
+    {
+      "path": "atc/data/Ps.json",
+      "sha": "e89896d3405a21fe2f9ed01efae1afde843e20f1",
+      "size": 832796
+    },
+    {
+      "path": "atc/data/Ruth.json",
+      "sha": "2d73aba45a8ac47cbb0117f10b6d8453a7d6fc5e",
+      "size": 52424
+    },
+    {
+      "path": "atc/data/Song.json",
+      "sha": "2136e54120b2e20628a47280343b39681dc22558",
+      "size": 53839
+    },
+    {
+      "path": "atc/data/Zech.json",
+      "sha": "f355c1e7b5257db3e7d943aba8e79a7d53a9f29d",
+      "size": 127217
+    },
+    {
+      "path": "atc/data/Zeph.json",
+      "sha": "bc614ed7523f0c577fe97b1b4403e182d2d1d3e0",
+      "size": 31269
+    },
+    {
+      "path": "atc/data/knowledge/Esth-v01.json",
+      "sha": "55ede2f58a557b27e805228590636a692cf59bbb",
+      "size": 21408
+    },
+    {
+      "path": "atc/discovery-paths-ui.js",
+      "sha": "7465be2912dd2bf3c42c07d64db91a1f10c37e78",
+      "size": 3031
+    },
+    {
+      "path": "atc/discovery-paths.js",
+      "sha": "13b125130e0c1471589d8b5e19e043294b1c54c0",
+      "size": 2618
+    },
+    {
+      "path": "atc/discovery-paths.test.cjs",
+      "sha": "1cd6cafd08e3dedff6159c10e7dfde1296151876",
+      "size": 1389
+    },
+    {
+      "path": "atc/els-sweep.js",
+      "sha": "4711d6c71b30fb19d23001e7aa2ce3e659a0c150",
+      "size": 3007
+    },
+    {
+      "path": "atc/engine.js",
+      "sha": "b5065d3b42d22219c381f029f872832d9240c996",
+      "size": 4424
+    },
+    {
+      "path": "atc/evidence-review.js",
+      "sha": "ff6982fe191528a5fbef0b8ed45a9ea12adc1439",
+      "size": 3467
+    },
+    {
+      "path": "atc/evidence-review.test.cjs",
+      "sha": "c964b193911570ee0b701352f9d87f54e0c5bc17",
+      "size": 2068
+    },
+    {
+      "path": "atc/exchange.js",
+      "sha": "34816b089a683b34fbb02b2a7f13cd33722429ac",
+      "size": 1846
+    },
+    {
+      "path": "atc/founding-preview.html",
+      "sha": "eda77404ecf0fe4a8a46ffb414f3df99f4785f09",
+      "size": 2891
+    },
+    {
+      "path": "atc/games.js",
+      "sha": "d12c291486ce2a78c5bd53f693388bd6bc9aaac2",
+      "size": 4171
+    },
+    {
+      "path": "atc/index.html",
+      "sha": "6573d20e9d56ad881f9e069ba38b56d70d0d310d",
+      "size": 27681
+    },
+    {
+      "path": "atc/knowledge.js",
+      "sha": "0ccebfe78ffb872118b050dc8e5867bc2e84f5ff",
+      "size": 1067
+    },
+    {
+      "path": "atc/lexical-distance-ui.js",
+      "sha": "7f5be8dbd9445f633d6612204f8c9dc2dc4958a7",
+      "size": 2171
+    },
+    {
+      "path": "atc/lexical-distance.js",
+      "sha": "a6c685fd7b128b9e335a92a34ae32e0c89c0992c",
+      "size": 3726
+    },
+    {
+      "path": "atc/lexicon.js",
+      "sha": "d241bbc364204ddcc8338f15365e068024c52dae",
+      "size": 2678
+    },
+    {
+      "path": "atc/navigation.js",
+      "sha": "8a874851027d77396f3fb5a4b0f6c847268db0e7",
+      "size": 2442
+    },
+    {
+      "path": "atc/navigation.test.cjs",
+      "sha": "81efd754289a9c2221ba5bc7b84c386e7ebdb593",
+      "size": 1947
+    },
+    {
+      "path": "atc/observatory-report-ui.js",
+      "sha": "c701bd002d2517ea3f96b0d8432c6f3c810f3ffd",
+      "size": 7501
+    },
+    {
+      "path": "atc/observatory-report.js",
+      "sha": "d29c962db1a58644e7b73bb612f4c3cfff3f13fc",
+      "size": 7417
+    },
+    {
+      "path": "atc/observatory-report.test.cjs",
+      "sha": "8c6574dc8e5a3b8e5b1e96cd1e5f2109c09a2795",
+      "size": 4119
+    },
+    {
+      "path": "atc/pedigree.js",
+      "sha": "2403161d2ffe004a6feea568c9bbdc416bf48c9d",
+      "size": 1816
+    },
+    {
+      "path": "atc/phase1-full.test.cjs",
+      "sha": "ad40a6868e2ec1d5978f6ee16872bbf57ce3b5a8",
+      "size": 2643
+    },
+    {
+      "path": "atc/phase1-ui.js",
+      "sha": "653600fdaa21206dd58c4525a53fe3df7ecb45c9",
+      "size": 3739
+    },
+    {
+      "path": "atc/play-modules.js",
+      "sha": "8f8f53166fce1d94cc55e5da630cd4fb640b3751",
+      "size": 7579
+    },
+    {
+      "path": "atc/play-tools.js",
+      "sha": "8572d3f23d7ef745b8f35aaa0ed5326769a9b96a",
+      "size": 1123
+    },
+    {
+      "path": "atc/play.html",
+      "sha": "135b0bd401cb026c783e2b5a8fc3ac6071f8089b",
+      "size": 8291
+    },
+    {
+      "path": "atc/relational-els-ui.js",
+      "sha": "1de5597acecc9f69bb503fb2880509e0c28ce617",
+      "size": 2173
+    },
+    {
+      "path": "atc/relational-els.js",
+      "sha": "0aa0b04ce84ffb538e17994b402f99929bab4f5e",
+      "size": 4538
+    },
+    {
+      "path": "atc/research-journal-ui.js",
+      "sha": "d7ae26a3fb962f4a38a12f02f3a4a66f946e5618",
+      "size": 6848
+    },
+    {
+      "path": "atc/research-journal.js",
+      "sha": "d70da03b22c5713e8afab94523b2f683c0e0cc75",
+      "size": 5204
+    },
+    {
+      "path": "atc/research-journal.test.cjs",
+      "sha": "20aa255febff15bbe6cff78f11e365b6dff871de",
+      "size": 2898
+    },
+    {
+      "path": "atc/test.cjs",
+      "sha": "6efbc8a363760f0bb3ee326a85a70997a5f89554",
+      "size": 814
+    },
+    {
+      "path": "atc/topology.test.js",
+      "sha": "39008685aad0afc2565bac459717336e1eb83c96",
+      "size": 835
+    },
+    {
+      "path": "atc/translation-overlay-ui.js",
+      "sha": "2e8c85bef7c0e61c49b08f05cfd29f47f7acaefe",
+      "size": 3598
+    },
+    {
+      "path": "atc/translation-overlay.js",
+      "sha": "663e1370ff381213576574dd99a87cbd25963205",
+      "size": 3512
+    },
+    {
+      "path": "atc/translation-overlay.test.cjs",
+      "sha": "4d7ed65ab2b4e4518f696f5210f31313e07043c4",
+      "size": 4066
+    },
+    {
+      "path": "atc/triplet-census.js",
+      "sha": "a23e15b5d0606532726207980b5b791e74595d58",
+      "size": 4001
+    },
+    {
+      "path": "atc/triplets.js",
+      "sha": "96538071300facaa3a145f99b8448b0caab956b3",
+      "size": 1151
+    },
+    {
+      "path": "atc/verse-constellation-ui.js",
+      "sha": "7ba481bb58bbf15618e205d5a5a76370bd8e44b3",
+      "size": 6562
+    },
+    {
+      "path": "atc/verse-constellation.js",
+      "sha": "bbc9b25a9e85bb4e8b2b88a2badffc73b8ff6439",
+      "size": 3317
+    },
+    {
+      "path": "atc/verse-constellation.test.cjs",
+      "sha": "4ec95f4a9fd21faad1ce706f499bc5285a919cb7",
+      "size": 2256
+    },
+    {
+      "path": "atc/verse-inheritance-ui.js",
+      "sha": "4b418a662840efe2411f536acf1358247c8eac9b",
+      "size": 4403
+    },
+    {
+      "path": "atc/verse-inheritance.js",
+      "sha": "dc9423388087f61ca6608056271503068b573f2b",
+      "size": 6017
+    },
+    {
+      "path": "atc/verse-inheritance.test.cjs",
+      "sha": "6cb9b305776d71ce82e0d2d0a5113f919ef402b0",
+      "size": 2830
+    },
+    {
+      "path": "atc/word-edge-traversal-ui.js",
+      "sha": "a00a32fb2320482c5e0f35a1ca456eda2ef88606",
+      "size": 1727
+    },
+    {
+      "path": "atc/word-edge-traversal.js",
+      "sha": "8b37a7d1cee773c16858451bedac84a4b34b4062",
+      "size": 2397
+    },
+    {
+      "path": "atc/word-edge-traversal.test.cjs",
+      "sha": "c8cee632ea947bca472016ab9ba8e07cfac06d2f",
+      "size": 1541
+    },
+    {
+      "path": "atc/workshop-ui.js",
+      "sha": "8d1b0432fa96b45c9c7f98c75380cb4bf4d0c28c",
+      "size": 4677
+    },
+    {
+      "path": "atc/workshop.js",
+      "sha": "8097aa7fbc3d79492f227bb77873d9112a2021f4",
+      "size": 2550
+    }
+  ],
+  "scriptReferences": [
+    "engine.js",
+    "exchange.js",
+    "lexicon.js",
+    "navigation.js",
+    "els-sweep.js",
+    "triplets.js",
+    "lexical-distance.js",
+    "translation-overlay.js",
+    "app.js",
+    "translation-overlay-ui.js",
+    "lexical-distance-ui.js",
+    "relational-els.js",
+    "phase1-ui.js",
+    "relational-els-ui.js",
+    "atelier.js",
+    "atelier-ui.js",
+    "discovery-paths.js",
+    "discovery-paths-ui.js",
+    "research-journal.js",
+    "research-journal-ui.js",
+    "verse-inheritance.js",
+    "verse-inheritance-ui.js",
+    "verse-constellation.js",
+    "verse-constellation-ui.js",
+    "observatory-report.js",
+    "observatory-report-ui.js",
+    "word-edge-traversal.js",
+    "word-edge-traversal-ui.js"
+  ],
+  "missingScriptReferences": [],
+  "scope": "Source inventory only; dynamic runtime dependencies, licensing and browser behavior not verified.",
+  "production": false
+}
