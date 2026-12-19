@@ -22,7 +22,7 @@ with sync_playwright() as engine:
         L("#aesFan").get_by_text("Read").click()
         word.click()
         L('#aesHandle').press('Enter')
-        L('#ahqiStudy summary').click()
+        L('#ahqiStudy > summary').click()
         out=L('#ahqiFinding')
         for j,expected in enumerate(['7–9','ברא','H1254','HVqp3ms','203','28 letters','No other','3 ·']):
             L('#ahqiChoices button').nth(j).click()
@@ -36,6 +36,10 @@ with sync_playwright() as engine:
         print(out.inner_text())
         assert 'positions 6' in out.inner_text()
         p.wait_for_function("ahqiProgress.textContent.includes('8 of 8')")
+        panel=L('#ahqiCompare')
+        assert 'Matching annotations' in panel.inner_text()
+        panel.locator('summary').click()
+        assert 'Source spelling different' in panel.inner_text()
         assert len(p.workers)==2
         assert L('#aesHandle i[data-result=match]').count()==1
         p.evaluate("""()=>{for(const i of [3,5,3,5,0]){
@@ -44,6 +48,17 @@ with sync_playwright() as engine:
         p.wait_for_function("ahqiProgress.textContent.includes('8 of 8')")
         assert 'word 1 ·' in out.inner_text() and 'No other' in out.inner_text()
         assert L('#aesHandle i[data-result=match]').count()==0
+        assert panel.is_hidden()
+        L('#ahqiVerse').select_option('Gen.1.29')
+        L('#ahqiWord').select_option('8')
+        panel.locator('summary').click()
+        assert '2 with differing annotations' in panel.inner_text()
+        assert panel.inner_text().count('Grammar code different')==2
+        assert 'H2232' in panel.inner_text() and 'H2233' in panel.inner_text()
+        panel.get_by_text('Inspect word 10',exact=True).click()
+        p.wait_for_function("ahqiProgress.textContent.includes('8 of 8')")
+        assert 'word 10 ·' in out.inner_text() and 'positions 9, 23, 24' in out.inner_text()
+        print(out.inner_text())
         p.keyboard.press('Escape')
         p.evaluate("document.getElementById('chapter').dispatchEvent(new Event('change'))")
         p.wait_for_function("document.querySelector('#ahqiFinding').textContent.includes('Load a passage')")
