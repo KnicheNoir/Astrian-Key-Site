@@ -1,0 +1,144 @@
+{
+  "schema": "aes.workshop-connected-audit/1",
+  "source": {
+    "branch": "atc/instrument-workshop-v01",
+    "blobs": {
+      "atc/instrument-workshop.js": "de14294c9baa63cb993cec0a3780d70f16dfeb1f",
+      "atc/engine.js": "b5065d3b42d22219c381f029f872832d9240c996",
+      "atc/relational-els.js": "0aa0b04ce84ffb538e17994b402f99929bab4f5e",
+      "atc/data/Gen.json": "246cefd9e78399e2b78dc36ca4735d7320e89eaf"
+    }
+  },
+  "realCorpus": {
+    "checks": 72,
+    "verses": 1533,
+    "results": [
+      {
+        "target": "אור",
+        "skip": -7,
+        "count": 42
+      },
+      {
+        "target": "אור",
+        "skip": -2,
+        "count": 63
+      },
+      {
+        "target": "אור",
+        "skip": -1,
+        "count": 65
+      },
+      {
+        "target": "אור",
+        "skip": 1,
+        "count": 16
+      },
+      {
+        "target": "אור",
+        "skip": 2,
+        "count": 8
+      },
+      {
+        "target": "אור",
+        "skip": 7,
+        "count": 45
+      },
+      {
+        "target": "תורה",
+        "skip": -7,
+        "count": 4
+      },
+      {
+        "target": "תורה",
+        "skip": -2,
+        "count": 2
+      },
+      {
+        "target": "תורה",
+        "skip": -1,
+        "count": 10
+      },
+      {
+        "target": "תורה",
+        "skip": 1,
+        "count": 0
+      },
+      {
+        "target": "תורה",
+        "skip": 2,
+        "count": 6
+      },
+      {
+        "target": "תורה",
+        "skip": 7,
+        "count": 3
+      },
+      {
+        "target": "בראשית",
+        "skip": -7,
+        "count": 0
+      },
+      {
+        "target": "בראשית",
+        "skip": -2,
+        "count": 0
+      },
+      {
+        "target": "בראשית",
+        "skip": -1,
+        "count": 0
+      },
+      {
+        "target": "בראשית",
+        "skip": 1,
+        "count": 1
+      },
+      {
+        "target": "בראשית",
+        "skip": 2,
+        "count": 0
+      },
+      {
+        "target": "בראשית",
+        "skip": 7,
+        "count": 0
+      },
+      {
+        "target": "זזז",
+        "skip": -7,
+        "count": 0
+      },
+      {
+        "target": "זזז",
+        "skip": -2,
+        "count": 0
+      },
+      {
+        "target": "זזז",
+        "skip": -1,
+        "count": 0
+      },
+      {
+        "target": "זזז",
+        "skip": 1,
+        "count": 0
+      },
+      {
+        "target": "זזז",
+        "skip": 2,
+        "count": 0
+      },
+      {
+        "target": "זזז",
+        "skip": 7,
+        "count": 0
+      }
+    ],
+    "method": "actual relational workshop vs legacy ATC.search, counts and ordered coordinates"
+  },
+  "limitations": [
+    "Not native Node or browser execution",
+    "Legacy comparator shares engine letter stream",
+    "Digest field used placeholder; source digest verification remains outstanding"
+  ]
+}
