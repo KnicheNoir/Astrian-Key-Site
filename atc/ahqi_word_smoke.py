@@ -35,6 +35,15 @@ with sync_playwright() as engine:
         L('#ahqiChoices button').nth(6).click()
         print(out.inner_text())
         assert 'positions 6' in out.inner_text()
+        p.wait_for_function("ahqiProgress.textContent.includes('8 of 8')")
+        assert len(p.workers)==2
+        assert L('#aesHandle i[data-result=match]').count()==1
+        p.evaluate("""()=>{for(const i of [3,5,3,5,0]){
+          ahqiWord.selectedIndex=i;ahqiWord.dispatchEvent(new Event('change'))
+        }}""")
+        p.wait_for_function("ahqiProgress.textContent.includes('8 of 8')")
+        assert 'word 1 ·' in out.inner_text() and 'No other' in out.inner_text()
+        assert L('#aesHandle i[data-result=match]').count()==0
         p.keyboard.press('Escape')
         p.evaluate("document.getElementById('chapter').dispatchEvent(new Event('change'))")
         p.wait_for_function("document.querySelector('#ahqiFinding').textContent.includes('Load a passage')")
