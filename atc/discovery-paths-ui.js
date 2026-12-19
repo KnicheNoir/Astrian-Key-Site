@@ -25,7 +25,7 @@ async function launch(p){
   }
   const focus=$(p.focus);if(!focus)throw Error("Investigation instrument unavailable.");
   if(p.run)$(p.run).click();
-  focus.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  const scrollOptions={block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"};if(globalThis.ATCRevealInstrument)ATCRevealInstrument(focus,scrollOptions);else focus.scrollIntoView(scrollOptions);
   status.textContent=p.title+" opened. Change the parameters, inspect the evidence, or compare a new question.";
  }catch(e){status.textContent=e.message}
  finally{busy=false;launchButtons.forEach(([b])=>b.disabled=false)}
