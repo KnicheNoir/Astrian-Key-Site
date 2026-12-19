@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ATC local browser smoke test</title>
+<style>body{font:16px system-ui;background:#101c25;color:#eee;margin:20px}button{font:inherit;padding:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere}iframe{display:block;border:1px solid #789;max-width:100%;height:700px}small{color:#aac}</style>
+<h1>ATC local browser smoke test</h1><p>Run only on a fresh loopback test origin (port 8766). This test uses synthetic interactions and local test preferences. It does not publish or transmit results. It refuses to run if this origin already has stored data. Use a private browser tab or a separate test origin.</p>
+<button id="run">Run browser smoke test</button><button id="save" disabled>Download receipt</button><pre id="report"></pre><div id="surface"></div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),checks=[];let receipt=null;
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+async function until(fn,ms=12000){const deadline=Date.now()+ms;while(Date.now()<deadline){try{if(fn())return true}catch(e){}await pause(100)}return false}
+function record(name,ok,detail=""){checks.push({name,status:ok?"PASS":"FAIL",detail});$("report").textContent=checks.map(c=>c.status+" · "+c.name+(c.detail?" · "+c.detail:"")).join("\n")}
+function assert(name,ok,detail=""){record(name,!!ok,detail);if(!ok)throw Error(name)}
+$("run").onclick=async()=>{
+ $("run").disabled=true;
+ try{
+ if(!["127.0.0.1","localhost","[::1]"].includes(location.hostname)||location.port!=="8766")throw Error("Use a separate local server on port 8766.");
+ if(localStorage.length)throw Error("This origin contains stored data. Use a fresh private browser session. Nothing was removed.");
+ const frame=document.createElement("iframe");frame.width="390";frame.title="ATC test environment";frame.src="index.html";$("surface").append(frame);
+ if(!await until(()=>frame.contentDocument?.getElementById("aesHandle")))throw Error("ATC did not initialize");
+ const doc=frame.contentDocument,win=frame.contentWindow,id=k=>doc.getElementById(k),visible=k=>{const e=id(k);return !!e&&e.getClientRects().length>0&&win.getComputedStyle(e).visibility!=="hidden"};
+ const click=k=>{const e=id(k);if(!e||e.disabled)throw Error("Unavailable: "+k);e.click()};
+ assert("Default Genesis passage loads",await until(()=>id("reader").textContent.includes("Gen.1.1")&&id("reader").textContent.includes("2701")));
+ assert("Guided welcome visible",visible("welcomeGuide")&&!visible("territory"));
+ doc.querySelector('[data-guide="read"]').click();
+ assert("Reading instrument revealed",visible("territory")&&!visible("subject"));
+ assert("Introductory English reading visible",id("reader").textContent.includes("In the beginning God created the heavens and the earth."));
+ const word=id("reader").querySelector(".wordInspect");assert("Word inspection control available",!!word);word.click();assert("Nested word inspector revealed",visible("wordInspector"));
+ click("aesHandle");assert("Compass opens",visible("aesPanel"));
+ click("aesHelpOpen");assert("Help overlay opens",id("aesHelpDialog").open);
+ click("aesHelpClose");assert("Help closes without changing territory",!id("aesHelpDialog").open&&visible("territory"));
+ doc.querySelector('[data-perspective="orbit"]').click();assert("Orbit view renders",!!id("aesOrbit"));
+ click("aesFavorView");assert("Favor view is selected",id("aesFavorView").getAttribute("aria-pressed")==="true");
+ doc.querySelector('[data-perspective="explorer"]').click();assert("Explorer view renders",!!id("aesExplorer"));
+ click("aesClose");assert("Compass retracts",!visible("aesPanel"));
+ assert("Word inspector still available",visible("wordInspector"));
+ record("Dictionary response",await until(()=>!id("reader").textContent.includes("gloss loading"),15000), "External lexicon may be unavailable; inspect word-level gloss status separately.");
+ record("Dictionary source availability",!id("reader").textContent.includes("dictionary unavailable")&&!id("reader").textContent.includes("gloss unavailable"),"Requires external pinned lexicon.");
+ }catch(e){record("Run stopped",false,e.message)}
+ finally{receipt={schema:"aes.atc.browser-smoke/1",date:new Date().toISOString(),userAgent:navigator.userAgent,viewport:{width:innerWidth,height:innerHeight},checks:checks.slice(),note:"Local browser smoke test, synthetic clicks, not a physical gesture test."};$("save").disabled=false}
+};
+$("save").onclick=()=>{if(!receipt)return;const a=document.createElement("a"),url=URL.createObjectURL(new Blob([JSON.stringify(receipt,null,2)],{type:"application/json"}));a.href=url;a.download="ATC-browser-smoke-receipt.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+</script></html>
