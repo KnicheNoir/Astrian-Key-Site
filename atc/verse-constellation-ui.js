@@ -2,7 +2,7 @@
 "use strict";
 const V=ATCVerseConstellation,select=$("verseConstellationSelect"),out=$("verseConstellationContent"),status=$("verseConstellationStatus");
 let focusId=null,current=null;
-function scroll(id){$(id).scrollIntoView({block:"start",behavior:"auto"})}
+function scroll(id){if(globalThis.ATCRevealInstrument)ATCRevealInstrument(id,{block:"start",behavior:"auto"});else $(id).scrollIntoView({block:"start",behavior:"auto"})}
 function button(label,action){const b=el("button",label);b.type="button";b.onclick=action;return b}
 function panel(title,description){const p=el("article");p.className="verseLens";p.append(el("h3",title));if(description)p.append(el("p",description));return p}
 function jump(p,id){p.append(button("Open instrument",()=>scroll(id)))}
