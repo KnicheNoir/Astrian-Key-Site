@@ -41,6 +41,8 @@ with sync_playwright() as engine:
         assert 'Matching annotations' in panel.inner_text()
         panel.locator('summary').click()
         assert 'Source spelling different' in panel.inner_text()
+        links=L('#ahqiElsewhere')
+        assert '0 matches' in links.inner_text()
         assert len(p.workers)==2
         assert L('#aesHandle i[data-result=match]').count()==1
         p.evaluate("""()=>{for(const i of [3,5,3,5,0]){
@@ -73,7 +75,21 @@ with sync_playwright() as engine:
             if change=='verdict':candidate['sameMorphology']='supported within verse'
             panel.locator('input').set_input_files(dict(name='check.json',mimeType='application/json',buffer=json.dumps(candidate,sort_keys=True).encode()))
             panel.get_by_text('Verified against' if change=='none' else 'Rejected.').wait_for()
-        print(out.inner_text())
+        links.locator('summary').click()
+        assert '2 matches' in links.inner_text()
+        assert links.inner_text().count('Lexical IDs same')==2
+        assert '5165' in links.inner_text() and '4335' in links.inner_text()
+        links.get_by_text('Gen.1.11 · word 8').click()
+        p.wait_for_function("ahqiProgress.textContent.includes('8 of 8')")
+        assert 'No other' in out.inner_text() and '5165' in out.inner_text()
+        assert panel.is_hidden()
+        links.locator('summary').click()
+        assert '5 matches' in links.inner_text()
+        assert links.inner_text().count('Lexical IDs different')==2
+        links.get_by_text('Gen.1.29 · word 9').click()
+        p.wait_for_function("ahqiProgress.textContent.includes('8 of 8')")
+        assert 'Gen.1.29 · word 9' in out.inner_text()
+        assert '2 with differing annotations' in panel.inner_text()
         p.keyboard.press('Escape')
         p.evaluate("document.getElementById('chapter').dispatchEvent(new Event('change'))")
         p.wait_for_function("document.querySelector('#ahqiFinding').textContent.includes('Load a passage')")
