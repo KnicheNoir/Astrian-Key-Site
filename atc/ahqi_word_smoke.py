@@ -1,0 +1,42 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import os
+root=Path(__file__).resolve().parent
+with sync_playwright() as engine:
+    browser=engine.chromium.launch(executable_path=os.getenv('AES_CHROMIUM'),args=['--no-sandbox'])
+    for width in [320,1366]:
+        p=browser.new_page(viewport=dict(width=width,height=720))
+        errors=[]
+        p.on('pageerror',lambda e:errors.append(e))
+        p.set_default_timeout(3000)
+        p.route('**/data/Gen.json',lambda route:route.fulfill(path=os.getenv('AES_GENESIS',str(root/'data/Gen.json')),content_type='application/json'))
+        p.route("http://atc.test/*",lambda r:r.fulfill(path=str(root/r.request.url.split("/")[-1])))
+        p.goto("http://atc.test/index.html")
+        p.wait_for_function("!document.getElementById('load').disabled")
+        L=p.locator
+        p.evaluate("""()=>{document.getElementById('book').value='Gen';document.getElementById('scope').value='chapter';document.getElementById('load').click()}""")
+        p.wait_for_function("document.querySelectorAll('#reader .wordInspect').length>7")
+        word=L('#reader .wordInspect').nth(1)
+        L("#aesHandle").press("Enter")
+        L("#aesFan").get_by_text("Explore").click()
+        L("#aesFan").get_by_text("Read").click()
+        word.click()
+        L('#aesHandle').press('Enter')
+        L('#ahqiStudy summary').click()
+        out=L('#ahqiFinding')
+        for j,expected in enumerate(['7–9','ברא','H1254','HVqp3ms','203','28 letters','No other','3 ·']):
+            L('#ahqiChoices button').nth(j).click()
+            result=out.inner_text()
+            print(width,j,result)
+            assert expected in result and '2701' in result and 'word 2 ' in result
+            assert L('#aesHandle i').nth(j).get_attribute('data-active') is not None
+        L('#ahqiVerse').select_option('Gen.1.3')
+        L('#ahqiWord').select_option('3')
+        L('#ahqiChoices button').nth(6).click()
+        print(out.inner_text())
+        assert 'positions 6' in out.inner_text()
+        p.keyboard.press('Escape')
+        p.evaluate("document.getElementById('chapter').dispatchEvent(new Event('change'))")
+        p.wait_for_function("document.querySelector('#ahqiFinding').textContent.includes('Load a passage')")
+        assert not errors,errors
+        print('PASS')
