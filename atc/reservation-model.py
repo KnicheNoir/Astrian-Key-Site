@@ -13,11 +13,20 @@ class Reservations:
             expires INTEGER NOT NULL)""")
 
     def request(self, identity, interest, consent_version, now, ttl=86400):
-        if not identity.startswith("synthetic:") or not consent_version or ttl <= 0:
+        if not identity.startswith("synthetic:") or not consent_version or ttl <= 0 or interest not in ("atc","arg","both"):
             raise ValueError("Synthetic identity, consent and positive TTL required")
         with self.db:
             self.db.execute("INSERT OR IGNORE INTO reservations VALUES(?,?,'pending',?,?,?)",
                             (identity,interest,consent_version,now,now+ttl))
+            self.db.execute("UPDATE reservations SET interest=?,state='pending',consent_version=?,created=?,expires=? WHERE identity=? AND state IN ('cancelled','expired')",(interest,consent_version,now,now+ttl,identity))
+        return self.state(identity)
+
+    def amend(self, identity, interest):
+        # Synthetic verified-contact operation; authorization belongs to future service.
+        if interest not in ("atc","arg","both"):
+            raise ValueError("Invalid interest")
+        with self.db:
+            self.db.execute("UPDATE reservations SET interest=? WHERE identity=? AND state='confirmed'",(interest,identity))
         return self.state(identity)
 
     def state(self, identity):
@@ -60,6 +69,13 @@ def selftest():
     assert r.counts()=={"people":2,"atc_interest":1,"arg_interest":1,"both":0}
     assert r.request("synthetic:3","both","v1",0,1)=="pending"
     assert r.confirm("synthetic:3",1)=="expired"
-    print("PASS: synthetic lifecycle and aggregate accounting")
+    assert r.amend("synthetic:0","both")=="confirmed"
+    assert r.counts()=={"people":2,"atc_interest":1,"arg_interest":2,"both":1}
+    assert r.request("synthetic:2","arg","v2",5)=="pending"
+    assert r.confirm("synthetic:2",6)=="confirmed"
+    assert r.counts()=={"people":3,"atc_interest":1,"arg_interest":3,"both":1}
+    assert r.request("synthetic:3","atc","v2",7)=="pending"
+    assert r.counts()["people"]==3
+    print("PASS: synthetic lifecycle, amendment, re-enrollment and aggregate accounting")
 
 if __name__=="__main__": selftest()
