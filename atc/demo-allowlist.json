@@ -1,11 +1,11 @@
 {
   "schema": "aes.atc.demo-allowlist/1",
-  "sourceCommit": "7c8dc4d28c6d79f6b0fcc3424588d69fb89bd8b5",
+  "sourceCommit": "a08d1d8527567c7a1dac17b6645af306a75d37e0",
   "files": [
     {
       "path": "atc/index.html",
-      "sha": "a0def0df38ed3696575acac15865b5407e22bc03",
-      "size": 92692
+      "sha": "b46c296a5710acf346ab0289bf277c68c92e991b",
+      "size": 93544
     },
     {
       "path": "atc/founding-preview.html",
@@ -59,8 +59,8 @@
     },
     {
       "path": "atc/app.js",
-      "sha": "86694577bde7b701732aeedb1d8e0f22c921231b",
-      "size": 16773
+      "sha": "aa8c73d9338d4cac6dfe78a33c4c0fad5e69d52c",
+      "size": 16948
     },
     {
       "path": "atc/translation-overlay-ui.js",
@@ -104,8 +104,8 @@
     },
     {
       "path": "atc/discovery-paths-ui.js",
-      "sha": "7465be2912dd2bf3c42c07d64db91a1f10c37e78",
-      "size": 3031
+      "sha": "7edbb8895c2af33197030b49b115a602a3107849",
+      "size": 3145
     },
     {
       "path": "atc/research-journal.js",
@@ -114,8 +114,8 @@
     },
     {
       "path": "atc/research-journal-ui.js",
-      "sha": "d7ae26a3fb962f4a38a12f02f3a4a66f946e5618",
-      "size": 6848
+      "sha": "f0073a480865926c4131000e4d31f028861a08c3",
+      "size": 6936
     },
     {
       "path": "atc/verse-inheritance.js",
@@ -134,8 +134,8 @@
     },
     {
       "path": "atc/verse-constellation-ui.js",
-      "sha": "7ba481bb58bbf15618e205d5a5a76370bd8e44b3",
-      "size": 6562
+      "sha": "cee803cbcae92a39b4f1d19cfbc20dc79d13a4a5",
+      "size": 6657
     },
     {
       "path": "atc/observatory-report.js",
