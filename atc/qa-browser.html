@@ -33,8 +33,12 @@ $("run").onclick=async()=>{
  doc.querySelector('[data-perspective="explorer"]').click();assert("Explorer view renders",!!id("aesExplorer"));
  click("aesClose");assert("Compass retracts",!visible("aesPanel"));
  assert("Word inspector still available",visible("wordInspector"));
- record("Dictionary response",await until(()=>!id("reader").textContent.includes("gloss loading"),15000), "External lexicon may be unavailable; inspect word-level gloss status separately.");
- record("Dictionary source availability",!id("reader").textContent.includes("dictionary unavailable")&&!id("reader").textContent.includes("gloss unavailable"),"Requires external pinned lexicon.");
+ assert("Dictionary response",await until(()=>!id("reader").textContent.includes("gloss loading"),15000),"Bundled local dictionary");
+ const dict=await win.ATCLexicon.lookup("H216");
+ assert("Complete bundled dictionary verified",dict.provenance.entryCount===8674&&dict.provenance.blob==="6ea1abdaf8c095a634097014dea43428ea5f358f"&&dict.provenance.loadedFrom==="data/HebrewStrong.xml");
+ assert("English lookup",dict.entry.id==="H216"&&dict.entry.usage.includes("light"));
+ assert("Word glosses available",!id("reader").textContent.includes("dictionary unavailable")&&!id("reader").textContent.includes("gloss unavailable"));
+ assert("No external dictionary fetch",!win.performance.getEntriesByType("resource").some(e=>e.name.includes("raw.githubusercontent.com")&&e.name.includes("HebrewStrong.xml")));
  }catch(e){record("Run stopped",false,e.message)}
  finally{receipt={schema:"aes.atc.browser-smoke/1",date:new Date().toISOString(),userAgent:navigator.userAgent,viewport:{width:innerWidth,height:innerHeight},checks:checks.slice(),note:"Local browser smoke test, synthetic clicks, not a physical gesture test."};$("save").disabled=false}
 };
