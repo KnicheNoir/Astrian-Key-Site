@@ -1,11 +1,11 @@
 {
   "schema": "aes.atc.demo-allowlist/1",
-  "sourceCommit": "a08d1d8527567c7a1dac17b6645af306a75d37e0",
+  "sourceCommit": "a47f13925c7c85391c5248ef9fc8a6c615abd1b3",
   "files": [
     {
       "path": "atc/index.html",
-      "sha": "b46c296a5710acf346ab0289bf277c68c92e991b",
-      "size": 93544
+      "sha": "7ec5854a7aa3d4591dded01205200f50dcf630f1",
+      "size": 93562
     },
     {
       "path": "atc/founding-preview.html",
@@ -59,8 +59,8 @@
     },
     {
       "path": "atc/app.js",
-      "sha": "aa8c73d9338d4cac6dfe78a33c4c0fad5e69d52c",
-      "size": 16948
+      "sha": "ac6482e9cbb1117ce95d5ac61486af0d4f9afa69",
+      "size": 17569
     },
     {
       "path": "atc/translation-overlay-ui.js",
@@ -134,8 +134,8 @@
     },
     {
       "path": "atc/verse-constellation-ui.js",
-      "sha": "cee803cbcae92a39b4f1d19cfbc20dc79d13a4a5",
-      "size": 6657
+      "sha": "22d1bc7e891f425bcc20ae606517c00aa980937d",
+      "size": 7086
     },
     {
       "path": "atc/observatory-report.js",
