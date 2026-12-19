@@ -113,5 +113,52 @@ with sync_playwright() as engine:
             links.locator('select').select_option('Gen')
             links.get_by_text('Gen.1.29 · word 9').click()
             p.wait_for_function("ahqiFinding.textContent.includes('Gen.1.29 · word 9')")
+            # Independent reference over source word tokens, excluding only the active verse.
+            import re
+            expected={}
+            verses=set()
+            for path in sorted((root/'data').glob('*.json')):
+                if not re.fullmatch(r'[A-Za-z0-9]+',path.stem):
+                    continue
+                data=json.loads(path.read_text(encoding='utf8'))
+                if not isinstance(data,dict) or 'rows' not in data:
+                    continue
+                hits=[]
+                for ref,words in data['rows']:
+                    assert ref.startswith(path.stem+'.') and ref not in verses
+                    verses.add(ref)
+                    for ordinal,item in enumerate(words,1):
+                        if ref!='Gen.1.29' and re.sub('[^א-ת]','',item[0])=='זרע':
+                            hits.append(f'{ref} · word {ordinal} · {item[0]}')
+                expected[path.stem]=hits
+            assert len(expected)==39
+            total=sum(map(len,expected.values()))
+            print(width,len(verses),total,{k:len(v) for k,v in expected.items()})
+            p.evaluate("""()=>{book.value='Tanakh';scope.value='all';document.getElementById('load').click()}""")
+            p.wait_for_function("n=>!document.getElementById('load').disabled && rows.length===n",arg=len(verses),timeout=45000)
+            L('#ahqiVerse').select_option('Gen.1.29')
+            L('#ahqiWord').select_option('8')
+            links.get_by_text(f'{total} matches in other verses').click(timeout=30000)
+            picker=links.locator('select')
+            assert picker.locator('option').count()==40
+            for key,hits in expected.items():
+                picker.select_option(key)
+                assert picker.locator('option:checked').inner_text()==f'{key} · {len(hits)}'
+                more=links.get_by_text('Show more matches',exact=True)
+                while more.count():
+                    more.click()
+                assert links.locator('article button').all_text_contents()==hits,key
+                if not hits:
+                    assert 'No matches' in links.inner_text()
+            last=next(h for h in expected['1Sam'] if h.startswith('1Sam.2.31 · word 8 ·'))
+            picker.select_option(last.split('.')[0])
+            while links.get_by_text('Show more matches',exact=True).count():
+                links.get_by_text('Show more matches',exact=True).click()
+            links.get_by_text(last,exact=True).click()
+            p.wait_for_function("ref=>ahqiVerse.value===ref && ahqiProgress.textContent.includes('8 of 8')",arg=last.split()[0])
+            assert 'word 8 ·' in out.inner_text() and '3585' in out.inner_text()
+            L('#ahqiChoices button').nth(2).click()
+            assert 'H2220' in out.inner_text()
+            print(out.inner_text())
         assert not errors,errors
         print('PASS')
