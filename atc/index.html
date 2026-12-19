@@ -102,12 +102,14 @@
 #ahqiChoices [aria-pressed=true]{background:#b8e8e6;color:#081823}
 #ahqiStudy select{width:100%;min-height:44px}
 #ahqiFinding{display:block;border-inline-start:2px solid var(--skin);padding:8px;margin:8px 0;line-height:1.5}
+#aesHandle i[data-result=ready]{background:#8af5da}
+#aesHandle i[data-result=match]{background:#ffc663;box-shadow:0 0 10px #ffc663;animation:none}
 #aesHandle i[data-active]{background:#fff;box-shadow:0 0 0 2px #e7b86e,0 0 12px #fff;animation:none;opacity:1}
 </style><aside id="aesDock" aria-label="Astrian planchette"><div id="aesPanel" hidden><button id="aesClose" aria-label="Retract panel">Retract</button><small>ASTRIAN · ENVIRONMENT</small><div id="aesFan" role="group"><button data-dest="welcomeGuide">Discover</button><button data-dest="territory">Read</button><button data-dest="subject">Meaning</button><button data-dest="verseConstellation">Numbers</button><button data-dest="researchJournal">Journal</button><button data-dest="library">Sources</button><button data-dest="toolStudio">My tools</button></div><button id="aesFanBack" hidden>‹ All directions</button><details id="ahqiStudy"><summary>Inspect a word · 8 views</summary>
 <label>Verse on this page<select id="ahqiVerse"></select></label>
 <label>Word in verse<select id="ahqiWord" lang="he" dir="rtl"></select></label>
 <output id="ahqiFinding" aria-live="polite" dir="auto"></output>
-<div id="ahqiChoices" role="group" aria-label="Word investigations"></div>
+<p id="ahqiProgress" role="status"></p><div id="ahqiChoices" role="group" aria-label="Word investigations"></div>
 <button type="button" id="ahqiRead">Open reader</button></details><h3 id="aesContext">Discover</h3><p id="aesRoute"></p><p><small id="aesDisposition">Attentive</small> · <button type="button" id="aesHelpOpen">Help / what does this do?</button></p><div id="aesApprentice"><small>CARTOGRAPHER’S APPRENTICE</small><p id="aesApprenticePrompt">Choose a direction.</p><div id="aesQuickHops"></div><details><summary>Personalize suggestions</summary><p><small>Optional: remember recent tool-to-tool navigation on this device. No words, notes, file contents, or notifications are recorded. Suggestions never run experiments.</small></p><label><input type="checkbox" id="aesLearn"> Learn from my navigation</label><button type="button" id="aesForgetLearning">Clear learned routes</button><p id="aesLearnStatus" role="status"></p></details></div><p><button id="aesBack">Back along path</button> <button id="aesRelated">Related</button> <button id="aesIndex">All tools</button></p><label for="aesQuery">Find a tool</label><input id="aesQuery" placeholder="e.g. English, music, patterns"><div id="aesViewSwipe" aria-label="Swipe left or right to change compass view">‹ Swipe to change view ›</div><div id="aesPerspectives" role="group" aria-label="Presentation mode"><button type="button" data-perspective="list" aria-pressed="true">List</button><button type="button" data-perspective="orbit" aria-pressed="false">Orbit</button><button type="button" data-perspective="explorer" aria-pressed="false">Explorer</button></div><button id="aesFavorView" type="button" aria-pressed="false">👍🏿 Favor this view</button><div id="aesResults"></div><details id="aesKeyboard"><summary>Keyboard · English / Hebrew / mathematics</summary><p><small>Choose a research field. Keys edit that field without changing your device keyboard. Mathematical symbols are text; each instrument has its own accepted syntax.</small></p><label for="aesKeyTarget">Edit field</label><select id="aesKeyTarget"></select><label for="aesKeyLayout">Keyboard layout</label><select id="aesKeyLayout"><option>English</option><option>Hebrew</option><option>Math</option><option>Symbols</option></select><div id="aesKeyPreview" role="status"></div><label><input type="checkbox" id="aesSwipeMode"> Trace a path across keys</label><div id="aesKeys"></div><div id="aesPathControls" hidden><small>Exact key path · not a predicted word. Tap keys or slide across them. Review before inserting.</small><p id="aesPathPreview" dir="auto" aria-live="polite"></p><button id="aesPathInsert" type="button">Insert path</button><button id="aesPathExport" type="button">Export path evidence</button><button id="aesPathClear" type="button">Clear path</button></div><div id="aesKeyboardActions"><button id="aesKeyCycle">Next layout</button><button id="aesKeyShift">Shift</button><button id="aesKeySpace">Space</button><button id="aesKeyDelete">Backspace</button><button id="aesKeyLeft">Previous character</button><button id="aesKeyRight">Next character</button><button id="aesKeyDone">Done</button></div><p id="aesKeyStatus" role="status"></p></details><p><button id="aesBookmark">Save location</button> <button id="aesSaved">Saved locations</button></p><details id="aesWorkspaces"><summary>Saved investigations</summary><p><small>Save your passage, research settings and navigation path on this device. Imported files, journal entries and results are not included.</small></p><label for="aesWorkspaceName">Investigation name</label><input id="aesWorkspaceName" maxlength="80" placeholder="My investigation"><button id="aesWorkspaceSave">Save investigation</button><div id="aesWorkspaceList"></div></details><p><button id="aesCompact">Shrink / expand</button> <button id="aesFade">Fade / restore</button> <button id="aesResetPosition">Reset position</button></p><p id="aesNotice" role="status"></p></div><button id="aesHandle" title="AHQI · Astrian Holographic Query Ingestion" aria-label="AHQI Compass · Astrian controls: tap to open, hold for directions, drag to move, double tap to resize" aria-expanded="false" aria-controls="aesPanel"><span>AHQI</span><i aria-hidden="true" style="--angle:0deg;--phase:-0.0s"></i><i aria-hidden="true" style="--angle:45deg;--phase:-1.3s"></i><i aria-hidden="true" style="--angle:90deg;--phase:-2.6s"></i><i aria-hidden="true" style="--angle:135deg;--phase:-0.3s"></i><i aria-hidden="true" style="--angle:180deg;--phase:-1.6s"></i><i aria-hidden="true" style="--angle:225deg;--phase:-2.9s"></i><i aria-hidden="true" style="--angle:270deg;--phase:-0.6s"></i><i aria-hidden="true" style="--angle:315deg;--phase:-1.9s"></i></button></aside><dialog id="aesHelpDialog" aria-labelledby="aesHelpTitle"><h2 id="aesHelpTitle">Astrian Help</h2><p>Find an answer without leaving your investigation.</p><button type="button" id="aesHelpClose">Close help</button> <button type="button" id="aesHelpContext">Help with current tool</button><p><label for="aesHelpQuery">Search help</label><input id="aesHelpQuery" placeholder="e.g. save an investigation"></p><div id="aesHelpArticle"></div><h3>Help topics</h3><div id="aesHelpTopics"></div></dialog><script>
 (function(){
 "use strict";
@@ -193,7 +195,7 @@ function selectMode(m){mode=m;orbitPage=0;previewId=null;$("aesQuery").value="";
 const study=$("ahqiStudy"),versePick=$("ahqiVerse"),wordPick=$("ahqiWord"),
  finding=$("ahqiFinding"),choices=$("ahqiChoices"),nodes=[...h.querySelectorAll("i")];
 let selectedRow=null,selectedWord=0,activeView=0;
-const investigations=[
+function views(ATC,selectedWord){return [
  ["Location",w=>"Letters "+w.start+"–"+w.end+" in this verse"],
  ["Spelling",w=>w.sourceSpelling+" · consonants "+w.consonants],
  ["Lexicon",w=>w.lexicalIds.length?w.lexicalIds.map(id=>"H"+id).join(", ")+" · "+w.lemma:"No lexical ID recorded"],
@@ -208,7 +210,52 @@ const investigations=[
   const k=selectedWord+step;
   return (step<0?"Before":"After")+": "+(words[k]?(k+1)+" · "+words[k][0]:"verse boundary");
  }).join(" / ")]
-];
+];}
+const investigations=views(ATC,0),progress=$("ahqiProgress");
+let batch=null;
+const pool=[];
+function compute(task){
+ const {word,words,position,values,letters,i}=task;
+ const engine={gematria:c=>values[c],letters:t=>letters[t]};
+ return views(engine,position)[i][1](word,words);
+}
+function workerMain(){
+ self.onmessage=({data})=>self.postMessage({i:data.i,id:data.id,value:compute(data)});
+}
+let serial=0;
+function runBatch(row,position){
+ const word=ATCNavigation.describeWord(row,position,ATC),words=row[1];
+ const letters=Object.fromEntries(words.map(x=>[x[0],ATC.letters(x[0])]));
+ const full=words.map(x=>x[0]).join("");
+ letters[full]=ATC.letters(full);
+ const values=Object.fromEntries([...word.consonants].map(c=>[c,ATC.gematria(c)]));
+ const job=batch={row,position,word,id:++serial,results:Array(8).fill(null)};
+ const tasks=investigations.map((_,i)=>({id:job.id,i,word,words,position,letters,values}));
+ function fallback(){
+  pool.splice(0).forEach(worker=>worker.terminate());
+  if(batch!==job)return;
+  job.results=tasks.map(compute);
+  showFinding();
+ }
+ try{
+  if(!pool.length){
+   const url=URL.createObjectURL(new Blob([views.toString(),"\n",compute.toString(),"\n(",workerMain.toString(),")()"],{type:"text/javascript"}));
+   try{
+    for(let k=0;k<2;k++){
+     const worker=new Worker(url);
+     pool.push(worker);
+     worker.onmessage=({data})=>{
+      if(batch?.id!==data.id)return;
+      batch.results[data.i]=data.value;
+      showFinding();
+     };
+    }
+   }finally{URL.revokeObjectURL(url)}
+  }
+  pool.forEach(worker=>worker.onerror=e=>{e.preventDefault();fallback()});
+  tasks.forEach(task=>pool[task.i%2].postMessage(task));
+ }catch{fallback()}
+}
 function showFinding(){
  const ready=!!selectedRow&&study.open;
  nodes.forEach((node,i)=>node.toggleAttribute("data-active",ready&&i===activeView));
@@ -216,10 +263,20 @@ function showFinding(){
   button.disabled=!selectedRow;
   button.setAttribute("aria-pressed",String(ready&&activeView===i));
  });
- if(!ready){finding.textContent=study.open?"Load a passage in the reader to begin.":"";return}
- const w=ATCNavigation.describeWord(selectedRow,selectedWord,ATC);
- const [label,read]=investigations[activeView];
- finding.textContent=w.verse+" · word "+w.word+" · "+w.displaySpelling+" — "+label+" · "+read(w,selectedRow[1])+" · Verse gematria "+w.verseGematria;
+ if(!ready){
+  batch=null;progress.textContent="";
+  nodes.forEach(n=>delete n.dataset.result);
+  finding.textContent=study.open?"Load a passage in the reader to begin.":"";
+  return;
+ }
+ if(batch?.row!==selectedRow||batch.position!==selectedWord)runBatch(selectedRow,selectedWord);
+ const {word:w,results}=batch;
+ const repeated=results[6]?.startsWith("Same consonants");
+ nodes.forEach((node,i)=>node.dataset.result=results[i]===null?"pending":i===6&&repeated?"match":"ready");
+ const count=results.filter(v=>v!==null).length;
+ progress.textContent=count+" of 8 ready"+(repeated?" · "+results[6]:"");
+ const text=w.verse+" · word "+w.word+" · "+w.displaySpelling+" — "+investigations[activeView][0]+" · "+(results[activeView]??"Checking…")+" · Verse gematria "+w.verseGematria;
+ if(finding.textContent!==text)finding.textContent=text;
 }
 investigations.forEach(([label],i)=>{
  const button=document.createElement("button");
