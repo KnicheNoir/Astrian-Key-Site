@@ -1,0 +1,55 @@
+{
+  "schema": "aes.institute.capability-requirements/1",
+  "boardBlob": "9c2be96fcbe3c50447f9ac83619eb717cb12e069",
+  "requirements": {
+    "cf07-export": [
+      "repository-read",
+      "source-audit",
+      "native-tests"
+    ],
+    "ionos-contract": [
+      "ionos-read",
+      "service-inspection"
+    ],
+    "atc-browser": [
+      "repository-read",
+      "browser-tests"
+    ],
+    "legacy-index": [
+      "archive-read",
+      "source-audit"
+    ],
+    "prime-controls": [
+      "mathematical-analysis",
+      "experiment-design"
+    ],
+    "cascade-receipts": [
+      "artifact-read",
+      "source-audit"
+    ],
+    "fluency-replication": [
+      "archive-read",
+      "experiment-design"
+    ],
+    "public-activity": [
+      "repository-read",
+      "native-tests"
+    ],
+    "challenge-intake": [
+      "service-inspection",
+      "security-review"
+    ],
+    "research-autochangelog": [
+      "repository-read",
+      "native-tests"
+    ],
+    "legacy-reopen": [
+      "mathematical-analysis",
+      "archive-read"
+    ],
+    "throughput-trial": [
+      "experiment-design",
+      "mathematical-analysis"
+    ]
+  }
+}
