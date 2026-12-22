@@ -1,0 +1,21 @@
+{
+  "schema": "aes.institute.changelog/1",
+  "mode": "editorial-snapshot",
+  "entries": [
+    {
+      "id": "campus-registry-v01",
+      "lab": "throughput",
+      "date": "2026-12-21",
+      "title": "Institutional research gains persistent identities",
+      "change": "Established six patron amphitheaters and fifteen institutional laboratory identifiers.",
+      "reason": "Research should outlive individual conversations and remain discoverable across intellectual territories.",
+      "evidence": [
+        "https://github.com/KnicheNoir/Astrian-Key-Site/commit/adcea05f4a414d0dba24003e4c3eeda085713d98"
+      ],
+      "limits": "Registry only; autonomous discovery and persistent execution are not established.",
+      "next": "Connect existing CF-07 records and measure research continuity.",
+      "decision": "IMPLEMENTATION",
+      "previous": null
+    }
+  ]
+}
