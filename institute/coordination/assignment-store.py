@@ -58,7 +58,8 @@ class Coordinator:
         with self.tx():
             self.db.execute("INSERT INTO board_revisions VALUES(?,?,?,?)",(next_pin,self.pin,json.dumps(next_board,sort_keys=True),json.dumps(admission,sort_keys=True)))
             self.db.execute("UPDATE metadata SET pin=? WHERE pin=?",(next_pin,self.pin))
-            self.event(t["id"],"BOARD_MIGRATED",operator,next_pin)
+            admission_hash=hashlib.sha256(json.dumps(admission,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+            self.event(t["id"],"BOARD_MIGRATED",operator,next_pin+":"+admission_hash)
         self.pin=next_pin
         self.board=next_board
         self.tasks={t["id"]:t for t in new}
