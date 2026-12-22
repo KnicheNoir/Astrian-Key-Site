@@ -1,0 +1,256 @@
+{
+  "schema": "aes.institute.registry/1",
+  "publication": "editorial-development-snapshot",
+  "source": "Owner-directed December 2026 campus roadmap and Mentors.pdf intellectual-lineage handoff; mappings are proposed design associations, not endorsements.",
+  "patrons": [
+    {
+      "id": "farahany",
+      "name": "Nita Farahany",
+      "theme": "Cognitive liberty and informational sovereignty",
+      "description": "Privacy, human agency, and accountable computation.",
+      "color": "#70b8d6",
+      "reference": "https://scienceandsociety.duke.edu/profile/nita-farahany/"
+    },
+    {
+      "id": "ferrara",
+      "name": "Silvia Ferrara",
+      "theme": "Symbolic identity and the origins of writing",
+      "description": "Form, meaning, writing systems and continuity.",
+      "color": "#dbb477",
+      "reference": "https://www.unibo.it/sitoweb/s.ferrara/cv-en"
+    },
+    {
+      "id": "bianconi",
+      "name": "Ginestra Bianconi",
+      "theme": "Relational structure and emergent topology",
+      "description": "Higher-order relationships and constellation geometry.",
+      "color": "#b59de6",
+      "reference": "https://webspace.maths.qmul.ac.uk/g.bianconi/Research.html"
+    },
+    {
+      "id": "erdos",
+      "name": "Paul Erdős",
+      "theme": "Mathematical discovery and collaboration",
+      "description": "Combinatorics, number theory and open problems.",
+      "color": "#78c9a7",
+      "reference": "https://mathshistory.st-andrews.ac.uk/Biographies/Erdos/"
+    },
+    {
+      "id": "alexander",
+      "name": "Seema Alexander",
+      "theme": "Organizational transformation",
+      "description": "Adoption, practical applications and commercial sustainability.",
+      "color": "#e2a17c",
+      "reference": "https://seemaalexander.com/about"
+    },
+    {
+      "id": "amit",
+      "name": "Alon Amit",
+      "theme": "Skepticism and mathematical accountability",
+      "description": "Proof, counterexamples and independent scrutiny.",
+      "color": "#a6b6ce",
+      "reference": null
+    }
+  ],
+  "labs": [
+    {
+      "id": "unimatics",
+      "name": "Unimatics",
+      "patrons": [
+        "erdos",
+        "bianconi",
+        "amit"
+      ],
+      "question": "Recover the Codex Universalis and formalize Form-Space.",
+      "status": "recovery",
+      "visibility": "public-summary",
+      "activity": "not-connected"
+    },
+    {
+      "id": "uce",
+      "name": "Unimatic Compression Engine",
+      "patrons": [
+        "bianconi",
+        "erdos"
+      ],
+      "question": "Recover source and compare structural compression with established baselines.",
+      "status": "recovery",
+      "visibility": "public-summary",
+      "activity": "not-connected"
+    },
+    {
+      "id": "pqnlp",
+      "name": "PQNLP",
+      "patrons": [
+        "erdos",
+        "amit"
+      ],
+      "question": "Extend reachable factorization families without factor-derived promises.",
+      "status": "experimental",
+      "visibility": "public-summary",
+      "activity": "not-connected"
+    },
+    {
+      "id": "prime",
+      "name": "Prime Observatory",
+      "patrons": [
+        "erdos",
+        "amit"
+      ],
+      "question": "Control for prime-gap selection effects.",
+      "status": "experimental",
+      "visibility": "public-summary",
+      "activity": "not-connected"
+    },
+    {
+      "id": "cascade",
+      "name": "Cascade",
+      "patrons": [
+        "ferrara",
+        "bianconi"
+      ],
+      "question": "Investigate verse-level structure and preserve null findings.",
+      "status": "experimental",
+      "visibility": "public-summary",
+      "activity": "not-connected"
+    },
+    {
+      "id": "life",
+      "name": "LiFE",
+      "patrons": [
+        "ferrara",
+        "bianconi"
+      ],
+      "question": "Distinguish occurrence identity, form, essence and traversal.",
+      "status": "experimental",
+      "visibility": "public-summary",
+      "activity": "not-connected"
+    },
+    {
+      "id": "constellation",
+      "name": "Constellation",
+      "patrons": [
+        "bianconi",
+        "ferrara"
+      ],
+      "question": "Test higher-order representation and reconstructive storage.",
+      "status": "experimental",
+      "visibility": "public-summary",
+      "activity": "not-connected"
+    },
+    {
+      "id": "fluency",
+      "name": "Fluency",
+      "patrons": [
+        "ferrara",
+        "alexander",
+        "amit"
+      ],
+      "question": "Replicate acquisition-order effects under controlled conditions.",
+      "status": "experimental",
+      "visibility": "public-summary",
+      "activity": "not-connected"
+    },
+    {
+      "id": "nontent",
+      "name": "Nontent",
+      "patrons": [
+        "farahany",
+        "bianconi"
+      ],
+      "question": "Investigate reconstruction without unnecessary retention.",
+      "status": "experimental",
+      "visibility": "public-summary",
+      "activity": "not-connected"
+    },
+    {
+      "id": "liberty",
+      "name": "Cognitive Liberty",
+      "patrons": [
+        "farahany"
+      ],
+      "question": "Test user-controlled informational boundaries.",
+      "status": "design",
+      "visibility": "public-summary",
+      "activity": "not-connected"
+    },
+    {
+      "id": "hemisync",
+      "name": "Hemisync",
+      "patrons": [
+        "amit",
+        "bianconi"
+      ],
+      "question": "Extend independent verification and receipt reuse.",
+      "status": "engineering",
+      "visibility": "public-summary",
+      "activity": "not-connected"
+    },
+    {
+      "id": "throughput",
+      "name": "Intellectual Throughput",
+      "patrons": [
+        "amit",
+        "erdos",
+        "alexander"
+      ],
+      "question": "Measure effects of human initiation, session isolation and reuse.",
+      "status": "design",
+      "visibility": "public-summary",
+      "activity": "not-connected"
+    },
+    {
+      "id": "atc",
+      "name": "Astrian Textual Console",
+      "patrons": [
+        "ferrara",
+        "erdos",
+        "amit"
+      ],
+      "question": "Verify mobile and browser release of the corpus instruments.",
+      "status": "engineering",
+      "visibility": "public-summary",
+      "activity": "not-connected"
+    },
+    {
+      "id": "games",
+      "name": "Astrian Games",
+      "patrons": [
+        "ferrara",
+        "alexander"
+      ],
+      "question": "Recover research-generating game designs.",
+      "status": "recovery",
+      "visibility": "public-summary",
+      "activity": "not-connected"
+    },
+    {
+      "id": "commercial",
+      "name": "Commercial Innovation",
+      "patrons": [
+        "alexander",
+        "farahany"
+      ],
+      "question": "Integrate membership, privacy and customer participation.",
+      "status": "engineering",
+      "visibility": "public-summary",
+      "activity": "not-connected"
+    }
+  ],
+  "evidence": [
+    {
+      "lab": "atc",
+      "title": "Workshop composition: Genesis and Obadiah",
+      "status": "reported connected-JS execution",
+      "summary": "158 assertions; fixed-skip comparison shares the existing letter stream.",
+      "source": "https://github.com/KnicheNoir/Astrian-Key-Site/blob/atc/instrument-workshop-v01/atc/audit/instrument-workshop-genesis-v01.json"
+    },
+    {
+      "lab": "commercial",
+      "title": "Membership ledger",
+      "status": "reported component tests",
+      "summary": "15 synthetic connected-JS checks; not a live customer service.",
+      "source": "https://github.com/KnicheNoir/Astrian-Key-Site/blob/atc/commercial-preview-v01/atc/MEMBERSHIP-LEDGER.md"
+    }
+  ]
+}
