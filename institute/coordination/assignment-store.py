@@ -15,11 +15,16 @@ class Coordinator:
         self.db.executescript("""
         CREATE TABLE IF NOT EXISTS metadata(pin TEXT PRIMARY KEY);
         CREATE TABLE IF NOT EXISTS claims(task TEXT PRIMARY KEY, agent TEXT NOT NULL, token TEXT NOT NULL, expires INTEGER NOT NULL, state TEXT NOT NULL, artifact TEXT, reviewer TEXT);
+        CREATE TABLE IF NOT EXISTS artifacts(digest TEXT PRIMARY KEY, content BLOB NOT NULL);
         CREATE TABLE IF NOT EXISTS events(seq INTEGER PRIMARY KEY, task TEXT NOT NULL, action TEXT NOT NULL, actor TEXT NOT NULL, at INTEGER NOT NULL, detail TEXT NOT NULL);
         """)
-        with self.tx():
-            self.db.execute("INSERT INTO metadata SELECT ? WHERE NOT EXISTS(SELECT 1 FROM metadata)",(self.pin,))
-            if self.db.execute("SELECT pin FROM metadata").fetchall()!=[(self.pin,)]: raise Conflict("board revision mismatch")
+        try:
+            with self.tx():
+                self.db.execute("INSERT INTO metadata SELECT ? WHERE NOT EXISTS(SELECT 1 FROM metadata)",(self.pin,))
+                if self.db.execute("SELECT pin FROM metadata").fetchall()!=[(self.pin,)]: raise Conflict("board revision mismatch")
+        except BaseException:
+            self.db.close()
+            raise
     @contextmanager
     def tx(self):
         self.db.execute("BEGIN IMMEDIATE")
@@ -52,6 +57,8 @@ class Coordinator:
         with self.tx():
             r=self.row(task)
             if not r or r[:2]!=(agent,token) or r[3]!="CLAIMED" or r[2]<=int(self.clock()): raise Conflict("invalid or expired claim")
+            self.db.execute("INSERT OR IGNORE INTO artifacts VALUES(?,?)",(digest,artifact))
+            if self.artifact_bytes(digest)!=artifact: raise Conflict("artifact collision or corruption")
             self.db.execute("UPDATE claims SET state='SUBMITTED',artifact=? WHERE task=?",(digest,task))
             self.event(task,"SUBMITTED",agent,digest)
         return digest
@@ -63,11 +70,16 @@ class Coordinator:
         with self.tx():
             r=self.row(task)
             if not r or r[3]!="SUBMITTED" or r[0]==reviewer or r[4]!=digest: raise Conflict("review mismatch")
+            if self.artifact_bytes(digest)!=artifact: raise Conflict("artifact mismatch")
             state="ACCEPTED" if accept else "REJECTED"
             self.db.execute("UPDATE claims SET state=?,reviewer=? WHERE task=?",(state,reviewer,task))
             self.event(task,state,reviewer,reason)
         return state
+    def artifact_bytes(self,digest):
+        row=self.db.execute("SELECT content FROM artifacts WHERE digest=?",(digest,)).fetchone()
+        if not row or hashlib.sha256(row[0]).hexdigest()!=digest: raise Conflict("missing or corrupted artifact")
+        return row[0]
     def status(self):
-        return dict(self.db.execute("SELECT task,state FROM claims"))
+        return dict(self.db.execute("SELECT task,CASE WHEN state='CLAIMED' AND expires<=? THEN 'EXPIRED' ELSE state END FROM claims",(int(self.clock()),)))
     def close(self):
         self.db.close()
