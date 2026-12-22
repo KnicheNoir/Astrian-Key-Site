@@ -1,0 +1,222 @@
+{
+  "schema": "aes.institute.workboard/1",
+  "mode": "planning-snapshot",
+  "tasks": [
+    {
+      "id": "cf07-export",
+      "lab": "hemisync",
+      "title": "Recover authoritative CF-07 record projection",
+      "dependsOn": [],
+      "outputs": [
+        "core-cf07-export"
+      ],
+      "objective": "Inspect native ledger and artifact contracts; implement reviewed public export without private fields.",
+      "acceptance": "Pinned source, actual receipt fixture, rejection tests for missing or altered artifacts.",
+      "status": "PROPOSED",
+      "authority": "read-only-or-isolated-branch",
+      "budget": {
+        "paidCompute": false,
+        "productionWrites": false
+      }
+    },
+    {
+      "id": "ionos-contract",
+      "lab": "commercial",
+      "title": "Inspect IONOS operational service contracts",
+      "dependsOn": [],
+      "outputs": [
+        "ionos-service-contract"
+      ],
+      "objective": "Read existing workspace routes and establish complementary service boundaries; no production mutation.",
+      "acceptance": "Observed route contract, authentication limits, integration proposal.",
+      "status": "PROPOSED",
+      "authority": "read-only-or-isolated-branch",
+      "budget": {
+        "paidCompute": false,
+        "productionWrites": false
+      }
+    },
+    {
+      "id": "atc-browser",
+      "lab": "atc",
+      "title": "Verify ATC mobile and browser release",
+      "dependsOn": [],
+      "outputs": [
+        "atc-browser-report"
+      ],
+      "objective": "Recover browser runner failure and exercise actual release candidate.",
+      "acceptance": "Pinned commit, browser receipts, mobile viewport tests, defects.",
+      "status": "PROPOSED",
+      "authority": "read-only-or-isolated-branch",
+      "budget": {
+        "paidCompute": false,
+        "productionWrites": false
+      }
+    },
+    {
+      "id": "legacy-index",
+      "lab": "unimatics",
+      "title": "Recover unreviewed legacy mathematical sources",
+      "dependsOn": [],
+      "outputs": [
+        "legacy-math-index"
+      ],
+      "objective": "Inspect disposition register and identify unreviewed mechanisms without executing quarantined code.",
+      "acceptance": "Source paths, provenance, hypothesis and prior judgment separated.",
+      "status": "PROPOSED",
+      "authority": "read-only-or-isolated-branch",
+      "budget": {
+        "paidCompute": false,
+        "productionWrites": false
+      }
+    },
+    {
+      "id": "prime-controls",
+      "lab": "prime",
+      "title": "Preregister matched prime-gap controls",
+      "dependsOn": [],
+      "outputs": [
+        "prime-control-plan"
+      ],
+      "objective": "Specify endpoint-conditioned comparison with unrestricted interiors.",
+      "acceptance": "Frozen matching rules, null model, held-out seed and budget.",
+      "status": "PROPOSED",
+      "authority": "read-only-or-isolated-branch",
+      "budget": {
+        "paidCompute": false,
+        "productionWrites": false
+      }
+    },
+    {
+      "id": "cascade-receipts",
+      "lab": "cascade",
+      "title": "Reconcile existing verse observatory shards",
+      "dependsOn": [],
+      "outputs": [
+        "cascade-coverage-report"
+      ],
+      "objective": "Recover manifest, coverage and null findings before proposing a rerun.",
+      "acceptance": "Actual shard inventory, manifest status, corrected coverage.",
+      "status": "PROPOSED",
+      "authority": "read-only-or-isolated-branch",
+      "budget": {
+        "paidCompute": false,
+        "productionWrites": false
+      }
+    },
+    {
+      "id": "fluency-replication",
+      "lab": "fluency",
+      "title": "Recover acquisition-order experimental protocol",
+      "dependsOn": [],
+      "outputs": [
+        "fluency-protocol"
+      ],
+      "objective": "Identify source, baseline and held-out controls for replication.",
+      "acceptance": "Exact protocol, data provenance, limitations.",
+      "status": "PROPOSED",
+      "authority": "read-only-or-isolated-branch",
+      "budget": {
+        "paidCompute": false,
+        "productionWrites": false
+      }
+    },
+    {
+      "id": "public-activity",
+      "lab": "throughput",
+      "title": "Connect reviewed research records to campus",
+      "dependsOn": [
+        "cf07-export"
+      ],
+      "outputs": [
+        "campus-feed-adapter"
+      ],
+      "objective": "Consume authorized public projection; preserve unavailable and not-executed states.",
+      "acceptance": "Integration tests and actual reviewed fixture.",
+      "status": "PROPOSED",
+      "authority": "read-only-or-isolated-branch",
+      "budget": {
+        "paidCompute": false,
+        "productionWrites": false
+      }
+    },
+    {
+      "id": "challenge-intake",
+      "lab": "liberty",
+      "title": "Design bounded challenge intake on existing IONOS service",
+      "dependsOn": [
+        "ionos-contract",
+        "cf07-export"
+      ],
+      "outputs": [
+        "challenge-service-contract"
+      ],
+      "objective": "Define authorization, private submission, idempotency and CF-07 proposal mapping.",
+      "acceptance": "Threat model, rejection tests, no automatic publication.",
+      "status": "PROPOSED",
+      "authority": "read-only-or-isolated-branch",
+      "budget": {
+        "paidCompute": false,
+        "productionWrites": false
+      }
+    },
+    {
+      "id": "research-autochangelog",
+      "lab": "throughput",
+      "title": "Generate changelog from reviewed decision records",
+      "dependsOn": [
+        "cf07-export"
+      ],
+      "outputs": [
+        "decision-changelog-adapter"
+      ],
+      "objective": "Map actual disposition and explicit rationale to review-required draft.",
+      "acceptance": "Traceable generation and revision tests.",
+      "status": "PROPOSED",
+      "authority": "read-only-or-isolated-branch",
+      "budget": {
+        "paidCompute": false,
+        "productionWrites": false
+      }
+    },
+    {
+      "id": "legacy-reopen",
+      "lab": "pqnlp",
+      "title": "Select historical factoring hypotheses for reconsideration",
+      "dependsOn": [
+        "legacy-index"
+      ],
+      "outputs": [
+        "pqnlp-reopen-plan"
+      ],
+      "objective": "Compare historical assumptions with newer evidence; do not revive unsupported claims.",
+      "acceptance": "Source-linked falsifiable hypotheses, controls and stop conditions.",
+      "status": "PROPOSED",
+      "authority": "read-only-or-isolated-branch",
+      "budget": {
+        "paidCompute": false,
+        "productionWrites": false
+      }
+    },
+    {
+      "id": "throughput-trial",
+      "lab": "throughput",
+      "title": "Compare prompt-driven and independent research handoffs",
+      "dependsOn": [
+        "public-activity",
+        "research-autochangelog"
+      ],
+      "outputs": [
+        "throughput-trial-plan"
+      ],
+      "objective": "Use matched resource budgets and verified outputs to assess coordination overhead.",
+      "acceptance": "Preregistered metrics and independent verification plan.",
+      "status": "PROPOSED",
+      "authority": "read-only-or-isolated-branch",
+      "budget": {
+        "paidCompute": false,
+        "productionWrites": false
+      }
+    }
+  ]
+}
