@@ -1,0 +1,103 @@
+{
+  "schema": "aes.institute.help/1",
+  "entries": [
+    {
+      "id": "labs",
+      "category": "Explore",
+      "syntax": "/labs",
+      "purpose": "Discover institutional laboratories and their identifiers.",
+      "example": "/labs",
+      "result": "Fifteen laboratory names and IDs in the current snapshot.",
+      "recovery": "No arguments. If unavailable, check that the registry is loaded.",
+      "privacy": "Read-only public registry; no execution or account changes.",
+      "related": [
+        "frontier",
+        "changelog"
+      ],
+      "status": "DEVELOPMENT_ADAPTER_NOT_INSTALLED"
+    },
+    {
+      "id": "frontier",
+      "category": "Research",
+      "syntax": "/frontier",
+      "purpose": "Find research assignments whose declared dependencies are satisfied.",
+      "example": "/frontier",
+      "result": "Dependency-ready assignments, not active or reserved jobs.",
+      "recovery": "No arguments. A ready assignment still needs authoritative ownership before execution.",
+      "privacy": "Reads a planning snapshot; does not launch work or consume paid compute.",
+      "related": [
+        "assignments",
+        "assignment"
+      ],
+      "status": "DEVELOPMENT_ADAPTER_NOT_INSTALLED"
+    },
+    {
+      "id": "assignments",
+      "category": "Research",
+      "syntax": "/assignments",
+      "purpose": "Inspect all proposed research packets, including blocked work.",
+      "example": "/assignments",
+      "result": "Assignment identifiers, titles and dependency states.",
+      "recovery": "No arguments. Blocked tasks await their listed prerequisites.",
+      "privacy": "Read-only; no completion or ownership claims.",
+      "related": [
+        "frontier",
+        "assignment"
+      ],
+      "status": "DEVELOPMENT_ADAPTER_NOT_INSTALLED"
+    },
+    {
+      "id": "assignment",
+      "category": "Research",
+      "syntax": "/assignment ID",
+      "purpose": "Read the objective, prerequisites, expected output, acceptance and resource limits for one assignment.",
+      "example": "/assignment cf07-export",
+      "result": "A JSON packet marked UNCLAIMED_PLANNING_COPY.",
+      "recovery": "ID is required; use /assignments to find it. Unknown IDs do not create assignments.",
+      "privacy": "Exporting a packet does not claim it or authorize execution.",
+      "related": [
+        "assignments",
+        "frontier"
+      ],
+      "status": "DEVELOPMENT_ADAPTER_NOT_INSTALLED"
+    },
+    {
+      "id": "changelog",
+      "category": "Explore",
+      "syntax": "/changelog",
+      "purpose": "Inspect recent documented research changes and reasoning.",
+      "example": "/changelog",
+      "result": "Up to five editorial entries with reasons and limitations.",
+      "recovery": "No arguments. Empty or unavailable records are not evidence of inactivity.",
+      "privacy": "Public editorial snapshot, not a live execution feed.",
+      "related": [
+        "labs",
+        "frontier"
+      ],
+      "status": "DEVELOPMENT_ADAPTER_NOT_INSTALLED"
+    },
+    {
+      "id": "help",
+      "category": "Orientation",
+      "syntax": "/help [topic]",
+      "purpose": "Find guidance for a command, research workflow or privacy boundary.",
+      "example": "/help assignment",
+      "result": "Purpose, syntax, example, expected result, recovery and related topics.",
+      "recovery": "Omit topic for directory. Unknown topics suggest available topics.",
+      "privacy": "Local help rendering; no operations performed.",
+      "related": [
+        "labs",
+        "assignment"
+      ],
+      "status": "DEVELOPMENT_ADAPTER_NOT_INSTALLED"
+    }
+  ],
+  "topics": {
+    "orientation": "Start with /labs to explore research territories, /changelog to see documented changes, and /frontier to discover proposed work.",
+    "research": "Use /frontier, then /assignment ID. The packet is not a reservation. Obtain an authorized claim and independent review before reporting completion.",
+    "execution": "Existing Hemisync commands include /run, /status, /nodes, /resume, /reuse, /ledger and /export. Their installed syntax and arguments must be recovered from the running gateway. This extension does not replace them.",
+    "privacy": "Institute public snapshots contain selected research summaries. Temporary campus and challenge drafts are not submitted. Ordinary Telegram bot chats are not end-to-end encrypted. Never send credentials or private research to a public command.",
+    "troubleshooting": "For unknown assignment IDs, use /assignments. For unavailable snapshots, inspect the pinned registry and workboard. For legacy execution errors, use the installed gateway's original help; do not guess arguments.",
+    "examples": "/labs\n/frontier\n/assignment cf07-export\n/changelog\n/help privacy"
+  }
+}
