@@ -40,7 +40,13 @@ def recover(path, genesis):
             digest,prior,raw,admission=by_pin[head]
             board=json.loads(raw)
             if pin(board)!=digest: raise Conflict("corrupt revision")
-            chain.append((board,json.loads(admission) if admission else None))
+            a=json.loads(admission) if admission else None
+            if prior is not None:
+                if not isinstance(a,dict): raise Conflict("missing admission")
+                receipt=digest+":"+pin(a)
+                events=db.execute("SELECT detail FROM events WHERE task=? AND action='BOARD_MIGRATED'",(a.get("task"),)).fetchall()
+                if events!=[(receipt,)]: raise Conflict("admission integrity mismatch")
+            chain.append((board,a))
             head=prior
         chain.reverse()
         if len(visited)!=len(rows) or chain[0]!=(genesis,None): raise Conflict("unexpected revision root or fork")
