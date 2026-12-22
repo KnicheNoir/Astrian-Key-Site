@@ -7,6 +7,7 @@ import {pathToFileURL} from "node:url";
 import {createHash} from "node:crypto";
 import {projectCycle} from "./cf07-projection.mjs";
 import {checkChangelog} from "./check-cf07-changelog.mjs";
+import {checkReflection} from "./check-cf07-reflection.mjs";
 const root=resolve(process.argv[2]||".");
 const pins={
  "packages/hemisync/protocol.mjs":"1eff9e7160f4d71a73040816a188e82113e967a7",
@@ -39,5 +40,6 @@ for(const [id,value,expected] of [["normal","1","CONVERGED"],["fault","999","REJ
  artifacts.set(ref,"corrupted");assert.throws(()=>projectCycle(input));
  artifacts.delete(ref);assert.throws(()=>projectCycle(input));artifacts.set(ref,original);
  const changelogChecks=checkChangelog(input,expected);
- console.log(JSON.stringify({cycle:id,result:expected,head:input.expectedHead,checks:5+changelogChecks}));
+ const reflectionChecks=checkReflection(input,expected);
+ console.log(JSON.stringify({cycle:id,result:expected,head:input.expectedHead,checks:5+changelogChecks+reflectionChecks}));
 }
