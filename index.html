@@ -311,6 +311,7 @@
     @media(prefers-reduced-motion:reduce){body:before{transition:none}.topbar,.faculty-dock,.faculty-console{transition:none}}
 
   </style>
+<link rel="stylesheet" href="atmosphere.css">
 </head>
 <body>
   <div class="topbar">
@@ -328,6 +329,12 @@
   </div>
 
   <main id="top">
+    <section class="aes-atmosphere" id="debutAtmospheres" aria-label="Astrian debut atmosphere preview">
+      <nav aria-label="Choose atmosphere"><button type="button" data-aes-mode="arrival" aria-pressed="true">The Arrival</button><button type="button" data-aes-mode="workspace" aria-pressed="false">The Workspace</button><button type="button" data-aes-mode="institute" aria-pressed="false">The Institute</button></nav>
+      <div class="aes-stage"><p class="aes-kicker">The Arrival / Invitation</p><h2>Ancient knowledge. Unfamiliar technology.</h2><p class="aes-description">Choose a curiosity. Discover the instruments that can help you investigate it.</p><div class="aes-actions"><a href="#experience">Explore the Observatory</a><a href="#institute">Discover the Institute</a></div></div>
+      <button type="button" data-aes-compass aria-controls="aesDebutPanel" aria-expanded="false">Open Compass / Close Compass</button>
+      <div class="aes-panel" id="aesDebutPanel" hidden><p>Research · Discover · Create · Connect · Inherit</p><p>This is an atmospheric navigation preview. Research instruments retain their existing implementation and release gates.</p><div class="aes-actions-secondary"><a href="#experience">Observatory</a> <a href="#research">Research record</a> <a href="#institute">Institute</a></div></div>
+    </section>
     <header class="hero">
       <div class="wrap hero-grid">
         <div>
@@ -655,5 +662,6 @@
       });
     })();
   </script>
+<script src="atmosphere.js"></script><script>AESAtmosphere.mount(document.getElementById("debutAtmospheres"),document);</script>
 </body>
 </html>
