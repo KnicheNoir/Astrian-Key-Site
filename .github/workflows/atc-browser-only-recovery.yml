@@ -1,0 +1,37 @@
+name: ATC browser-only recovery
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record environment
+        run: |
+          cat /etc/os-release
+          python3 --version
+          git rev-parse HEAD
+      - name: Install pinned browser tooling
+        run: |
+          python3 -m venv /tmp/atc-browser-venv
+          /tmp/atc-browser-venv/bin/pip install playwright==1.52.0
+          /tmp/atc-browser-venv/bin/python -m playwright install --with-deps chromium
+      - name: Run outstanding browser regression
+        run: /tmp/atc-browser-venv/bin/python atc/browser-regression.py --report atc-browser-report.json
+      - name: Hash available report
+        if: always()
+        run: |
+          if test -f atc-browser-report.json; then
+            sha256sum atc-browser-report.json > atc-browser-report.sha256
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: atc-browser-recovery-report
+          path: |
+            atc-browser-report.json
+            atc-browser-report.sha256
+          if-no-files-found: warn
