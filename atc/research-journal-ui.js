@@ -37,8 +37,8 @@ function render(){
    message("Source territory reopened. No investigation was run.");if(globalThis.ATCRevealInstrument)ATCRevealInstrument("territory",{block:"start"});else $("territory").scrollIntoView({block:"start"});
   });card.append(b);}
   const remove=el("button","Remove from journal");remove.onclick=()=>act(async()=>{
-   if(!confirm("Remove this entry from the session journal? Save explicitly to update the device copy."))return;
-   journal=J.remove(journal,e.id);dirty=true;message("Removed from session. Device copy unchanged until Save.");
+   if(!confirm("Remove this entry from the session journal? Save explicitly to update the session checkpoint."))return;
+   journal=J.remove(journal,e.id);dirty=true;message("Removed from session. Session checkpoint unchanged until Save.");
   });card.append(remove);list.append(card);
  }
 }
@@ -54,30 +54,30 @@ $("journalAdd").onclick=()=>act(async()=>{
  const e=J.entry({id:crypto.randomUUID(),created:new Date().toISOString(),kind,title,note,territory:t,receipt});
  journal=J.merge(journal,{schema:"atc.research-journal/1",entries:[e]});dirty=true;
  $("journalTitle").value="";$("journalNote").value="";$("journalReceipt").value="";
- message("Added to the private session journal. Save on this device or export a backup to retain it.");
+ message("Added to the private session journal. Export a backup to retain it after this session.");
 });
 $("journalOpen").onclick=()=>act(async()=>{
- const raw=localStorage.getItem(KEY);
+ const raw=ATCPrivateStore.getItem(KEY);
  const saved=raw===null?J.empty():await checked(JSON.parse(raw));
  journal=J.merge(journal,saved);baseline=raw;dirty=raw!==JSON.stringify(journal)&&journal.entries.length>0;
- message(raw===null?"No stored device journal. Session entries retained.":"Device journal opened and merged. Attached receipt fingerprints checked; findings are not scientifically verified.");
+ message(raw===null?"No stored session checkpoint. Session entries retained.":"Session checkpoint opened and merged. Attached receipt fingerprints checked; findings are not scientifically verified.");
 });
 $("journalSave").onclick=()=>act(async()=>{
- const current=localStorage.getItem(KEY);
- if((baseline===undefined&&current!==null)||(baseline!==undefined&&current!==baseline))throw Error("A device copy exists or changed elsewhere. Open it before saving; conflicts are never overwritten.");
+ const current=ATCPrivateStore.getItem(KEY);
+ if((baseline===undefined&&current!==null)||(baseline!==undefined&&current!==baseline))throw Error("A session checkpoint exists or changed elsewhere. Open it before saving; conflicts are never overwritten.");
  const verified=await checked(journal),raw=JSON.stringify(verified);
- if(localStorage.getItem(KEY)!==current)throw Error("Device copy changed during validation. Open it again.");
- localStorage.setItem(KEY,raw);baseline=raw;dirty=false;
- message("Saved in this browser on this device. Not encrypted, synchronized, or published. Export a backup before clearing site data.");
+ if(ATCPrivateStore.getItem(KEY)!==current)throw Error("Session checkpoint changed during validation. Open it again.");
+ ATCPrivateStore.setItem(KEY,raw);baseline=raw;dirty=false;
+ message("Checkpoint created in page memory. Export a backup to retain it after closing this page.");
 });
 $("journalForget").onclick=()=>act(async()=>{
- if(!confirm("Delete the stored ATC journal from this browser? Session entries remain until the page closes or you remove them."))return;
- localStorage.removeItem(KEY);baseline=null;dirty=journal.entries.length>0;message("Device copy removed. Session journal retained.");
+ if(!confirm("Delete the in-memory journal checkpoint? Session entries remain until the page closes or you remove them."))return;
+ ATCPrivateStore.removeItem(KEY);baseline=null;dirty=journal.entries.length>0;message("Session checkpoint removed. Session journal retained.");
 });
 $("journalImport").onclick=()=>act(async()=>{
  const f=readFile("journalBackup",8000000),raw=await readUTF8(f),incoming=await checked(JSON.parse(raw));
  journal=J.merge(journal,incoming);dirty=true;$("journalBackup").value="";
- message("Backup merged into session. Duplicate IDs deduplicated; conflicts reject the entire merge. Save explicitly to persist.");
+ message("Backup merged into session. Duplicate IDs deduplicated; conflicts reject the entire merge. Export a backup to retain it after this session.");
 });
 $("journalExport").onclick=()=>act(async()=>{
  const value=await checked(journal),url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)+"\n"],{type:"application/json"}));

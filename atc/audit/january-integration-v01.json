@@ -1,0 +1,215 @@
+{
+  "schema": "atc.january-integration/1",
+  "base": "52fffc0a569e989cf14e8ba31018bcd816b271c0",
+  "prior": "6171943c1997e4480a5ce24d9c81a43cdb6f5383",
+  "isolation": "83ebd001dbb2d3402ec4b7fff335211dc5e3d9e6",
+  "checks": [
+    {
+      "name": "unique HTML IDs",
+      "pass": true,
+      "detail": 268
+    },
+    {
+      "name": "modified literal UI IDs resolve",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "modified and inline syntax",
+      "pass": true,
+      "detail": 3
+    },
+    {
+      "name": "modified reader has no direct persistent storage access",
+      "pass": true
+    },
+    {
+      "name": "store loads first",
+      "pass": true
+    },
+    {
+      "name": "empty aes.apprentice.routes.v1",
+      "pass": true
+    },
+    {
+      "name": "session retains aes.apprentice.routes.v1",
+      "pass": true
+    },
+    {
+      "name": "empty aes.planchette.locations.v1",
+      "pass": true
+    },
+    {
+      "name": "session retains aes.planchette.locations.v1",
+      "pass": true
+    },
+    {
+      "name": "empty aes.planchette.workspaces.v1",
+      "pass": true
+    },
+    {
+      "name": "session retains aes.planchette.workspaces.v1",
+      "pass": true
+    },
+    {
+      "name": "empty aes.apprentice.custom-tools.v1",
+      "pass": true
+    },
+    {
+      "name": "session retains aes.apprentice.custom-tools.v1",
+      "pass": true
+    },
+    {
+      "name": "empty aes.compass.favorite-views.v1",
+      "pass": true
+    },
+    {
+      "name": "session retains aes.compass.favorite-views.v1",
+      "pass": true
+    },
+    {
+      "name": "empty aes.atc.research-journal.v1",
+      "pass": true
+    },
+    {
+      "name": "session retains aes.atc.research-journal.v1",
+      "pass": true
+    },
+    {
+      "name": "empty atc.knowledge.demo",
+      "pass": true
+    },
+    {
+      "name": "session retains atc.knowledge.demo",
+      "pass": true
+    },
+    {
+      "name": "empty atc.workshop",
+      "pass": true
+    },
+    {
+      "name": "session retains atc.workshop",
+      "pass": true
+    },
+    {
+      "name": "end clears session",
+      "pass": true
+    },
+    {
+      "name": "persistent store never touched",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "unknown key rejected",
+      "pass": true
+    },
+    {
+      "name": "lexical regression",
+      "pass": true,
+      "detail": {
+        "before": 3,
+        "after": 11,
+        "total": 11
+      }
+    },
+    {
+      "name": "runtime scripts in packaging inventory",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "lexicalBaseline": [
+    {
+      "name": "valid lexical search enables export",
+      "pass": true
+    },
+    {
+      "name": "export contains searched identifier",
+      "pass": true
+    },
+    {
+      "name": "editing lexical ID invalidates old evidence",
+      "pass": false
+    },
+    {
+      "name": "stale export blocked at handler",
+      "pass": false
+    },
+    {
+      "name": "new search recovers valid evidence",
+      "pass": true
+    },
+    {
+      "name": "preset invalidates prior evidence",
+      "pass": false
+    },
+    {
+      "name": "old success cannot overwrite newer result",
+      "pass": false
+    },
+    {
+      "name": "old error cannot overwrite newer result",
+      "pass": false
+    },
+    {
+      "name": "editing ID invalidates pending dictionary response",
+      "pass": false
+    },
+    {
+      "name": "English result changes ID and invalidates prior evidence",
+      "pass": false
+    },
+    {
+      "name": "older English search cannot overwrite newer result",
+      "pass": false
+    }
+  ],
+  "lexicalCandidate": [
+    {
+      "name": "valid lexical search enables export",
+      "pass": true
+    },
+    {
+      "name": "export contains searched identifier",
+      "pass": true
+    },
+    {
+      "name": "editing lexical ID invalidates old evidence",
+      "pass": true
+    },
+    {
+      "name": "stale export blocked at handler",
+      "pass": true
+    },
+    {
+      "name": "new search recovers valid evidence",
+      "pass": true
+    },
+    {
+      "name": "preset invalidates prior evidence",
+      "pass": true
+    },
+    {
+      "name": "old success cannot overwrite newer result",
+      "pass": true
+    },
+    {
+      "name": "old error cannot overwrite newer result",
+      "pass": true
+    },
+    {
+      "name": "editing ID invalidates pending dictionary response",
+      "pass": true
+    },
+    {
+      "name": "English result changes ID and invalidates prior evidence",
+      "pass": true
+    },
+    {
+      "name": "older English search cannot overwrite newer result",
+      "pass": true
+    }
+  ],
+  "scope": "Connected JavaScript tests, simulated UI events, static linkage, isolated storage adapter. No browser or native filesystem execution."
+}
