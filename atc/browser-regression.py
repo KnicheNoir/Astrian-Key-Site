@@ -49,6 +49,8 @@ def run(browser, base, mobile=False):
             return value
     try:
         page.goto(base + "/index.html")
+        # The launch candidate defaults to guided mode; explicitly enter full workspace.
+        loc("guideAll").click()
         expect(loc("status")).to_have_text("Loaded 1 verses.")
         expect(loc("stats")).to_contain_text("28 letters")
         expect(loc("stats")).to_contain_text("gematria 2701")
@@ -130,10 +132,11 @@ def run(browser, base, mobile=False):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--chromium", help="Optional local Chromium executable")
+    parser.add_argument("--runtime-root", type=Path, default=ROOT, help="Extracted distribution atc directory; audit fixtures remain in source checkout")
     parser.add_argument("--report", type=Path, default=Path("atc-browser-report.json"))
     args = parser.parse_args()
     server = ThreadingHTTPServer(("127.0.0.1", 0),
-                                 partial(SimpleHTTPRequestHandler, directory=str(ROOT)))
+                                 partial(SimpleHTTPRequestHandler, directory=str(args.runtime_root.resolve())))
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     report = {"schema": "atc.browser-regression/1", "runs": [], "status": "FAIL"}
