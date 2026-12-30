@@ -109,10 +109,11 @@ def qualify(browser, base, mobile):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--chromium", help="Optional Chromium executable")
+    parser.add_argument("--runtime-root", type=Path, default=ROOT, help="Extracted distribution atc directory")
     parser.add_argument("--report", type=Path, default=Path("atc-session-report.json"))
     args = parser.parse_args()
     server = ThreadingHTTPServer(("127.0.0.1", 0),
-        partial(SimpleHTTPRequestHandler, directory=str(ROOT)))
+        partial(SimpleHTTPRequestHandler, directory=str(args.runtime_root.resolve())))
     threading.Thread(target=server.serve_forever, daemon=True).start()
     report = {"schema": "aes.atc.browser-session-acceptance/1", "status": "FAIL",
               "revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
