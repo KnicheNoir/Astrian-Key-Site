@@ -1,0 +1,15 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';import {model,audit} from './engine.mjs';
+const d=JSON.parse(fs.readFileSync(new URL('./ports.json',import.meta.url))),m=model(d);
+assert.equal(m.nodes.length,89);assert.equal(m.identityEdges,255);
+assert.deepEqual(audit(d),{pairs:3741,shortened:122,mixed:408,allInvalid:122,withInvalid:530,sequences:15612,invalid:1355});
+assert.deepEqual(m.lift(['AND','PEG','AQR','AQL','OPH','LIB']),['AND','PEG','AQR','AQL','OPH','LIB']);
+assert.equal(m.lift(['AND','PEG','AQR','AQL','SER','LIB']),null);
+assert.deepEqual(m.inspect('SER1','SER2').physical,['SER1','OPH','SER2']);
+assert.equal(model(d,true).inspect('SER1','SER2').physicalDistance,3);
+assert.equal(model(d,true).lift(['SER','OPH','SER']),null);
+assert.equal(m.inspect('SER1','SER2').identityDistance,0);
+assert.equal(m.inspect('SER1','SER2').validCount,0);
+assert.equal(m.inspect('PER','CAS').physicalDistance,1);
+assert.throws(()=>m.inspect('BAD','CAS'));
+assert.throws(()=>model(d,true).inspect('SER1','OPH'));
+console.log('CP11 counts reproduced across 3,741 pairs; Serpens, scope perturbation, invalid path, adjacency and input tests passed.');
