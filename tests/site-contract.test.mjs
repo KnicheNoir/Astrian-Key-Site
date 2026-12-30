@@ -307,3 +307,34 @@ test("public campus pathways have valid unique topics, evidence and seven halls"
   assert.match(page,/fetch\("campus-pathways\.json"\)/);
   assert.match(page,/id="fallback"/); assert.match(page,/role="status"/);
 });
+
+
+test("traversal laboratory and extensible registry preserve qualification boundaries", () => {
+  const registry=JSON.parse(readFileSync(new URL("../environment-registry.json",import.meta.url),"utf8"));
+  const lab=readFileSync(new URL("../traversal-lab.html",import.meta.url),"utf8");
+  const pathways=JSON.parse(readFileSync(new URL("../campus-pathways.json",import.meta.url),"utf8"));
+  assert.equal(registry.schema,"aes.public-environments/1");
+  assert.equal(new Set(registry.environments.map(e=>e.id)).size,registry.environments.length);
+  assert.ok(registry.environments.filter(e=>e.state!=="public-linked").every(e=>!e.url));
+  assert.ok(registry.environments.some(e=>e.id==="quantum"&&e.state==="prospective"));
+  assert.match(lab,/not a quantum circuit simulation/);
+  assert.match(lab,/id="components"/);assert.match(lab,/id="reversible"/);assert.match(lab,/id="environments"/);
+  assert.match(home,/href="traversal-lab\.html"/);
+  for(const id of ["constellations","unimatics"]){const topic=pathways.topics.find(t=>t.id===id);assert.match(topic.exhibit,/traversal-lab\.html#/);assert.ok(lab.includes('id="'+topic.exhibit.split("#")[1]+'"'));}
+  // Run the exact pure kernels extracted from the instrument, without browser I/O.
+  const graph=lab.match(/const names=\["A","C1","M","C2","B"\];[\s\S]*?(?=function renderGraph)/);
+  assert.ok(graph);
+  const shortest=Function(graph[0]+";return shortest;")();
+  for(const bridge of [true,false])for(const transfer of [null,0,1,2]){
+    const expected=transfer===null?(bridge?4:Infinity):2+transfer;
+    const result=shortest(bridge,transfer);
+    assert.equal(result.distance,expected);
+    if(Number.isFinite(expected)){assert.equal(result.path[0],"A");assert.equal(result.path.at(-1),"B");}else assert.deepEqual(result.path,[]);
+  }
+  const embedding=lab.match(/const f=x=>\(x\*x\+1\)%8;const forward=\(x,y\)=>\[x,y\^f\(x\)\];/);
+  assert.ok(embedding);
+  const forward=Function(embedding[0]+";return forward;")();
+  const seen=new Set();
+  for(let x=0;x<8;x++)for(let y=0;y<8;y++){const a=forward(x,y);seen.add(a.join(","));assert.deepEqual(forward(...a),[x,y]);}
+  assert.equal(seen.size,64);
+});
