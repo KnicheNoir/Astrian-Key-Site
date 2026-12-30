@@ -1,6 +1,6 @@
 {
   "schema": "aes.atc.demo-allowlist/1",
-  "sourceCommit": "247da2187efb52b53eb293b83b6fec2b0c2d7cd8",
+  "sourceCommit": "7a81e415befc1f0215daed6be4148b1d2f120cba",
   "files": [
     {
       "path": "atc/app.js",
@@ -148,6 +148,11 @@
       "size": 400611
     },
     {
+      "path": "atc/data/knowledge/Esth-v01.json",
+      "sha": "55ede2f58a557b27e805228590636a692cf59bbb",
+      "size": 21408
+    },
+    {
       "path": "atc/data/Lam.json",
       "sha": "1f47f2dbda5ce331021846938587ad86948bbe4f",
       "size": 63480
@@ -218,11 +223,6 @@
       "size": 31269
     },
     {
-      "path": "atc/data/knowledge/Esth-v01.json",
-      "sha": "55ede2f58a557b27e805228590636a692cf59bbb",
-      "size": 21408
-    },
-    {
       "path": "atc/discovery-paths-ui.js",
       "sha": "7edbb8895c2af33197030b49b115a602a3107849",
       "size": 3145
@@ -254,8 +254,8 @@
     },
     {
       "path": "atc/index.html",
-      "sha": "914dc5df065126fd5b21b1fd04f9465b8baa115c",
-      "size": 118110
+      "sha": "bc4c029dcfdd3807a394f85dbe3e8c9d1a28f110",
+      "size": 124575
     },
     {
       "path": "atc/lexical-distance-ui.js",
@@ -291,6 +291,11 @@
       "path": "atc/phase1-ui.js",
       "sha": "653600fdaa21206dd58c4525a53fe3df7ecb45c9",
       "size": 3739
+    },
+    {
+      "path": "atc/premium-polish.js",
+      "sha": "198b0658faaa34e11d8ad01b9618e59abceb78be",
+      "size": 8719
     },
     {
       "path": "atc/private-store.js",
