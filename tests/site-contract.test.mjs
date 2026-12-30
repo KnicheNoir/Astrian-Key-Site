@@ -290,3 +290,20 @@ test("static research status panel loads an allowlisted JSON projection safely",
   assert.match(home, /detail\.textContent=/);
   assert.doesNotMatch(home, /researchStatusList\.innerHTML/);
 });
+
+
+test("public campus pathways have valid unique topics, evidence and seven halls", () => {
+  const m=JSON.parse(readFileSync(new URL("../campus-pathways.json",import.meta.url),"utf8"));
+  assert.equal(m.schema,"aes.public-pathways/1");
+  assert.equal(Object.keys(m.halls).length,7);
+  const topics=new Set(m.topics.map(t=>t.id)), evidence=new Set(m.evidence.map(e=>e.id));
+  assert.equal(topics.size,m.topics.length); assert.equal(evidence.size,m.evidence.length);
+  const valid=u=>{const p=new URL(u); return p.protocol==="https:"&&(p.hostname==="astrianecosystem.com"||(p.hostname==="knichenoir.github.io"&&p.pathname.startsWith("/Astrian-Key-Site/")));};
+  for(const t of m.topics){assert.ok(m.halls[t.hall]);assert.ok(t.tags.length);assert.ok(valid(t.read)&&valid(t.exhibit));assert.ok(t.related.every(id=>topics.has(id)&&id!==t.id));assert.ok(t.evidence.every(id=>evidence.has(id)));}
+  for(const e of m.evidence)assert.ok(valid(e.url));
+  for(const u of Object.values(m.sites))assert.ok(valid(u));
+  assert.match(home,/href="pathways\.html"/);
+  const page=readFileSync(new URL("../pathways.html",import.meta.url),"utf8");
+  assert.match(page,/fetch\("campus-pathways\.json"\)/);
+  assert.match(page,/id="fallback"/); assert.match(page,/role="status"/);
+});
