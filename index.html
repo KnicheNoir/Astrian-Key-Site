@@ -907,6 +907,7 @@
           <div class="evidence-row" data-evidence-status="pilot"><div class="evidence-state pilot">Research pilot</div><div><h3>CF-07 research-cycle pilot</h3><p>Exact-oracle pilot and adversarial verifier challenge exercised. Autonomous model-driven discovery and production isolation are not implemented.</p></div></div>
           <div class="evidence-row" data-evidence-status="target"><div class="evidence-state target">Design target</div><div><h3>Constellation cooperative fabric</h3><p>Distributed storage, consensus, production trust infrastructure and the full cooperative computation fabric remain future work.</p></div></div>
         </div>
+        <section class="status-atlas" aria-labelledby="measuredEvidenceTitle"><h3 id="measuredEvidenceTitle">Measured results and counterexamples</h3><p>Public Atlas projection, not an independent rerun. <a href="research-evidence.json">Structured evidence register</a> · <a href="https://astrianecosystem.com/observatory/research-atlas/#measured-results">Source Atlas</a></p><div id="measuredEvidence" aria-live="polite">Loading evidence register…</div></section>
         <section class="status-atlas" id="status-snapshot" aria-labelledby="statusAtlasTitle">
           <div class="status-atlas-head">
             <div>
@@ -1401,5 +1402,8 @@
       });
     })();
   </script>
-</body>
+<script type="module">
+const target=document.getElementById("measuredEvidence");
+try{const response=await fetch("./research-evidence.json");if(!response.ok)throw Error("Unavailable");const data=await response.json();if(data.schema!=="aes.public-evidence-register/1"||!Array.isArray(data.records))throw Error("Invalid register");target.replaceChildren();for(const record of data.records){const item=document.createElement("details"),title=document.createElement("summary"),result=document.createElement("p"),scope=document.createElement("p"),link=document.createElement("a");title.textContent=record.id+" · "+record.investigation;result.textContent=record.result;scope.textContent=record.scope;link.textContent="Published source";const url=new URL(record.source);if(url.origin!=="https://astrianecosystem.com")throw Error("Unexpected source");link.href=url.href;item.append(title,result,scope,link);target.append(item)}}catch(error){target.textContent="Evidence register unavailable; consult the source Atlas."}
+</script></body>
 </html>
