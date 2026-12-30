@@ -1,0 +1,282 @@
+{
+  "schema": "aes.public-pathways/1",
+  "updated": "2026-12-30",
+  "scope": "Curated public topic and evidence index; not a live database or inferred semantic assignment matrix",
+  "sites": {
+    "institute": "https://astrianecosystem.com/",
+    "annex": "https://knichenoir.github.io/Astrian-Key-Site/",
+    "atlas": "https://astrianecosystem.com/observatory/research-atlas/",
+    "chronicle": "https://astrianecosystem.com/observatory/changelog/",
+    "amphitheatres": "https://astrianecosystem.com/observatory/amphitheatres/"
+  },
+  "halls": {
+    "farahany": "Nita Farahany",
+    "ferrara": "Silvia Ferrara",
+    "bianconi": "Ginestra Bianconi",
+    "erdos": "Paul Erdős",
+    "alexander": "Seema Alexander",
+    "amit": "Alon Amit",
+    "willis": "Anderson Willis"
+  },
+  "topics": [
+    {
+      "id": "cascade",
+      "title": "Cascade · meaning and writing systems",
+      "hall": "ferrara",
+      "tags": [
+        "Hebrew",
+        "Sofit",
+        "gematria",
+        "spelling",
+        "letters",
+        "music",
+        "88 addresses",
+        "LiFE"
+      ],
+      "summary": "Investigate how form, order, context and traversal affect meaning. The semantic addresses are exploratory, not finalized meanings.",
+      "read": "https://astrianecosystem.com/observatory/research-atlas/#hebrew",
+      "exhibit": "https://knichenoir.github.io/Astrian-Key-Site/semantic-substrate.html",
+      "evidence": [
+        "cascade-paths",
+        "chronicle-origin"
+      ],
+      "related": [
+        "constellations",
+        "unimatics",
+        "provenance"
+      ]
+    },
+    {
+      "id": "constellations",
+      "title": "Constellations · relational topology",
+      "hall": "bianconi",
+      "tags": [
+        "Serpens",
+        "Cassiopeia",
+        "Perseus",
+        "graphs",
+        "astronomy",
+        "reachability",
+        "networks"
+      ],
+      "summary": "Distinguish shared identity, component boundaries and admissible paths.",
+      "read": "https://astrianecosystem.com/observatory/research-atlas/#navigation",
+      "exhibit": "https://knichenoir.github.io/Astrian-Key-Site/semantic-substrate.html",
+      "evidence": [
+        "cascade-paths"
+      ],
+      "related": [
+        "cascade",
+        "unimatics",
+        "hemisync"
+      ]
+    },
+    {
+      "id": "pqnlp",
+      "title": "PQNLP · number theory and factorization",
+      "hall": "erdos",
+      "tags": [
+        "prime",
+        "semiprime",
+        "Riemann",
+        "BSD",
+        "Hittmeir",
+        "Fermat",
+        "Pollard",
+        "mathematics"
+      ],
+      "summary": "Examine structural shortcuts, conditional factorization and controls. No unrestricted factoring advantage is asserted.",
+      "read": "https://astrianecosystem.com/observatory/research-atlas/#factorization",
+      "exhibit": "https://knichenoir.github.io/Astrian-Key-Site/#research",
+      "evidence": [
+        "math-audit"
+      ],
+      "related": [
+        "unimatics",
+        "verification"
+      ]
+    },
+    {
+      "id": "unimatics",
+      "title": "Unimatics · state transitions",
+      "hall": "erdos",
+      "tags": [
+        "mathematics",
+        "geometry",
+        "algebra",
+        "calculus",
+        "invariants",
+        "inverse",
+        "composition"
+      ],
+      "summary": "Explore mathematical representations and transitions; distinguish proposed unification from finite exact computations.",
+      "read": "https://astrianecosystem.com/observatory/research-atlas/#mathematics",
+      "exhibit": "https://knichenoir.github.io/Astrian-Key-Site/#research",
+      "evidence": [
+        "math-audit",
+        "cascade-paths"
+      ],
+      "related": [
+        "pqnlp",
+        "cascade",
+        "constellations"
+      ]
+    },
+    {
+      "id": "hemisync",
+      "title": "Hemisync · cooperative execution",
+      "hall": "amit",
+      "tags": [
+        "ERA",
+        "ARERA",
+        "CF-07",
+        "verification",
+        "audit",
+        "execution",
+        "ASF",
+        "replay"
+      ],
+      "summary": "Inspect bounded execution, evidence handling and independent challenge.",
+      "read": "https://astrianecosystem.com/observatory/research-atlas/#research-cycle",
+      "exhibit": "https://knichenoir.github.io/Astrian-Key-Site/#status-snapshot",
+      "evidence": [
+        "hemisync-audit",
+        "cascade-paths"
+      ],
+      "related": [
+        "verification",
+        "applications",
+        "provenance"
+      ]
+    },
+    {
+      "id": "verification",
+      "title": "Verification · challenge and correction",
+      "hall": "amit",
+      "tags": [
+        "null",
+        "counterexample",
+        "skepticism",
+        "benchmark",
+        "tests",
+        "controls"
+      ],
+      "summary": "Retain negative results, corrections and declared acceptance criteria.",
+      "read": "https://astrianecosystem.com/observatory/research-atlas/#measured-results",
+      "exhibit": "https://knichenoir.github.io/Astrian-Key-Site/#era-method",
+      "evidence": [
+        "hemisync-audit",
+        "math-audit"
+      ],
+      "related": [
+        "pqnlp",
+        "hemisync",
+        "applications"
+      ]
+    },
+    {
+      "id": "applications",
+      "title": "Foundry · applications and adoption",
+      "hall": "alexander",
+      "tags": [
+        "IDEAs",
+        "interoperability",
+        "CF-06",
+        "instruments",
+        "engineering",
+        "adoption"
+      ],
+      "summary": "Connect research to usable instruments and measure implementation separately from validation.",
+      "read": "https://astrianecosystem.com/observatory/research-atlas/#semantic-interop",
+      "exhibit": "https://knichenoir.github.io/Astrian-Key-Site/#ideas",
+      "evidence": [
+        "hemisync-audit",
+        "cascade-paths"
+      ],
+      "related": [
+        "hemisync",
+        "verification",
+        "sovereignty"
+      ]
+    },
+    {
+      "id": "sovereignty",
+      "title": "Informational sovereignty · cognitive liberty",
+      "hall": "farahany",
+      "tags": [
+        "privacy",
+        "security",
+        "authorization",
+        "cognitive liberty",
+        "confidentiality",
+        "consent"
+      ],
+      "summary": "Explore authorized information access and provenance; confidentiality is not established by the integrity audit.",
+      "read": "https://astrianecosystem.com/observatory/amphitheatres/#farahany",
+      "exhibit": "https://knichenoir.github.io/Astrian-Key-Site/#era-method",
+      "evidence": [
+        "chronicle-origin",
+        "hemisync-audit"
+      ],
+      "related": [
+        "provenance",
+        "applications",
+        "hemisync"
+      ]
+    },
+    {
+      "id": "provenance",
+      "title": "Historical inquiry · inheritance",
+      "hall": "willis",
+      "tags": [
+        "history",
+        "genealogy",
+        "primary records",
+        "chronology",
+        "provenance",
+        "inheritance"
+      ],
+      "summary": "Distinguish original records from interpretation and preserve corrections. Unpublished family material is excluded.",
+      "read": "https://astrianecosystem.com/observatory/research-atlas/#historical",
+      "exhibit": "https://knichenoir.github.io/Astrian-Key-Site/#ask-era",
+      "evidence": [
+        "chronicle-origin"
+      ],
+      "related": [
+        "cascade",
+        "sovereignty",
+        "verification"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "cascade-paths",
+      "title": "Shared Identity, Different Paths",
+      "date": "2026-12-29",
+      "status": "Published checkpoint; original artifact qualification pending for some results",
+      "url": "https://astrianecosystem.com/cascade-shared-identity-different-paths-2026-12-29/"
+    },
+    {
+      "id": "chronicle-origin",
+      "title": "Cascade Research Chronicle: An Open Record of Discovery",
+      "date": "2026-12-27",
+      "status": "Published methodology and scope",
+      "url": "https://astrianecosystem.com/cascade-research-chronicle-inaugural/"
+    },
+    {
+      "id": "math-audit",
+      "title": "Riemann, PQNLP and Factorization Archive Audit",
+      "date": "2026-12-11",
+      "status": "Published archive audit and bounded local reruns",
+      "url": "https://astrianecosystem.com/riemann-pqnlp-factorization-archive-audit-2026-12-11/"
+    },
+    {
+      "id": "hemisync-audit",
+      "title": "Hemisync Independent Audit",
+      "date": "2026-12-11",
+      "status": "Published corrected-candidate audit; synthetic tests",
+      "url": "https://astrianecosystem.com/hemisync-independent-audit-2026-12-11/"
+    }
+  ]
+}
