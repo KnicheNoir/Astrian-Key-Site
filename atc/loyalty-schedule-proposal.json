@@ -1,6 +1,6 @@
 {
   "schema": "aes.atc.loyalty-proposal/1",
-  "status": "proposed-not-approved-for-billing",
+  "status": "owner-approved-pricing-design-not-live-billing",
   "currency": "USD",
   "priceUnit": "integer cents",
   "schedule": {
@@ -55,6 +55,10 @@
     "Proposed: preserve verified loyalty progress on pause or cancellation; no accrual during unpaid periods; no duplicate accrual for retry or duplicate payment events. Refund and reinstatement rules require final approval.",
     "Milestone recognition and any privileges are separate from monthly price decreases. No unapproved financial rewards, equity, or employment promises.",
     "No data sale; no customer research data in billing ledger.",
-    "No live billing, processor changes, customer enrollment or entitlement activation authorized by this proposal."
-  ]
+    "Design approval is not activation of live billing, payment processor changes, customer enrollment or entitlements."
+  ],
+  "approval": {
+    "date": "2026-12-30",
+    "scope": "Owner accepted the displayed starting rates, fixed monthly reductions, floors and loyalty duration milestones; no approval of live processor setup, customer enrollment, refund rules or exact paid privileges inferred."
+  }
 }
