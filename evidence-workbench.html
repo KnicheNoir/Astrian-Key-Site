@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#080e17">
+<title>Astrian Ecosystem — Witness Qualification Workbench</title><meta name="description" content="Recalculate and inspect witness capsules with exact, finite, browser-local traversal qualification.">
+<style>
+:root{color-scheme:dark;--bg:#080e17;--panel:#111f2d;--edge:#36505c;--teal:#8ad0c8;--gold:#e5bd8e;--text:#edf2f2;--muted:#a0afb9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#152838,var(--bg) 50%);color:var(--text);font:16px/1.6 system-ui,sans-serif}
+a{color:var(--teal)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+header{border-bottom:1px solid var(--edge);padding:17px 0;background:#080e17}header nav{display:flex;gap:18px;flex-wrap:wrap}main,header nav,footer .wrap{max-width:1100px;margin:auto;padding-inline:20px}
+main{padding-block:35px 60px}h1{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:500;line-height:1.15;color:var(--gold)}h2{font-size:1.45rem}
+p,.note{color:var(--muted)}.eyebrow{color:var(--teal);font:12px monospace;letter-spacing:.12em;text-transform:uppercase}
+section{background:var(--panel);border:1px solid var(--edge);margin-top:20px;padding:22px}label{display:block;font-size:.9rem;margin-bottom:6px;color:var(--muted)}
+button,input,select{font:inherit;background:var(--bg);color:var(--text);padding:10px;border:1px solid var(--edge);max-width:100%}
+button{cursor:pointer}button:hover{border-color:var(--teal)}.row{display:flex;gap:15px;align-items:end;flex-wrap:wrap}.row>div{min-width:140px;flex:1}
+strong{color:var(--gold)}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.tile{background:#0b1722;border:1px solid var(--edge);padding:14px}
+.tile b{display:block;font-size:1.5rem}.tile span{color:var(--muted);font-size:.82rem}
+table{border-collapse:collapse;width:100%;min-width:650px}th,td{padding:10px;text-align:left;border-bottom:1px solid var(--edge);font-size:.86rem}th{color:var(--teal)}.scroll{overflow-x:auto}
+#notice{min-height:2em}footer{border-top:1px solid var(--edge);padding:20px 0;color:var(--muted)}
+@media(max-width:600px){section{padding:14px}}
+</style></head><body>
+<header><nav aria-label="Campus navigation"><a href="index.html">◇ ASTRIAN ECOSYSTEM</a><a href="traversal-lab.html#components">Create a witness</a><a href="pathways.html">Research pathways</a><a href="https://astrianecosystem.com/observatory/research-atlas/">Institute Atlas</a></nav></header>
+<main><p class="eyebrow">Research Annex · Evidence instrument 02 · COPE</p><h1>Witness Qualification Workbench</h1>
+<p>Move beyond a reported answer. Import the JSON exported by the Traversal Laboratory or construct a local five-node control; recompute the baseline and modeled witness for <strong>every unordered pair</strong>. Qualifying a synthetic result does not independently verify astronomical claims or authorize a new semantic assignment.</p>
+<section><h2>1 · Acquire and constrain</h2><div class="row"><div><label for="file">Import a traversal witness capsule (8 KiB maximum)</label><input type="file" id="file" accept=".json,application/json"></div><div><button id="sample" type="button">Use example model</button></div></div>
+<p class="note">All calculations run locally in this tab. No network upload, database or retained browser storage is used. The instrument refuses capsules with incorrect paths or distances.</p><p id="notice" role="status" aria-live="polite">Choose an example or import a capsule.</p></section>
+<section><h2>2 · Observe every component pair</h2><div class="row"><div><label for="bridge">Physical mediation</label><select id="bridge"><option value="yes">Bridge present</option><option value="no">Bridge absent</option></select></div>
+<div><label for="transfer">Invented internal transfer</label><select id="transfer"><option value="off">Off</option><option value="0">0 — collapsed identity</option><option value="1">1 — weighted</option><option value="2">2 — weighted</option></select></div><div><button type="button" id="run">Qualify all pairs</button></div></div>
+<div id="metrics" class="tiles" aria-live="polite"></div><div class="scroll"><table><caption>Exact synthetic pairwise comparison</caption><thead><tr><th>Source → Target</th><th>Physical witness</th><th>Modeled witness</th><th>Verdict</th></tr></thead><tbody id="results"></tbody></table></div></section>
+<section><h2>3 · Perturb, inherit and verify</h2><p>The selected model may be reused across every pair of the synthetic five-node domain. Imported observations are qualified by recalculation rather than trusted as authority. Change the transfer cost and rerun; a cost-free identity collapse may create reachability that is absent from the physical graph.</p>
+<button id="export" type="button" disabled>Export qualification receipt</button><p class="note">The receipt includes a complete pairwise comparison and its validity conditions. No broader inference about all 88 constellations is claimed. Read the <a href="https://astrianecosystem.com/cascade-shared-identity-different-paths-2026-12-29/">research source and limitations</a>.</p></section>
+</main><footer><div class="wrap">ASTRIAN ECOSYSTEM · Evidence is a path, not an assertion.</div></footer>
+<script type="module">
+import {witness,verify,audit} from "./witness-engine.mjs";
+const el=id=>document.getElementById(id);let receipt=null;
+const text=(node,value)=>{node.textContent=String(value)};
+const format=r=>r.distance===null?"unreachable":r.distance+" · "+r.path.join(" → ");
+function render(){
+ const bridge=el("bridge").value==="yes",v=el("transfer").value,transfer=v==="off"?null:Number(v);
+ receipt=audit(bridge,transfer);const metrics=el("metrics");metrics.replaceChildren();
+ for(const [name,value] of [["Pairs checked",receipt.checkedPairs],["False reachability",receipt.falseReachability],["Artificial shortcuts",receipt.shortcuts]]){
+ const tile=document.createElement("div");tile.className="tile";const b=document.createElement("b");text(b,value);const s=document.createElement("span");text(s,name);tile.append(b,s);metrics.append(tile)}
+ const tbody=el("results");tbody.replaceChildren();
+ for(const row of receipt.pairs){const tr=document.createElement("tr");for(const value of [row.from+" → "+row.to,format(row.baseline),format(row.modeled),row.verdict]){const td=document.createElement("td");text(td,value);tr.append(td)}tbody.append(tr)}
+ el("export").disabled=false;text(el("notice"),"Qualification recalculated for all 10 node pairs. Parameters can be changed and tested again.");
+}
+el("sample").addEventListener("click",()=>{el("bridge").value="yes";el("transfer").value="0";render()});
+el("run").addEventListener("click",render);
+el("file").addEventListener("change",async e=>{const file=e.target.files?.[0];if(!file)return;try{if(file.size>8192)throw Error("File exceeds 8 KiB.");const c=verify(JSON.parse(await file.text()));el("bridge").value=c.parameters.bridge?"yes":"no";el("transfer").value=c.parameters.transfer===null?"off":String(c.parameters.transfer);render();text(el("notice"),"Imported witness verified against independently recalculated distances and paths; 10 pairwise queries completed.")}catch(err){text(el("notice"),"Rejected: "+err.message)}finally{e.target.value=""}});
+el("export").addEventListener("click",()=>{if(!receipt)return;const data=JSON.stringify(receipt,null,2)+"\n",blob=new Blob([data],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="aes-traversal-qualification-v1.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)});
+</script></body></html>
