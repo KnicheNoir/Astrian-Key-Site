@@ -61,7 +61,7 @@
       ],
       "summary": "Distinguish shared identity, component boundaries and admissible paths.",
       "read": "https://astrianecosystem.com/observatory/research-atlas/#navigation",
-      "exhibit": "https://knichenoir.github.io/Astrian-Key-Site/semantic-substrate.html",
+      "exhibit": "https://knichenoir.github.io/Astrian-Key-Site/traversal-lab.html#components",
       "evidence": [
         "cascade-paths"
       ],
@@ -111,7 +111,7 @@
       ],
       "summary": "Explore mathematical representations and transitions; distinguish proposed unification from finite exact computations.",
       "read": "https://astrianecosystem.com/observatory/research-atlas/#mathematics",
-      "exhibit": "https://knichenoir.github.io/Astrian-Key-Site/#research",
+      "exhibit": "https://knichenoir.github.io/Astrian-Key-Site/traversal-lab.html#reversible",
       "evidence": [
         "math-audit",
         "cascade-paths"
