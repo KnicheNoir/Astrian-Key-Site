@@ -1,6 +1,6 @@
 {
   "schema": "aes.atc.demo-allowlist/1",
-  "sourceCommit": "2dd58d642b7088f8b8a8f565e70bcb10e2b7a80f",
+  "sourceCommit": "a5f8bf529f19792bfdaf796423ded7dbbbab8df5",
   "files": [
     {
       "path": "atc/app.js",
@@ -249,8 +249,8 @@
     },
     {
       "path": "atc/founding-preview.html",
-      "sha": "117b424e076cabfcb594293e025371e7681c7939",
-      "size": 4810
+      "sha": "d57af1568290f313ed152f03c6f005920b109345",
+      "size": 5182
     },
     {
       "path": "atc/index.html",
@@ -324,8 +324,8 @@
     },
     {
       "path": "atc/sources.html",
-      "sha": "185cb424d8080d3fca764730c43e74f06a184586",
-      "size": 1982
+      "sha": "9bf834ee4fe32882d0d1289400b8deb60fd3055a",
+      "size": 2334
     },
     {
       "path": "atc/translation-overlay-ui.js",
