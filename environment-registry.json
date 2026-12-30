@@ -1,0 +1,116 @@
+{
+  "schema": "aes.public-environments/1",
+  "updated": "2026-12-30",
+  "scope": "Public capability directory, not live telemetry or an authorization registry. Planned integrations are not active routes.",
+  "quantum_policy": "Qualify individual instruments, not platform labels; classical I/O remains distinct from quantum kernels.",
+  "environments": [
+    {
+      "id": "institute",
+      "name": "IONOS · Institute",
+      "state": "public-linked",
+      "roles": [
+        "publication",
+        "research navigation",
+        "institution"
+      ],
+      "url": "https://astrianecosystem.com/",
+      "qualification": "Not a compute-backend qualification"
+    },
+    {
+      "id": "annex",
+      "name": "GitHub · Research Annex",
+      "state": "public-linked",
+      "roles": [
+        "public exhibits",
+        "source",
+        "research index"
+      ],
+      "url": "https://knichenoir.github.io/Astrian-Key-Site/",
+      "qualification": "Browser exhibits are classical unless individually qualified"
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram",
+      "state": "integration-planned",
+      "roles": [
+        "announcements",
+        "discussion",
+        "bot gateway"
+      ]
+    },
+    {
+      "id": "termux",
+      "name": "Termux console",
+      "state": "integration-planned",
+      "roles": [
+        "native mobile computation",
+        "administration"
+      ]
+    },
+    {
+      "id": "termux-gui",
+      "name": "Termux GUI",
+      "state": "integration-planned",
+      "roles": [
+        "portable graphical research workspace"
+      ]
+    },
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "state": "integration-planned",
+      "roles": [
+        "visual research outreach"
+      ]
+    },
+    {
+      "id": "facebook",
+      "name": "Facebook",
+      "state": "integration-planned",
+      "roles": [
+        "institutional outreach",
+        "community"
+      ]
+    },
+    {
+      "id": "discord",
+      "name": "Discord",
+      "state": "integration-planned",
+      "roles": [
+        "persistent discussion",
+        "collaboration"
+      ]
+    },
+    {
+      "id": "immersive",
+      "name": "Immersive environments",
+      "state": "prospective",
+      "roles": [
+        "spatial exploration"
+      ]
+    },
+    {
+      "id": "quantum",
+      "name": "Quantum and hybrid backends",
+      "state": "prospective",
+      "roles": [
+        "qualified instrument execution"
+      ],
+      "qualification": "No hardware execution or advantage claimed"
+    }
+  ],
+  "instruments": [
+    {
+      "id": "component-witness",
+      "name": "Component and witness laboratory",
+      "url": "https://knichenoir.github.io/Astrian-Key-Site/traversal-lab.html",
+      "qualification": "QL1 candidate; classical exact toy graph"
+    },
+    {
+      "id": "xor-embedding",
+      "name": "Reversible embedding demonstrator",
+      "url": "https://knichenoir.github.io/Astrian-Key-Site/traversal-lab.html#reversible",
+      "qualification": "QL2 candidate; finite basis-state checks, no compiled circuit or hardware"
+    }
+  ]
+}
