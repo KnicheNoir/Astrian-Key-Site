@@ -1,0 +1,136 @@
+{
+  "schema": "aes.public-evidence-register/1",
+  "source": "https://astrianecosystem.com/observatory/research-atlas/",
+  "source_modified": "2026-12-30T15:35:02",
+  "qualification": "Published editorial observations; not independent rerun or raw evidence",
+  "records": [
+    {
+      "id": "CAS-CP01",
+      "faculty": "Bianconi",
+      "investigation": "Serpens: false shortest-path reductions",
+      "result": "122 at cost 0; 4 at cost 1; 0 at cost 2",
+      "scope": "Reported control; original files not independently rerun in Chronicle",
+      "source": "https://astrianecosystem.com/cascade-shared-identity-different-paths-2026-12-29/"
+    },
+    {
+      "id": "CAS-CP02",
+      "faculty": "Bianconi",
+      "investigation": "Cassiopeia mediated component pairs",
+      "result": "6/10 reachable; 4/10 unreachable",
+      "scope": "Reported cultural reconstruction; source and graph qualification pending",
+      "source": "https://astrianecosystem.com/cascade-shared-identity-different-paths-2026-12-29/"
+    },
+    {
+      "id": "CAS-GLYPH",
+      "faculty": "Ferrara",
+      "investigation": "Final-form raster descent",
+      "result": "Kaf, Nun, Pe, Tsadi: 90/90 each; Mem: 0/90",
+      "scope": "Ten fonts, three raster sizes, three thresholds; conditional geometry",
+      "source": "https://astrianecosystem.com/cascade-shared-identity-different-paths-2026-12-29/"
+    },
+    {
+      "id": "CAS-MEM",
+      "faculty": "Ferrara",
+      "investigation": "Final-form enclosure",
+      "result": "Mem: 89/90; other four: 0/90 each",
+      "scope": "Conditional geometry; no universal semantic meaning established",
+      "source": "https://astrianecosystem.com/cascade-shared-identity-different-paths-2026-12-29/"
+    },
+    {
+      "id": "CAS-SPELL",
+      "faculty": "Ferrara",
+      "investigation": "Order-sensitive spelling traversal",
+      "result": "18/22 starting letters change endpoint on operation reversal; 16 consistently across nine profiles",
+      "scope": "Pinned normalized directed fixture; not a universal letter assignment",
+      "source": "https://astrianecosystem.com/cascade-shared-identity-different-paths-2026-12-29/"
+    },
+    {
+      "id": "CAS-CP08",
+      "faculty": "Ferrara / Bianconi",
+      "investigation": "Musical path compression",
+      "result": "729 three-step paths; 246 signatures; 55 endpoint classes",
+      "scope": "Reported finite computation; signature-dependent",
+      "source": "https://astrianecosystem.com/cascade-shared-identity-different-paths-2026-12-29/"
+    },
+    {
+      "id": "ASF-08",
+      "faculty": "Alexander / Amit",
+      "investigation": "Qualified composition and replay",
+      "result": "119 regressions reported; 14 exchange cases; 28 intermediate comparisons",
+      "scope": "Local processes and ledgers; independent physical hosts not established",
+      "source": "https://astrianecosystem.com/cascade-shared-identity-different-paths-2026-12-29/"
+    },
+    {
+      "id": "HMS-AUDIT",
+      "faculty": "Amit / Farahany",
+      "investigation": "Hemisync corrected candidate",
+      "result": "61/61 tests; 0 failed; 0 skipped",
+      "scope": "Node 22.16.0, synthetic suite; not production readiness or confidentiality proof",
+      "source": "https://astrianecosystem.com/hemisync-independent-audit-2026-12-11/"
+    },
+    {
+      "id": "PQ-HIT",
+      "faculty": "Erdős / Amit",
+      "investigation": "Near-factor and unbalanced control",
+      "result": "96/96 under public gap promise; 0/24 outside it; rho 24/24 on control",
+      "scope": "Conditional special-purpose method; not general factoring",
+      "source": "https://astrianecosystem.com/riemann-pqnlp-factorization-archive-audit-2026-12-11/"
+    },
+    {
+      "id": "PQ-MEM",
+      "faculty": "Erdős",
+      "investigation": "Finite prime-pair membership",
+      "result": "45,451/45,451 checks",
+      "scope": "Finite-domain audit; no unrestricted factoring claim",
+      "source": "https://astrianecosystem.com/riemann-pqnlp-factorization-archive-audit-2026-12-11/"
+    },
+    {
+      "id": "PQ-05",
+      "faculty": "Erdős / Amit",
+      "investigation": "CRT versus Fermat",
+      "result": "Both 30/30 certificates; CRT faster in 16/30",
+      "scope": "Local rerun; small synthetic interval-conditioned comparison",
+      "source": "https://astrianecosystem.com/riemann-pqnlp-factorization-archive-audit-2026-12-11/"
+    },
+    {
+      "id": "PQ-A1",
+      "faculty": "Erdős / Amit",
+      "investigation": "Campaign A1",
+      "result": "Brent 600/600; Fermat 426/600 within budget",
+      "scope": "Local rerun; not a general speed comparison",
+      "source": "https://astrianecosystem.com/riemann-pqnlp-factorization-archive-audit-2026-12-11/"
+    },
+    {
+      "id": "PQ-A2",
+      "faculty": "Erdős / Amit",
+      "investigation": "Campaign A2",
+      "result": "600/600 exact certificates and audit-label matches",
+      "scope": "Uses N plus factor-width intervals, not N alone",
+      "source": "https://astrianecosystem.com/riemann-pqnlp-factorization-archive-audit-2026-12-11/"
+    },
+    {
+      "id": "RIE-31",
+      "faculty": "Erdős",
+      "investigation": "Inverse operations and signed distances",
+      "result": "247,840 round trips; 48/48 signed identities",
+      "scope": "Local rerun; regulator plus search slower than tested rho on all six factor fixtures",
+      "source": "https://astrianecosystem.com/riemann-pqnlp-factorization-archive-audit-2026-12-11/"
+    },
+    {
+      "id": "REC-34",
+      "faculty": "Amit / Alexander",
+      "investigation": "Saved-state resume",
+      "result": "400/400 checks matched; tampered snapshot rejected",
+      "scope": "Local rerun; not a distributed-storage guarantee",
+      "source": "https://astrianecosystem.com/riemann-pqnlp-factorization-archive-audit-2026-12-11/"
+    },
+    {
+      "id": "PQ-NULL",
+      "faculty": "Amit",
+      "investigation": "Withdrawn efficiency claim",
+      "result": "73.3% claim withdrawn; fresh-target calls equal early-stop baseline",
+      "scope": "Negative finding; preserve alongside positive results",
+      "source": "https://astrianecosystem.com/riemann-pqnlp-factorization-archive-audit-2026-12-11/"
+    }
+  ]
+}
