@@ -1,6 +1,6 @@
 {
   "schema": "aes.atc.demo-allowlist/1",
-  "sourceCommit": "7a81e415befc1f0215daed6be4148b1d2f120cba",
+  "sourceCommit": "5153f248974070b6f46bfa20fde3f65b6dd3edb5",
   "files": [
     {
       "path": "atc/app.js",
@@ -254,8 +254,8 @@
     },
     {
       "path": "atc/index.html",
-      "sha": "bc4c029dcfdd3807a394f85dbe3e8c9d1a28f110",
-      "size": 124575
+      "sha": "16eeb16b0c2720a22470a5f179bfcb8b0bf8fd50",
+      "size": 128323
     },
     {
       "path": "atc/lexical-distance-ui.js",
@@ -294,8 +294,8 @@
     },
     {
       "path": "atc/premium-polish.js",
-      "sha": "198b0658faaa34e11d8ad01b9618e59abceb78be",
-      "size": 8719
+      "sha": "e2bd770282641755cda701ed60b666d76b7de94f",
+      "size": 14282
     },
     {
       "path": "atc/private-store.js",
