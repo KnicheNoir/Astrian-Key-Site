@@ -1,6 +1,6 @@
 {
   "schema": "aes.atc.release-contract/1",
-  "sourceCommit": "2dd58d642b7088f8b8a8f565e70bcb10e2b7a80f",
+  "sourceCommit": "a5f8bf529f19792bfdaf796423ded7dbbbab8df5",
   "files": [
     "atc/app.js",
     "atc/atelier-ui.js",
@@ -77,5 +77,5 @@
     "atc/word-edge-traversal-ui.js",
     "atc/word-edge-traversal.js"
   ],
-  "totalBytes": 15505506
+  "totalBytes": 15506230
 }
