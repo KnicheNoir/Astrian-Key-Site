@@ -15,7 +15,7 @@ function validate(v){
  function clean(list,depth){
   if(!Array.isArray(list)||depth>5)throw Error("Folder depth limit");
   return list.map(n=>{
-   if(++count>100||!n||typeof n.id!=="string"||!/^[A-Za-z0-9_-]{1,72}$/.test(n.id)||ids.has(n.id))throw Error("Invalid or duplicate item");
+   if(++count>100||!n||typeof n.id!=="string"||!/^[A-Za-z0-9_-]{1,72}$/.test(n.id)||n.id==="root"||ids.has(n.id))throw Error("Invalid or duplicate item");
    ids.add(n.id);
    if(n.type==="tool"&&Object.hasOwn(TOOLS,n.tool))return {id:n.id,type:"tool",tool:n.tool};
    if(n.type==="folder"&&nameOk(n.name))return {id:n.id,type:"folder",name:n.name.trim(),children:clean(n.children,depth+1)};
@@ -27,7 +27,8 @@ function validate(v){
 function locate(root,id){if(id==="root")return {node:root,parent:null};function walk(p){for(const n of p.children){if(n.id===id)return {node:n,parent:p};if(n.type==="folder"){const found=walk(n);if(found)return found}}return null}return walk(root)}
 function edit(layout,action){
  const next=validate(layout),dest=id=>{const n=locate(next,id)?.node;if(!n||!Array.isArray(n.children))throw Error("Folder unavailable");return n};
- if(action.kind==="addFolder"){dest(action.parent).children.push(folder(action.id,action.name,[]))}
+ if(action.kind==="renameLayout"){next.name=action.name}
+ else if(action.kind==="addFolder"){dest(action.parent).children.push(folder(action.id,action.name,[]))}
  else if(action.kind==="addTool"){dest(action.parent).children.push({id:action.id,type:"tool",tool:action.tool})}
  else {
   const found=locate(next,action.id);if(!found||!found.parent)throw Error("Item unavailable");
@@ -46,11 +47,11 @@ function edit(layout,action){
  return validate(next);
 }
 function folders(root){const out=[{id:"root",label:root.name}];function walk(n,p){for(const f of n.children)if(f.type==="folder"){const label=p+" / "+f.name;out.push({id:f.id,label});walk(f,label)}}walk(root,root.name);return out}
-function arc(n,i){const u=n===1?0:2*i/(n-1)-1;return {x:50+u*37,y:25+Math.abs(u)**1.7*23,turn:u*27,tilt:u*7}}
+function arc(n,i){const u=n===1?0:2*i/(n-1)-1;return {x:50+u*34,y:25+Math.abs(u)**1.7*23,turn:u*27,tilt:u*7}}
 function mount(w){
  const d=w.document,$=id=>d.getElementById(id),dialog=$("atcSpatial"),stage=$("atcSpatialStage"),list=$("atcSpatialArrangeList"),status=$("atcSpatialStatus");
  if(!dialog||!stage||!list||!status)return;
- let layout=defaults(),path=["root"],page=0,selected=null,arranging=false,mode="fan",pending=null,counter=0,dragged=null;
+ let layout=defaults(),path=["root"],page=0,selected=null,arranging=false,mode="fan",pending=null,counter=0,dragged=null,importGeneration=0;
  const tell=t=>status.textContent=t;
  const button=(label,action)=>{const b=d.createElement("button");b.type="button";b.textContent=label;b.addEventListener("click",action);return b};
  const current=()=>locate(layout,path.at(-1))?.node||layout;
@@ -112,6 +113,7 @@ function mount(w){
  $("atcSpatialView").addEventListener("click",()=>{mode=mode==="fan"?"grid":"fan";page=0;render()});
  $("atcSpatialArrange").addEventListener("click",()=>{arranging=!arranging;selected=null;render()});
  const picker=$("atcSpatialTool");Object.entries(TOOLS).forEach(([value,label])=>{const o=d.createElement("option");o.value=value;o.textContent=label;picker.append(o)});
+ $("atcSpatialNameLayout").addEventListener("click",()=>apply({kind:"renameLayout",name:$("atcSpatialName").value}));
  $("atcSpatialAddFolder").addEventListener("click",()=>{const input=$("atcSpatialName");if(!nameOk(input.value)){tell("Enter a folder name (1–64 characters).");return}apply({kind:"addFolder",parent:path.at(-1),id:id(),name:input.value});input.value=""});
  $("atcSpatialAddTool").addEventListener("click",()=>apply({kind:"addTool",parent:path.at(-1),id:id(),tool:picker.value}));
  $("atcSpatialMove").addEventListener("click",()=>{if(selected){const parent=$("atcSpatialDestination").value;apply({kind:"move",id:selected,parent});selected=null;render()}});
@@ -119,7 +121,7 @@ function mount(w){
  $("atcSpatialRemove").addEventListener("click",()=>{if(selected){apply({kind:"remove",id:selected});selected=null;render()}});
  $("atcSpatialReset").addEventListener("click",()=>{if(w.confirm("Reset only this session's launcher arrangement?")){layout=defaults();path=["root"];page=0;selected=null;render();tell("Default arrangement restored.")}});
  $("atcSpatialExport").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(validate(layout),null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=d.createElement("a");a.href=url;a.download="astrian-layout.json";a.click();w.setTimeout(()=>URL.revokeObjectURL(url),1000);tell("Layout exported. No journal or research contents included; folder names are included.")});
- $("atcSpatialImport").addEventListener("change",async e=>{pending=null;$("atcSpatialInstall").disabled=true;const f=e.target.files?.[0];if(!f)return;try{if(f.size>65536)throw Error("Layout file too large");pending=validate(JSON.parse(await f.text()));tell("Reviewed layout: "+pending.name+". Install replaces only the launcher arrangement.");$("atcSpatialInstall").disabled=false}catch(err){tell(err.message)}});
+ $("atcSpatialImport").addEventListener("change",async e=>{const generation=++importGeneration;pending=null;$("atcSpatialInstall").disabled=true;const f=e.target.files?.[0];if(!f)return;try{if(f.size>65536)throw Error("Layout file too large");const candidate=validate(JSON.parse(await f.text()));if(generation!==importGeneration)return;pending=candidate;tell("Reviewed layout: "+pending.name+". Install replaces only the launcher arrangement.");$("atcSpatialInstall").disabled=false}catch(err){if(generation===importGeneration)tell(err.message)}});
  $("atcSpatialInstall").addEventListener("click",()=>{if(!pending)return;layout=validate(pending);pending=null;$("atcSpatialInstall").disabled=true;$("atcSpatialImport").value="";path=["root"];page=0;selected=null;render();tell("Layout installed in this session.")});
  w.addEventListener("resize",()=>{if(dialog.open)render()});
  dialog.addEventListener("close",()=>{dragged=null});
