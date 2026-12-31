@@ -1,11 +1,11 @@
 {
   "schema": "aes.atc.demo-allowlist/1",
-  "sourceCommit": "67933775780d63ee5491df4b156b7b638ae21918",
+  "sourceCommit": "b683b5269b2a7057966fc1d97743a012f948afcf",
   "files": [
     {
       "path": "atc/app.js",
-      "sha": "2c6ac702ff1afaa644a847c1175a195f847a262c",
-      "size": 19226
+      "sha": "3f6e7362f44516f6044148ea5dc8761aa21006ad",
+      "size": 19527
     },
     {
       "path": "atc/articulation.js",
@@ -29,13 +29,13 @@
     },
     {
       "path": "atc/coupled-traversal-ui.js",
-      "sha": "13ee57ef31c3cf78b7e0257addf09f927e1eb621",
-      "size": 8439
+      "sha": "52eabfafeb6baa4aec4dff1fcd767f3b654c7eb4",
+      "size": 8824
     },
     {
       "path": "atc/coupled-traversal-worker.js",
-      "sha": "6e5459de1b805822a1243c25c9f1a4ffc76b6704",
-      "size": 294
+      "sha": "46c044dfee6185e3169f47a4500b09bbe2697747",
+      "size": 314
     },
     {
       "path": "atc/coupled-traversal.js",
@@ -289,8 +289,8 @@
     },
     {
       "path": "atc/index.html",
-      "sha": "230f427aa052730c1dca3f45dcad9b10f93ba968",
-      "size": 204463
+      "sha": "46208de5686d97435c6e810af57b6b5471a65843",
+      "size": 205215
     },
     {
       "path": "atc/lexical-distance-ui.js",
@@ -351,6 +351,11 @@
       "path": "atc/relational-els.js",
       "sha": "0aa0b04ce84ffb538e17994b402f99929bab4f5e",
       "size": 4538
+    },
+    {
+      "path": "atc/research-command.js",
+      "sha": "6f22a56e5d728bb82c1f647027c82b8184f8f41e",
+      "size": 5271
     },
     {
       "path": "atc/research-journal-ui.js",
