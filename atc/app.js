@@ -13,7 +13,7 @@ function englishGloss(lemma,node){
  if(!parts.length){node.textContent="English gloss unavailable — no dictionary identifier";return}
  Promise.all(parts.map(async p=>{
   if(!p.id)return {text:p.gloss,missing:!!p.unresolved};
-  try{const r=await ATCLexicon.lookup(p.id),g=r.entry?.definition||r.entry?.usage;return {text:g||p.id+" (gloss unavailable)",missing:!g}}
+  try{const r=await ATCLexicon.lookup(p.id),g=r.entry?.definition||r.entry?.usage;return {text:(r.entry?.transliteration?"Headword: "+r.entry.transliteration+" — ":"")+(g||p.id+" (gloss unavailable)"),missing:!g}}
   catch(e){return {text:p.id+" (dictionary unavailable)",missing:true}}
  })).then(results=>{node.textContent="Dictionary gloss: "+results.map(r=>r.text).join(" · ")+(results.some(r=>r.missing)?" (partial)":"")});
 }
