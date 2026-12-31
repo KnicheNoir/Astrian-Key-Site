@@ -1,0 +1,128 @@
+/* Astrian Spatial Launcher — local layout only; no research data or network calls. */
+(function(root,factory){const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else api.mount(root)})(typeof globalThis==="object"?globalThis:this,function(){
+"use strict";
+const TOOLS=Object.freeze({welcomeGuide:"Discover",territory:"Read Hebrew",subject:"Word meanings",verseConstellation:"Verse constellation",discovery:"Investigate a question",translationOverlay:"Translations",lexicalDistance:"Word distances",sequenceCartography:"Letter patterns",relationalCartography:"Compare letter paths",elsSweep:"Letter intervals",wordEdges:"Word boundaries",relationalELS:"Custom letter paths",tripletAtlas:"72 triplets",observatory:"Research evidence",constellation:"Connected evidence",art:"Sound & images",atelier:"Creative studio",researchJournal:"Research journal",toolStudio:"Tool workshop",library:"Source library",sourceMethod:"Source & method"});
+const tool=(id)=>({id:"t-"+id,type:"tool",tool:id});
+const folder=(id,name,children)=>({id,type:"folder",name,children});
+const defaults=()=>({schema:"aes.atc.spatial-layout/1",name:"Astrian workspace",children:[
+folder("f-read","Explore",["welcomeGuide","territory","subject","translationOverlay","library"].map(tool)),
+folder("f-analyze","Investigate",[tool("verseConstellation"),folder("f-pattern","Letter paths",["sequenceCartography","elsSweep","relationalCartography","relationalELS","wordEdges","tripletAtlas"].map(tool)),tool("lexicalDistance"),tool("discovery"),tool("observatory"),tool("constellation"),tool("sourceMethod")]),
+folder("f-create","Create",["art","atelier","toolStudio"].map(tool)),tool("researchJournal")]});
+const nameOk=s=>typeof s==="string"&&s.trim().length>0&&s.length<=64&&!/[\u0000-\u001f\u007f]/.test(s);
+function validate(v){
+ if(!v||v.schema!=="aes.atc.spatial-layout/1"||!nameOk(v.name)||!Array.isArray(v.children))throw Error("Invalid layout");
+ let count=0;const ids=new Set();
+ function clean(list,depth){
+  if(!Array.isArray(list)||depth>5)throw Error("Folder depth limit");
+  return list.map(n=>{
+   if(++count>100||!n||typeof n.id!=="string"||!/^[A-Za-z0-9_-]{1,72}$/.test(n.id)||ids.has(n.id))throw Error("Invalid or duplicate item");
+   ids.add(n.id);
+   if(n.type==="tool"&&Object.hasOwn(TOOLS,n.tool))return {id:n.id,type:"tool",tool:n.tool};
+   if(n.type==="folder"&&nameOk(n.name))return {id:n.id,type:"folder",name:n.name.trim(),children:clean(n.children,depth+1)};
+   throw Error("Unknown instrument or invalid folder");
+  });
+ }
+ return {schema:v.schema,name:v.name.trim(),children:clean(v.children,0)};
+}
+function locate(root,id){if(id==="root")return {node:root,parent:null};function walk(p){for(const n of p.children){if(n.id===id)return {node:n,parent:p};if(n.type==="folder"){const found=walk(n);if(found)return found}}return null}return walk(root)}
+function edit(layout,action){
+ const next=validate(layout),dest=id=>{const n=locate(next,id)?.node;if(!n||!Array.isArray(n.children))throw Error("Folder unavailable");return n};
+ if(action.kind==="addFolder"){dest(action.parent).children.push(folder(action.id,action.name,[]))}
+ else if(action.kind==="addTool"){dest(action.parent).children.push({id:action.id,type:"tool",tool:action.tool})}
+ else {
+  const found=locate(next,action.id);if(!found||!found.parent)throw Error("Item unavailable");
+  const {node,parent}=found,idx=parent.children.indexOf(node);
+  if(action.kind==="rename"){if(node.type!=="folder")throw Error("Only folders can be renamed");node.name=action.name}
+  else if(action.kind==="remove"){if(node.type==="folder"&&node.children.length)throw Error("Move the folder's contents first");parent.children.splice(idx,1)}
+  else if(action.kind==="move"){
+   const target=dest(action.parent);
+   if(node.type==="folder"&&(target===node||locate(node,action.parent)))throw Error("A folder cannot contain itself");
+   parent.children.splice(idx,1);
+   const index=action.index===undefined?target.children.length:action.index;
+   if(!Number.isInteger(index)||index<0||index>target.children.length)throw Error("Invalid position");
+   target.children.splice(index,0,node);
+  }else throw Error("Unknown layout action");
+ }
+ return validate(next);
+}
+function folders(root){const out=[{id:"root",label:root.name}];function walk(n,p){for(const f of n.children)if(f.type==="folder"){const label=p+" / "+f.name;out.push({id:f.id,label});walk(f,label)}}walk(root,root.name);return out}
+function arc(n,i){const u=n===1?0:2*i/(n-1)-1;return {x:50+u*37,y:25+Math.abs(u)**1.7*23,turn:u*27,tilt:u*7}}
+function mount(w){
+ const d=w.document,$=id=>d.getElementById(id),dialog=$("atcSpatial"),stage=$("atcSpatialStage"),list=$("atcSpatialArrangeList"),status=$("atcSpatialStatus");
+ if(!dialog||!stage||!list||!status)return;
+ let layout=defaults(),path=["root"],page=0,selected=null,arranging=false,mode="fan",pending=null,counter=0,dragged=null;
+ const tell=t=>status.textContent=t;
+ const button=(label,action)=>{const b=d.createElement("button");b.type="button";b.textContent=label;b.addEventListener("click",action);return b};
+ const current=()=>locate(layout,path.at(-1))?.node||layout;
+ const id=()=>{let s;do{s="item-"+(++counter)}while(locate(layout,s));return s};
+ const title=n=>n.type==="folder"?n.name:TOOLS[n.tool];
+ const apply=a=>{try{layout=edit(layout,a);render();tell("Layout updated in this session.")}catch(e){tell(e.message)}};
+ function goto(n){
+  if(arranging){selected=n.id;render();return}
+  if(n.type==="folder"){path.push(n.id);page=0;selected=null;render(true);return}
+  if(typeof w.ATCSpatialNavigate!=="function"){tell("Instrument navigation unavailable.");return}
+  dialog.close();if(!w.ATCSpatialNavigate(n.tool))tell("Instrument unavailable.");
+ }
+ function glyph(n){
+  const s=d.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 60 60");s.setAttribute("aria-hidden","true");s.setAttribute("focusable","false");
+  const add=(tag,attrs)=>{const e=d.createElementNS(s.namespaceURI,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);s.append(e)};
+  if(n.type==="folder"){add("path",{d:"M7 18H24L30 24H53V48H7Z",fill:"currentColor","fill-opacity":".12",stroke:"currentColor","stroke-width":"1.6","stroke-linejoin":"round"});add("path",{d:"M7 24H53M12 12H24L30 18H48",fill:"none",stroke:"currentColor","stroke-opacity":".7"});for(let i=0;i<Math.min(4,n.children.length);i++)add("rect",{x:14+i*9,y:31,width:6,height:8,rx:1,fill:"currentColor","fill-opacity":".72"})}
+  else{add("circle",{cx:30,cy:30,r:22,fill:"none",stroke:"currentColor","stroke-opacity":".48"});add("path",{d:"M30 8 37 23 52 30 37 37 30 52 23 37 8 30 23 23Z",fill:"currentColor","fill-opacity":".11",stroke:"currentColor","stroke-width":"1.2"});add("circle",{cx:30,cy:30,r:8,fill:"none",stroke:"currentColor"});add("circle",{cx:30,cy:30,r:3,fill:"currentColor"})}return s;
+ }
+ function render(focus=false){
+  while(path.length>1&&!locate(layout,path.at(-1)))path.pop();
+  const n=current(),children=n.children,cap=stage.clientWidth<480?3:5,limit=mode==="grid"?9:cap;
+  const pages=Math.max(1,Math.ceil(children.length/limit));page=Math.max(0,Math.min(page,pages-1));
+  $("atcSpatialTitle").textContent=path.length===1?layout.name:n.name;
+  $("atcSpatialDepth").textContent=path.length===1?"ROOT · CHOOSE A DIRECTION":"LEVEL "+(path.length-1)+" · "+children.length+" ITEMS";
+  const crumbs=$("atcSpatialCrumbs");crumbs.replaceChildren();
+  path.forEach((key,i)=>{const b=button(i===0?layout.name:locate(layout,key).node.name,()=>{path=path.slice(0,i+1);page=0;selected=null;render(true)});b.setAttribute("aria-current",i===path.length-1?"location":"false");crumbs.append(b)});
+  stage.dataset.view=mode;stage.replaceChildren();
+  const visible=children.slice(page*limit,(page+1)*limit);
+  const connections=d.createElementNS("http://www.w3.org/2000/svg","svg");connections.setAttribute("viewBox","0 0 100 100");connections.setAttribute("preserveAspectRatio","none");connections.setAttribute("class","spatial-connections");connections.setAttribute("aria-hidden","true");
+  if(mode==="fan"){for(let i=0;i<visible.length;i++){const a=arc(visible.length,i),p=d.createElementNS(connections.namespaceURI,"path");p.setAttribute("d","M50 88 Q50 68 "+a.x+" "+a.y);p.setAttribute("fill","none");p.setAttribute("stroke","#91d9d1");p.setAttribute("stroke-width",".35");p.setAttribute("stroke-opacity",".46");connections.append(p)}stage.append(connections)}
+  visible.forEach((item,i)=>{
+   const b=button("",()=>goto(item)),a=arc(visible.length,i);b.className="spatial-tile";b.dataset.item=item.id;b.dataset.kind=item.type;b.style.setProperty("--sx",a.x+"%");b.style.setProperty("--sy",a.y+"%");b.style.setProperty("--turn",a.turn+"deg");b.style.setProperty("--tilt",a.tilt+"deg");b.style.setProperty("--delay",i*55+"ms");b.setAttribute("aria-label",title(item)+(item.type==="folder"?", folder, "+item.children.length+" items":""));
+   if(arranging)b.setAttribute("aria-pressed",String(selected===item.id));
+   b.append(glyph(item));const label=d.createElement("span");label.textContent=title(item);b.append(label);const meta=d.createElement("small");meta.textContent=item.type==="folder"?item.children.length+" instruments":"INSTRUMENT";b.append(meta);stage.append(b);
+   b.draggable=arranging;
+   b.addEventListener("dragstart",e=>{if(!arranging){e.preventDefault();return}dragged=item.id;e.dataTransfer.setData("text/plain",item.id);e.dataTransfer.effectAllowed="move"});
+   b.addEventListener("dragend",()=>{dragged=null});
+   b.addEventListener("dragover",e=>{if(arranging&&dragged&&dragged!==item.id)e.preventDefault()});
+   b.addEventListener("drop",e=>{e.preventDefault();const from=dragged;dragged=null;if(!arranging||!from||from===item.id)return;const source=locate(layout,from);if(!source||source.parent!==current())return;const idx=children.indexOf(item);apply({kind:"move",id:from,parent:path.at(-1),index:idx})});
+  });
+  if(!visible.length){const p=d.createElement("p");p.className="spatial-empty";p.textContent="Empty folder. Choose Arrange to add instruments.";stage.append(p)}
+  $("atcSpatialPage").textContent=(page+1)+" / "+pages;$("atcSpatialPrev").disabled=page===0;$("atcSpatialNext").disabled=page>=pages-1;
+  $("atcSpatialUp").disabled=path.length===1;$("atcSpatialArrange").setAttribute("aria-pressed",String(arranging));$("atcSpatialEditor").hidden=!arranging;
+  $("atcSpatialView").textContent=mode==="fan"?"Grid view":"Fan view";list.replaceChildren();
+  if(arranging)children.forEach((item,i)=>{const row=d.createElement("div");row.className="spatial-edit-row";const label=button(title(item),()=>{selected=item.id;render()});label.setAttribute("aria-pressed",String(selected===item.id));const up=button("↑",()=>apply({kind:"move",id:item.id,parent:path.at(-1),index:i-1})),down=button("↓",()=>apply({kind:"move",id:item.id,parent:path.at(-1),index:i+1}));up.setAttribute("aria-label","Move "+title(item)+" earlier");down.setAttribute("aria-label","Move "+title(item)+" later");up.disabled=i===0;down.disabled=i===children.length-1;row.append(label,up,down);list.append(row)});
+  const dest=$("atcSpatialDestination");dest.replaceChildren();folders(layout).forEach(f=>{const o=d.createElement("option");o.value=f.id;o.textContent=f.label;dest.append(o)});
+  const found=selected&&locate(layout,selected);$("atcSpatialMove").disabled=!found;$("atcSpatialRemove").disabled=!found;$("atcSpatialRename").disabled=!found||found.node.type!=="folder";
+  $("atcSpatialSelected").textContent=found?"Selected: "+title(found.node):"Select an item to arrange.";
+  if(focus)stage.querySelector("button")?.focus({preventScroll:true});
+ }
+ function open(){if(!dialog.open)dialog.showModal();render();$("atcSpatialClose").focus()}
+ w.ATCOpenSpatial=open;
+ $("atcSpatialOpen").addEventListener("click",open);
+ $("atcSpatialFromCompass")?.addEventListener("click",()=>{w.ATCSpatialLegacy?.(false);open()});
+ $("atcSpatialClose").addEventListener("click",()=>dialog.close());
+ $("atcSpatialLegacy").addEventListener("click",()=>{dialog.close();w.ATCSpatialLegacy?.(true)});
+ $("atcSpatialUp").addEventListener("click",()=>{if(path.length>1)path.pop();page=0;selected=null;render(true)});
+ $("atcSpatialPrev").addEventListener("click",()=>{page--;render(true)});$("atcSpatialNext").addEventListener("click",()=>{page++;render(true)});
+ $("atcSpatialView").addEventListener("click",()=>{mode=mode==="fan"?"grid":"fan";page=0;render()});
+ $("atcSpatialArrange").addEventListener("click",()=>{arranging=!arranging;selected=null;render()});
+ const picker=$("atcSpatialTool");Object.entries(TOOLS).forEach(([value,label])=>{const o=d.createElement("option");o.value=value;o.textContent=label;picker.append(o)});
+ $("atcSpatialAddFolder").addEventListener("click",()=>{const input=$("atcSpatialName");if(!nameOk(input.value)){tell("Enter a folder name (1–64 characters).");return}apply({kind:"addFolder",parent:path.at(-1),id:id(),name:input.value});input.value=""});
+ $("atcSpatialAddTool").addEventListener("click",()=>apply({kind:"addTool",parent:path.at(-1),id:id(),tool:picker.value}));
+ $("atcSpatialMove").addEventListener("click",()=>{if(selected){const parent=$("atcSpatialDestination").value;apply({kind:"move",id:selected,parent});selected=null;render()}});
+ $("atcSpatialRename").addEventListener("click",()=>{if(selected)apply({kind:"rename",id:selected,name:$("atcSpatialName").value})});
+ $("atcSpatialRemove").addEventListener("click",()=>{if(selected){apply({kind:"remove",id:selected});selected=null;render()}});
+ $("atcSpatialReset").addEventListener("click",()=>{if(w.confirm("Reset only this session's launcher arrangement?")){layout=defaults();path=["root"];page=0;selected=null;render();tell("Default arrangement restored.")}});
+ $("atcSpatialExport").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(validate(layout),null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=d.createElement("a");a.href=url;a.download="astrian-layout.json";a.click();w.setTimeout(()=>URL.revokeObjectURL(url),1000);tell("Layout exported. No journal or research contents included; folder names are included.")});
+ $("atcSpatialImport").addEventListener("change",async e=>{pending=null;$("atcSpatialInstall").disabled=true;const f=e.target.files?.[0];if(!f)return;try{if(f.size>65536)throw Error("Layout file too large");pending=validate(JSON.parse(await f.text()));tell("Reviewed layout: "+pending.name+". Install replaces only the launcher arrangement.");$("atcSpatialInstall").disabled=false}catch(err){tell(err.message)}});
+ $("atcSpatialInstall").addEventListener("click",()=>{if(!pending)return;layout=validate(pending);pending=null;$("atcSpatialInstall").disabled=true;$("atcSpatialImport").value="";path=["root"];page=0;selected=null;render();tell("Layout installed in this session.")});
+ w.addEventListener("resize",()=>{if(dialog.open)render()});
+ dialog.addEventListener("close",()=>{dragged=null});
+}
+return Object.freeze({defaults,validate,locate,edit,folders,arc,mount});
+});
