@@ -16,7 +16,7 @@ function run(fullRows,selection,queries,A,D,options={}){
  const selected=fullRows.filter(r=>scope.has(r[0]));if(selected.length!==scope.size||selected.some((r,i)=>r[0]!==selection[i]))throw Error("Selection must follow corpus order");
  const sourceBooks=D.index(fullRows,A),selectedByBook=new Map();
  for(const id of selection){const b=id.split(".")[0];if(!selectedByBook.has(b))selectedByBook.set(b,new Set());selectedByBook.get(b).add(id)}
- const results=[],counts={groups:0,intervals:0,triples:0,primeOrdinal:0,triplePrime:0,repeatedPrimeOrdinal:0,ordinalDividesVerse:0,equalWordPrimeInteriors:0,equalLetter:0,equalWord:0,coupled:0};
+ const results=[],counts={groups:0,intervals:0,triples:0,primeOrdinal:0,triplePrime:0,repeatedPrimeOrdinal:0,ordinalDividesVerse:0,equalWordPrimeInteriors:0,equalLetter:0,equalWord:0,coupled:0,distinctVerseCoupled:0,shiftedPaths:0};
  let used=0;
  for(const [book,data] of sourceBooks){
   const chosen=selectedByBook.get(book);if(!chosen)continue;
@@ -30,7 +30,7 @@ function run(fullRows,selection,queries,A,D,options={}){
   const add=(key,w)=>{if(!groups.has(key))groups.set(key,[]);groups.get(key).push(w)};
   if(options.census==="form"||options.census==="base"){for(const w of active)for(const k of options.census==="form"?[w.consonants]:baseIds(w))add(options.census+":"+k,w)}
   else for(const x of q){const k=x.mode+":"+x.value;groups.set(k,active.filter(w=>D.matches(w,x)))}
-  const stats=[],findings=[],regular=new Map(),intervalCache=new Map();
+  const stats=[],findings=[],regular=new Map(),shifted=new Map(),intervalCache=new Map();
   const count=(s,key)=>{s[key]++;counts[key]++};
   function interval(a,b){const words=b.bookWord-a.bookWord,letters=b.bookLetter-a.bookLetter,span=prefix[b.bookWord-1]-prefix[a.bookWord-1],interior=prefix[b.bookWord-1]-prefix[a.bookWord];const p=rank[letters]||null,ord=p===words,div=letters>0&&b.verseGematria%letters===0,et=A.letters(verseMap.get(b.verse)?.[words-1]?.[0]||"")==="את";return {from:point(a),to:point(b),words,letters,verses:b.bookVerse-a.bookVerse,span,interior,prime:{words:prime(words),letters:!!p,span:prime(span),interior:prime(interior),destinationVerse:prime(b.verseGematria)},letterPrimeOrdinal:p,primeOrdinal:ord,ordinalDividesVerse:ord&&div,etAtWordDistance:et,wordAddressEqualsEt:b.bookWord===401}}
   for(const [key,h] of groups){const s={key,occurrences:h.length,intervals:0,triples:0,primeOrdinal:0,triplePrime:0,repeatedPrimeOrdinal:0,ordinalDividesVerse:0,equalWordPrimeInteriors:0,equalLetter:0,equalWord:0};counts.groups++;let prev=null,intervals=[];
@@ -38,16 +38,22 @@ function run(fullRows,selection,queries,A,D,options={}){
     if(x.primeOrdinal||x.prime.words&&x.prime.letters&&x.prime.span) findings.push({type:"interval",key,interval:x});
     if(prev){count(s,"triples");const ew=prev.words===x.words,el=prev.letters===x.letters,ep=ew&&prev.prime.interior&&x.prime.interior,rp=ew&&el&&x.primeOrdinal;
      if(ew)count(s,"equalWord");if(el)count(s,"equalLetter");if(ep)count(s,"equalWordPrimeInteriors");if(rp)count(s,"repeatedPrimeOrdinal");
-     if(ew||el){const t={type:"triple",key,first:prev,second:x,equalWord:ew,equalLetter:el,primeInteriors:ep,repeatedPrimeOrdinal:rp};findings.push(t);const signature=[prev.from.verse,prev.to.verse,x.to.verse].join("|");if(!regular.has(signature))regular.set(signature,[]);regular.get(signature).push(t)}
+     const t={type:"triple",key,first:prev,second:x,equalWord:ew,equalLetter:el,primeInteriors:ep,repeatedPrimeOrdinal:rp},vs=[prev.from.verse,prev.to.verse,x.to.verse],signature=vs.join("|");
+     if(ew||el){findings.push(t);if(!regular.has(signature))regular.set(signature,[]);regular.get(signature).push(t)}
+     if(new Set(vs).size===3){const sig=signature+"|"+prev.words+"|"+x.words;if(!shifted.has(sig))shifted.set(sig,[]);shifted.get(sig).push(t)}
     }prev=x
    }stats.push(s);if(!options.census)intervalCache.set(key,intervals)
   }
   const coupled=[];
   // Same three ordered verse addresses, different lexical populations. No implied independent evidence for overlapping populations.
-  for(const [signature,ts] of regular){for(let i=0;i<ts.length;i++)for(let j=i+1;j<ts.length;j++){const a=ts[i],b=ts[j];if(a.key===b.key)continue;if(!(a.equalWord&&b.equalLetter||a.equalLetter&&b.equalWord))continue;counts.coupled++;coupled.push({signature,first:a,second:b,distinctVerses:new Set(signature.split("|")).size===3})}}
-  results.push({book,scope:active.length,stats,findings,coupled,intervals:options.census?undefined:Object.fromEntries(intervalCache)});
+  for(const [signature,ts] of regular){for(let i=0;i<ts.length;i++)for(let j=i+1;j<ts.length;j++){const a=ts[i],b=ts[j];if(a.key===b.key)continue;if(!(a.equalWord&&b.equalLetter||a.equalLetter&&b.equalWord))continue;counts.coupled++;const distinctVerses=new Set(signature.split("|")).size===3;if(distinctVerses)counts.distinctVerseCoupled++;coupled.push({signature,first:a,second:b,distinctVerses})}}
+  const shiftedPaths=[];
+  for(const ts of shifted.values())for(let i=0;i<ts.length;i++)for(let j=i+1;j<ts.length;j++){const a=ts[i],b=ts[j],offset=b.first.from.bookWord-a.first.from.bookWord;if(a.key===b.key||!offset)continue;
+   // Equal word differences imply the same signed displacement at every point.
+   counts.shiftedPaths++;shiftedPaths.push({signature:[a.first.from.verse,a.first.to.verse,a.second.to.verse].join("|"),first:a,second:b,wordOffset:offset,letterOffsets:[b.first.from.bookLetter-a.first.from.bookLetter,b.first.to.bookLetter-a.first.to.bookLetter,b.second.to.bookLetter-a.second.to.bookLetter]})}
+  results.push({book,scope:active.length,stats,findings,coupled,shiftedPaths,intervals:options.census?undefined:Object.fromEntries(intervalCache)});
  }
- return {schema:"aes.atc.coupled-traversal/1",selection:[...selection],queries:q,census:options.census||null,counts,books:results,method:"Book-absolute consonant and word starts from complete supplied books; selected consecutive occurrences only; no cross-book or noncontiguous spans. Span includes origin excludes destination; interior excludes both. Coupling requires identical ordered verse triples and complementary regular word/letter spacing; overlap and grammar may explain results. Census is descriptive; not a significance test."};
+ return {schema:"aes.atc.coupled-traversal/1",selection:[...selection],queries:q,census:options.census||null,counts,books:results,method:"Book-absolute consonant and word starts from complete supplied books; selected consecutive occurrences only; no cross-book or noncontiguous spans. Span includes origin excludes destination; interior excludes both. Coupling requires identical ordered verse triples and complementary regular word/letter spacing; shifted paths share both word gaps and a nonzero displacement over three distinct verses. Overlapping windows are not independent discoveries; grammar may explain results. Census is descriptive; not a significance test."};
 }
 return Object.freeze({prime,primeIndex,parse,run,baseIds});
 });
