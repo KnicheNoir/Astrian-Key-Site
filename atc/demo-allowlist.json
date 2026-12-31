@@ -1,11 +1,11 @@
 {
   "schema": "aes.atc.demo-allowlist/1",
-  "sourceCommit": "c370864c0cdde73e886bf6667aee69fa626e9834",
+  "sourceCommit": "0a53f503b7902a564fac8c64d2fc654411074d1d",
   "files": [
     {
       "path": "atc/app.js",
-      "sha": "d547c7e0dbb3062f14da8bf24d9cd6089f3216a0",
-      "size": 18250
+      "sha": "2c6ac702ff1afaa644a847c1175a195f847a262c",
+      "size": 19226
     },
     {
       "path": "atc/atelier-ui.js",
@@ -16,6 +16,11 @@
       "path": "atc/atelier.js",
       "sha": "ad302ab16738f2e2bb2177ae1619f520959493fc",
       "size": 2335
+    },
+    {
+      "path": "atc/contextual-apprentice.js",
+      "sha": "3034ea2080bf2898c45f87b9d0a10835c39bdbae",
+      "size": 4219
     },
     {
       "path": "atc/data/1Chr.json",
@@ -254,8 +259,8 @@
     },
     {
       "path": "atc/index.html",
-      "sha": "e16b3a56ce9aea04ebf383045ed6707e6a5d4235",
-      "size": 184640
+      "sha": "ae20f4a58045f408426f445df9876e17ab650e35",
+      "size": 186169
     },
     {
       "path": "atc/lexical-distance-ui.js",
