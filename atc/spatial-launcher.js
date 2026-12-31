@@ -30,7 +30,12 @@ function edit(layout,action){
  if(action.kind==="renameLayout"){next.name=action.name}
  else if(action.kind==="addFolder"){dest(action.parent).children.push(folder(action.id,action.name,[]))}
  else if(action.kind==="addTool"){dest(action.parent).children.push({id:action.id,type:"tool",tool:action.tool})}
- else {
+ else if(action.kind==="group"){
+  const a=locate(next,action.source),b=locate(next,action.target);
+  if(!a||!b||a.node===b.node||!a.parent||a.parent!==b.parent||a.node.type!=="tool"||b.node.type!=="tool")throw Error("Choose two instruments in the same folder");
+  const siblings=a.parent.children,first=Math.min(siblings.indexOf(a.node),siblings.indexOf(b.node)),members=siblings.filter(n=>n===a.node||n===b.node);
+  a.parent.children=siblings.filter(n=>!members.includes(n));a.parent.children.splice(first,0,folder(action.id,action.name,members));
+ } else {
   const found=locate(next,action.id);if(!found||!found.parent)throw Error("Item unavailable");
   const {node,parent}=found,idx=parent.children.indexOf(node);
   if(action.kind==="rename"){if(node.type!=="folder")throw Error("Only folders can be renamed");node.name=action.name}
@@ -48,21 +53,33 @@ function edit(layout,action){
 }
 function folders(root){const out=[{id:"root",label:root.name}];function walk(n,p){for(const f of n.children)if(f.type==="folder"){const label=p+" / "+f.name;out.push({id:f.id,label});walk(f,label)}}walk(root,root.name);return out}
 function arc(n,i){const u=n===1?0:2*i/(n-1)-1;return {x:50+u*34,y:25+Math.abs(u)**1.7*23,turn:u*27,tilt:u*7}}
+function dropAction(layout,source,target,zone,newId){
+ const a=locate(layout,source),b=locate(layout,target);
+ if(!a||!b||a.node===b.node||!a.parent||a.parent!==b.parent)return null;
+ if(zone==="center"&&b.node.type==="folder")return {kind:"move",id:source,parent:target};
+ if(zone==="center"&&a.node.type==="tool"&&b.node.type==="tool")return {kind:"group",source,target,id:newId,name:"New folder"};
+ const siblings=a.parent.children.filter(n=>n!==a.node),index=siblings.indexOf(b.node);
+ return {kind:"move",id:source,parent:a.parent===layout?"root":a.parent.id,index:index+(zone==="after"?1:0)};
+}
 function mount(w){
  const d=w.document,$=id=>d.getElementById(id),dialog=$("atcSpatial"),stage=$("atcSpatialStage"),list=$("atcSpatialArrangeList"),status=$("atcSpatialStatus");
  if(!dialog||!stage||!list||!status)return;
- let layout=defaults(),path=["root"],page=0,selected=null,arranging=false,mode="fan",pending=null,counter=0,dragged=null,importGeneration=0;
+ let layout=defaults(),path=["root"],page=0,selected=null,arranging=false,mode="fan",pending=null,counter=0,dragged=null,importGeneration=0,undoStack=[],lastInstrument=null,press=null,suppressClickUntil=0;
+ const slot=$("atcWorkspaceSlot");
+ if(slot)slot.append(dialog);
+ const remember=()=>{undoStack.push({layout,path:[...path],page});if(undoStack.length>30)undoStack.shift()};
+ const undo=()=>{const prior=undoStack.pop();if(!prior)return;layout=prior.layout;path=prior.path;page=prior.page;selected=null;render();tell("Previous arrangement restored.")};
  const tell=t=>status.textContent=t;
  const button=(label,action)=>{const b=d.createElement("button");b.type="button";b.textContent=label;b.addEventListener("click",action);return b};
  const current=()=>locate(layout,path.at(-1))?.node||layout;
  const id=()=>{let s;do{s="item-"+(++counter)}while(locate(layout,s));return s};
  const title=n=>n.type==="folder"?n.name:TOOLS[n.tool];
- const apply=a=>{try{layout=edit(layout,a);render();tell("Layout updated in this session.")}catch(e){tell(e.message)}};
+ const apply=a=>{try{const next=edit(layout,a);remember();layout=next;render();tell(a.kind==="group"?"Folder created. You can rename it or undo.":"Layout updated in this session. Undo is available.")}catch(e){tell(e.message)}};
  function goto(n){
   if(arranging){selected=n.id;render();return}
   if(n.type==="folder"){path.push(n.id);page=0;selected=null;render(true);return}
   if(typeof w.ATCSpatialNavigate!=="function"){tell("Instrument navigation unavailable.");return}
-  dialog.close();if(!w.ATCSpatialNavigate(n.tool))tell("Instrument unavailable.");
+  if(!w.ATCSpatialNavigate(n.tool))tell("Instrument unavailable.");
  }
  function glyph(n){
   const s=d.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 60 60");s.setAttribute("aria-hidden","true");s.setAttribute("focusable","false");
@@ -90,7 +107,7 @@ function mount(w){
    b.addEventListener("dragstart",e=>{if(!arranging){e.preventDefault();return}dragged=item.id;e.dataTransfer.setData("text/plain",item.id);e.dataTransfer.effectAllowed="move"});
    b.addEventListener("dragend",()=>{dragged=null});
    b.addEventListener("dragover",e=>{if(arranging&&dragged&&dragged!==item.id)e.preventDefault()});
-   b.addEventListener("drop",e=>{e.preventDefault();const from=dragged;dragged=null;if(!arranging||!from||from===item.id)return;const source=locate(layout,from);if(!source||source.parent!==current())return;const idx=children.indexOf(item);apply({kind:"move",id:from,parent:path.at(-1),index:idx})});
+   b.addEventListener("drop",e=>{e.preventDefault();const from=dragged;dragged=null;if(!arranging||!from||from===item.id)return;const source=locate(layout,from);if(!source||source.parent!==current())return;const q=b.getBoundingClientRect(),u=(e.clientX-q.left)/Math.max(1,q.width),zone=u<.23?"before":u>.77?"after":"center";const a=dropAction(layout,from,item.id,zone,id());if(a)apply(a)});
   });
   if(!visible.length){const p=d.createElement("p");p.className="spatial-empty";p.textContent="Empty folder. Choose Arrange to add instruments.";stage.append(p)}
   $("atcSpatialPage").textContent=(page+1)+" / "+pages;$("atcSpatialPrev").disabled=page===0;$("atcSpatialNext").disabled=page>=pages-1;
@@ -100,14 +117,31 @@ function mount(w){
   const dest=$("atcSpatialDestination");dest.replaceChildren();folders(layout).forEach(f=>{const o=d.createElement("option");o.value=f.id;o.textContent=f.label;dest.append(o)});
   const found=selected&&locate(layout,selected);$("atcSpatialMove").disabled=!found;$("atcSpatialRemove").disabled=!found;$("atcSpatialRename").disabled=!found||found.node.type!=="folder";
   $("atcSpatialSelected").textContent=found?"Selected: "+title(found.node):"Select an item to arrange.";
+  $("atcSpatialUndo").disabled=!undoStack.length;
+  $("atcSpatialClose").disabled=!lastInstrument;
   if(focus)stage.querySelector("button")?.focus({preventScroll:true});
  }
- function open(){if(!dialog.open)dialog.showModal();render();$("atcSpatialClose").focus()}
+ function showHome(){d.body.dataset.atcRoom="home";if(!dialog.open)dialog.show();render()}
+ function open(){if(d.body.dataset.atcRoom!=="home")w.ATCSpatialNavigate?.("welcomeGuide");showHome();stage.scrollIntoView({block:"nearest"});}
+ function room(target){
+  if(target==="welcomeGuide"){showHome();return}
+  if(!Object.hasOwn(TOOLS,target))return;
+  lastInstrument=target;d.body.dataset.atcRoom="instrument";if(dialog.open)dialog.close();
+  $("atcHomeResume").textContent="Resume "+TOOLS[target];$("atcHomeResume").disabled=false;
+ }
+ d.addEventListener("atc:instrument-revealed",e=>room(e.detail?.id));
+ w.addEventListener("hashchange",()=>room(w.location.hash.slice(1)));
+ $("atcHomeResume").addEventListener("click",()=>{if(lastInstrument)w.ATCSpatialNavigate?.(lastInstrument)});
+ $("atcSpatialUndo").addEventListener("click",undo);
+ $("atcHomeGuide").addEventListener("click",()=>{const guide=$("atcOptionalGuide");guide.open=!guide.open;if(guide.open)guide.scrollIntoView({block:"nearest"})});
+ const search=$("atcHomeSearch"),results=$("atcHomeSearchResults");
+ search.addEventListener("input",()=>{results.replaceChildren();const query=search.value.trim().toLowerCase();if(!query)return;for(const [key,label] of Object.entries(TOOLS).filter(([key,label])=>(key+" "+label).toLowerCase().includes(query))){results.append(button(label,()=>{search.value="";results.replaceChildren();w.ATCSpatialNavigate?.(key)}))}if(!results.children.length)results.textContent="No matching instrument."});
+ d.querySelectorAll("[data-home-instrument]").forEach(b=>b.addEventListener("click",()=>w.ATCSpatialNavigate?.(b.dataset.homeInstrument)));
  w.ATCOpenSpatial=open;
  $("atcSpatialOpen").addEventListener("click",open);
  $("atcSpatialFromCompass")?.addEventListener("click",()=>{w.ATCSpatialLegacy?.(false);open()});
- $("atcSpatialClose").addEventListener("click",()=>dialog.close());
- $("atcSpatialLegacy").addEventListener("click",()=>{dialog.close();w.ATCSpatialLegacy?.(true)});
+ $("atcSpatialClose").addEventListener("click",()=>{if(lastInstrument)w.ATCSpatialNavigate?.(lastInstrument)});
+ $("atcSpatialLegacy").addEventListener("click",()=>w.ATCSpatialLegacy?.(true));
  $("atcSpatialUp").addEventListener("click",()=>{if(path.length>1)path.pop();page=0;selected=null;render(true)});
  $("atcSpatialPrev").addEventListener("click",()=>{page--;render(true)});$("atcSpatialNext").addEventListener("click",()=>{page++;render(true)});
  $("atcSpatialView").addEventListener("click",()=>{mode=mode==="fan"?"grid":"fan";page=0;render()});
@@ -119,12 +153,29 @@ function mount(w){
  $("atcSpatialMove").addEventListener("click",()=>{if(selected){const parent=$("atcSpatialDestination").value;apply({kind:"move",id:selected,parent});selected=null;render()}});
  $("atcSpatialRename").addEventListener("click",()=>{if(selected)apply({kind:"rename",id:selected,name:$("atcSpatialName").value})});
  $("atcSpatialRemove").addEventListener("click",()=>{if(selected){apply({kind:"remove",id:selected});selected=null;render()}});
- $("atcSpatialReset").addEventListener("click",()=>{if(w.confirm("Reset only this session's launcher arrangement?")){layout=defaults();path=["root"];page=0;selected=null;render();tell("Default arrangement restored.")}});
+ $("atcSpatialReset").addEventListener("click",()=>{if(w.confirm("Reset only this session's launcher arrangement?")){remember();layout=defaults();path=["root"];page=0;selected=null;render();tell("Default arrangement restored. Undo is available.")}});
  $("atcSpatialExport").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(validate(layout),null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=d.createElement("a");a.href=url;a.download="astrian-layout.json";a.click();w.setTimeout(()=>URL.revokeObjectURL(url),1000);tell("Layout exported. No journal or research contents included; folder names are included.")});
  $("atcSpatialImport").addEventListener("change",async e=>{const generation=++importGeneration;pending=null;$("atcSpatialInstall").disabled=true;const f=e.target.files?.[0];if(!f)return;try{if(f.size>65536)throw Error("Layout file too large");const candidate=validate(JSON.parse(await f.text()));if(generation!==importGeneration)return;pending=candidate;tell("Reviewed layout: "+pending.name+". Install replaces only the launcher arrangement.");$("atcSpatialInstall").disabled=false}catch(err){if(generation===importGeneration)tell(err.message)}});
- $("atcSpatialInstall").addEventListener("click",()=>{if(!pending)return;layout=validate(pending);pending=null;$("atcSpatialInstall").disabled=true;$("atcSpatialImport").value="";path=["root"];page=0;selected=null;render();tell("Layout installed in this session.")});
+ $("atcSpatialInstall").addEventListener("click",()=>{if(!pending)return;remember();layout=validate(pending);pending=null;$("atcSpatialInstall").disabled=true;$("atcSpatialImport").value="";path=["root"];page=0;selected=null;render();tell("Layout installed in this session.")});
  w.addEventListener("resize",()=>{if(dialog.open)render()});
  dialog.addEventListener("close",()=>{dragged=null});
+ // Deliberate long press: direct touch editing, no required Arrange mode.
+ const stopPress=()=>{if(press)w.clearTimeout(press.timer);press=null;stage.querySelector(".spatial-drag-ghost")?.remove();stage.querySelectorAll("[data-drop]").forEach(n=>n.removeAttribute("data-drop"));stage.removeAttribute("data-holding")};
+ function targetAt(e){const b=d.elementFromPoint(e.clientX,e.clientY)?.closest(".spatial-tile");if(!b||!stage.contains(b)||b.dataset.item===press?.id)return null;const r=b.getBoundingClientRect(),u=(e.clientX-r.left)/Math.max(1,r.width);return {b,zone:u<.23?"before":u>.77?"after":"center"}}
+ stage.addEventListener("pointerdown",e=>{const b=e.target.closest(".spatial-tile");if(!b||!e.isPrimary||e.button!==0||press||arranging&&e.pointerType==="mouse")return;press={id:b.dataset.item,pointer:e.pointerId,x:e.clientX,y:e.clientY,held:false,moved:false,timer:null};
+  press.timer=w.setTimeout(()=>{if(!press||press.moved)return;press.held=true;stage.dataset.holding=press.id;try{stage.setPointerCapture(press.pointer)}catch{};tell("Move over a folder to add, over a tool to group, or to an edge to reorder. Release here for edit controls.")},430)
+ });
+ stage.addEventListener("pointermove",e=>{if(!press||press.pointer!==e.pointerId)return;const dx=e.clientX-press.x,dy=e.clientY-press.y;if(Math.hypot(dx,dy)>12){press.moved=true;if(!press.held)w.clearTimeout(press.timer)}
+  if(!press.held)return;e.preventDefault();const q=stage.getBoundingClientRect();let ghost=stage.querySelector(".spatial-drag-ghost");if(!ghost){ghost=d.createElement("div");ghost.className="spatial-drag-ghost";ghost.setAttribute("aria-hidden","true");ghost.textContent=title(locate(layout,press.id).node);stage.append(ghost)}ghost.style.left=(e.clientX-q.left)+"px";ghost.style.top=(e.clientY-q.top)+"px";
+  stage.querySelectorAll("[data-drop]").forEach(n=>n.removeAttribute("data-drop"));const hit=targetAt(e);if(hit)hit.b.dataset.drop=hit.zone;
+ });
+ stage.addEventListener("pointerup",e=>{if(!press||press.pointer!==e.pointerId)return;const p=press,hit=targetAt(e),dx=e.clientX-p.x,dy=e.clientY-p.y;stopPress();
+  if(p.held){suppressClickUntil=Date.now()+650;if(hit){const action=dropAction(layout,p.id,hit.b.dataset.item,hit.zone,id());if(action){apply(action);return}}arranging=true;selected=p.id;render();tell("Edit this item, or tap Done to return to exploration.")}
+  else if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.4){suppressClickUntil=Date.now()+650;page+=dx<0?1:-1;render(true)}
+ });
+ for(const name of ["pointercancel","lostpointercapture"])stage.addEventListener(name,e=>{if(press?.pointer===e.pointerId)stopPress()});
+ stage.addEventListener("click",e=>{if(e.detail>0&&Date.now()<suppressClickUntil){e.preventDefault();e.stopImmediatePropagation()}},true);
+ if(!w.location.hash||w.location.hash==="#welcomeGuide")showHome();else room(w.location.hash.slice(1));
 }
-return Object.freeze({defaults,validate,locate,edit,folders,arc,mount});
+return Object.freeze({defaults,validate,locate,edit,folders,arc,dropAction,mount});
 });
