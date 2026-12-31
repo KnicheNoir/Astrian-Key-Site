@@ -1,6 +1,6 @@
 {
   "schema": "aes.atc.demo-allowlist/1",
-  "sourceCommit": "f2fcd6e9ffaf01ad4601eeabf0eec87b227e62ec",
+  "sourceCommit": "02509d07104a9644a73c4ae9f927d585baa79fc6",
   "files": [
     {
       "path": "atc/app.js",
@@ -263,9 +263,19 @@
       "size": 28817
     },
     {
+      "path": "atc/gap-discovery-ui.js",
+      "sha": "303f557cf9e5f38b6d8193b3ad99ed0ae00b8f24",
+      "size": 5284
+    },
+    {
+      "path": "atc/gap-discovery.js",
+      "sha": "5ef71923fa0666bdc9bf7103f3a241fbeb5ea7ed",
+      "size": 3792
+    },
+    {
       "path": "atc/index.html",
-      "sha": "c050c3f3d2c9148ac701957a22d21b61bb000d95",
-      "size": 196771
+      "sha": "6ef49ca8603f5d84cb0ee3da17ae93d2329ed534",
+      "size": 201087
     },
     {
       "path": "atc/lexical-distance-ui.js",
