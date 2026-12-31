@@ -1,0 +1,1 @@
+"use strict";importScripts("engine.js","lexical-distance.js","coupled-traversal.js");self.onmessage=e=>{try{const x=e.data;self.postMessage({result:ATCCoupled.run(x.rows,x.selection,x.queries,ATC,ATCDistance,{census:x.census})})}catch(err){self.postMessage({error:String(err.message||err)})}};
