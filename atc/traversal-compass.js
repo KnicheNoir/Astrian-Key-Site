@@ -50,7 +50,7 @@ function mount(w){
  function open(){if(!modal.open)modal.showModal();const now=fresh();if(!route||!now||route.contextKey!==now.key)reset();else render();$("atcTraceClose").focus()}
  w.ATCOpenTraversal=open;
  $("atcTraceOpen").addEventListener("click",open);
- $("atcTraceFromSpatial").addEventListener("click",()=>{$("atcSpatial").close();open()});
+ $("atcTraceFromSpatial").addEventListener("click",()=>{if(d.body.dataset.atcRoom!=="home")$("atcSpatial").close();open()});
  $("atcTraceFromCompass").addEventListener("click",()=>{w.ATCSpatialLegacy?.(false);open()});
  $("atcTraceClose").addEventListener("click",()=>modal.close());
  $("atcTraceUndo").addEventListener("click",()=>{if(check()&&route.steps.length){route={...route,steps:route.steps.slice(0,-1)};render();tell("One observation removed from this route.")}});
