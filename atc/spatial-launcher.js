@@ -9,6 +9,9 @@ folder("f-read","Explore",["welcomeGuide","territory","subject","translationOver
 folder("f-analyze","Investigate",[tool("verseConstellation"),folder("f-pattern","Letter paths",["sequenceCartography","elsSweep","relationalCartography","relationalELS","wordEdges","tripletAtlas"].map(tool)),tool("lexicalDistance"),tool("discovery"),tool("observatory"),tool("constellation"),tool("sourceMethod")]),
 folder("f-create","Create",["art","atelier","toolStudio"].map(tool)),tool("researchJournal")]});
 const nameOk=s=>typeof s==="string"&&s.trim().length>0&&s.length<=64&&!/[\u0000-\u001f\u007f]/.test(s);
+const STYLE_DEFAULT=Object.freeze({backdrop:"ocean",icons:"pearl",motion:"unfold",glyphSize:"standard"});
+const STYLE_VALUES=Object.freeze({backdrop:["ocean","violet","obsidian"],icons:["pearl","copper","jade"],motion:["unfold","fold","still"],glyphSize:["compact","standard","large"]});
+function appearance(v){if(!v||typeof v!=="object"||Array.isArray(v))throw Error("Invalid appearance");const a={};for(const [k,values] of Object.entries(STYLE_VALUES)){const value=v[k]??STYLE_DEFAULT[k];if(!values.includes(value))throw Error("Invalid "+k);a[k]=value}return a}
 function validate(v){
  if(!v||v.schema!=="aes.atc.spatial-layout/1"||!nameOk(v.name)||!Array.isArray(v.children))throw Error("Invalid layout");
  let count=0;const ids=new Set();
@@ -17,17 +20,18 @@ function validate(v){
   return list.map(n=>{
    if(++count>100||!n||typeof n.id!=="string"||!/^[A-Za-z0-9_-]{1,72}$/.test(n.id)||n.id==="root"||ids.has(n.id))throw Error("Invalid or duplicate item");
    ids.add(n.id);
-   if(n.type==="tool"&&Object.hasOwn(TOOLS,n.tool))return {id:n.id,type:"tool",tool:n.tool};
+   if(n.type==="tool"&&Object.hasOwn(TOOLS,n.tool)){const t={id:n.id,type:"tool",tool:n.tool};if(n.label!==undefined){if(!nameOk(n.label))throw Error("Invalid shortcut label");t.label=n.label.trim()}return t}
    if(n.type==="folder"&&nameOk(n.name))return {id:n.id,type:"folder",name:n.name.trim(),children:clean(n.children,depth+1)};
    throw Error("Unknown instrument or invalid folder");
   });
  }
- return {schema:v.schema,name:v.name.trim(),children:clean(v.children,0)};
+ const result={schema:v.schema,name:v.name.trim(),children:clean(v.children,0)};if(v.appearance!==undefined)result.appearance=appearance(v.appearance);return result;
 }
 function locate(root,id){if(id==="root")return {node:root,parent:null};function walk(p){for(const n of p.children){if(n.id===id)return {node:n,parent:p};if(n.type==="folder"){const found=walk(n);if(found)return found}}return null}return walk(root)}
 function edit(layout,action){
  const next=validate(layout),dest=id=>{const n=locate(next,id)?.node;if(!n||!Array.isArray(n.children))throw Error("Folder unavailable");return n};
  if(action.kind==="renameLayout"){next.name=action.name}
+ else if(action.kind==="appearance"){next.appearance=appearance({...next.appearance,...action.values})}
  else if(action.kind==="addFolder"){dest(action.parent).children.push(folder(action.id,action.name,[]))}
  else if(action.kind==="addTool"){dest(action.parent).children.push({id:action.id,type:"tool",tool:action.tool})}
  else if(action.kind==="group"){
@@ -38,7 +42,7 @@ function edit(layout,action){
  } else {
   const found=locate(next,action.id);if(!found||!found.parent)throw Error("Item unavailable");
   const {node,parent}=found,idx=parent.children.indexOf(node);
-  if(action.kind==="rename"){if(node.type!=="folder")throw Error("Only folders can be renamed");node.name=action.name}
+  if(action.kind==="rename"){if(node.type==="folder")node.name=action.name;else node.label=action.name}
   else if(action.kind==="remove"){if(node.type==="folder"&&node.children.length)throw Error("Move the folder's contents first");parent.children.splice(idx,1)}
   else if(action.kind==="move"){
    const target=dest(action.parent);
@@ -74,7 +78,7 @@ function mount(w){
  const button=(label,action)=>{const b=d.createElement("button");b.type="button";b.textContent=label;b.addEventListener("click",action);return b};
  const current=()=>locate(layout,path.at(-1))?.node||layout;
  const id=()=>{let s;do{s="item-"+(++counter)}while(locate(layout,s));return s};
- const title=n=>n.type==="folder"?n.name:TOOLS[n.tool];
+ const title=n=>n.type==="folder"?n.name:n.label||TOOLS[n.tool];
  const apply=a=>{try{const next=edit(layout,a);remember();layout=next;render();tell(a.kind==="group"?"Folder created. You can rename it or undo.":"Layout updated in this session. Undo is available.")}catch(e){tell(e.message)}};
  function goto(n){
   if(arranging){selected=n.id;render();return}
@@ -116,8 +120,9 @@ function mount(w){
   $("atcSpatialView").textContent=mode==="fan"?"Grid view":"Fan view";list.replaceChildren();
   if(arranging)children.forEach((item,i)=>{const row=d.createElement("div");row.className="spatial-edit-row";const label=button(title(item),()=>{selected=item.id;render()});label.setAttribute("aria-pressed",String(selected===item.id));const up=button("↑",()=>apply({kind:"move",id:item.id,parent:path.at(-1),index:i-1})),down=button("↓",()=>apply({kind:"move",id:item.id,parent:path.at(-1),index:i+1}));up.setAttribute("aria-label","Move "+title(item)+" earlier");down.setAttribute("aria-label","Move "+title(item)+" later");up.disabled=i===0;down.disabled=i===children.length-1;row.append(label,up,down);list.append(row)});
   const dest=$("atcSpatialDestination");dest.replaceChildren();folders(layout).forEach(f=>{const o=d.createElement("option");o.value=f.id;o.textContent=f.label;dest.append(o)});
-  const found=selected&&locate(layout,selected);$("atcSpatialMove").disabled=!found;$("atcSpatialRemove").disabled=!found;$("atcSpatialRename").disabled=!found||found.node.type!=="folder";
+  const found=selected&&locate(layout,selected);$("atcSpatialMove").disabled=!found;$("atcSpatialRemove").disabled=!found;$("atcSpatialRename").disabled=!found;
   $("atcSpatialSelected").textContent=found?"Selected: "+title(found.node):"Select an item to arrange.";
+  const style=appearance(layout.appearance||{});for(const [key,value] of Object.entries(style)){dialog.dataset[key]=value;const input=$("atcStyle"+key);input.value=value}
   $("atcSpatialUndo").disabled=!undoStack.length;
   $("atcSpatialClose").disabled=!lastInstrument;
   if(focus)stage.querySelector("button")?.focus({preventScroll:true});
@@ -136,6 +141,7 @@ function mount(w){
  $("guideReset").addEventListener("click",showHome);
  $("atcHomeResume").addEventListener("click",()=>{if(lastInstrument)w.ATCSpatialNavigate?.(lastInstrument)});
  $("atcSpatialUndo").addEventListener("click",undo);
+ for(const key of Object.keys(STYLE_VALUES))$("atcStyle"+key).addEventListener("change",e=>apply({kind:"appearance",values:{[key]:e.target.value}}));
  $("atcHomeGuide").addEventListener("click",()=>{const guide=$("atcOptionalGuide");guide.open=!guide.open;if(guide.open)guide.scrollIntoView({block:"nearest"})});
  const search=$("atcHomeSearch"),results=$("atcHomeSearchResults");
  const aliases={territory:"bible passage scripture verse genesis exodus read hebrew",subject:"light gold water dictionary english hebrew word meaning glossary",verseConstellation:"gematria numbers mathematics calculate values letters",sequenceCartography:"els hidden pattern skips",elsSweep:"els intervals skip",translationOverlay:"english editions compare",researchJournal:"notes discoveries save backup",art:"music piano sound visual color",toolStudio:"build tools widgets calculator clock",observatory:"verify evidence controls statistics",tripletAtlas:"exodus 72 names triplets",lexicalDistance:"compare distance words proximity"};
@@ -182,5 +188,5 @@ function mount(w){
  stage.addEventListener("click",e=>{if(e.detail>0&&Date.now()<suppressClickUntil){e.preventDefault();e.stopImmediatePropagation()}},true);
  if(!w.location.hash||w.location.hash==="#welcomeGuide")showHome();else room(w.location.hash.slice(1));
 }
-return Object.freeze({defaults,validate,locate,edit,folders,arc,dropAction,mount});
+return Object.freeze({defaults,validate,locate,edit,folders,arc,dropAction,appearance,mount});
 });
