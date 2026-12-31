@@ -44,7 +44,7 @@ def main():
         report["runtime_files"]=len(manifest["files"])
         report["runtime_bytes"]=contract["totalBytes"]
         run("builder-controls",[sys.executable,"atc/test-build-demo.py"])
-        run("command-loyalty-entitlement-controls",["node","--test","atc/premium-polish.test.cjs","atc/loyalty-kernel.test.cjs","atc/entitlement-kernel.test.cjs","atc/lexical-evidence-integrity.test.cjs"])
+        run("command-loyalty-entitlement-controls",["node","--test","atc/premium-polish.test.cjs","atc/loyalty-kernel.test.cjs","atc/entitlement-kernel.test.cjs","atc/spatial-launcher.test.cjs","atc/lexical-evidence-integrity.test.cjs"])
         run("corpus-regression",["node","atc/phase1-full.test.cjs"])
         package=out/"ATC-January.zip"
         run("build-release",[sys.executable,"atc/build-demo.py",str(package)])
