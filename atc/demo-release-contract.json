@@ -1,6 +1,6 @@
 {
   "schema": "aes.atc.release-contract/1",
-  "sourceCommit": "f2fcd6e9ffaf01ad4601eeabf0eec87b227e62ec",
+  "sourceCommit": "02509d07104a9644a73c4ae9f927d585baa79fc6",
   "files": [
     "atc/app.js",
     "atc/articulation.js",
@@ -54,6 +54,8 @@
     "atc/engine.js",
     "atc/exchange.js",
     "atc/founding-preview.html",
+    "atc/gap-discovery-ui.js",
+    "atc/gap-discovery.js",
     "atc/index.html",
     "atc/lexical-distance-ui.js",
     "atc/lexical-distance.js",
@@ -82,5 +84,5 @@
     "atc/word-edge-traversal-ui.js",
     "atc/word-edge-traversal.js"
   ],
-  "totalBytes": 15630014
+  "totalBytes": 15643406
 }
