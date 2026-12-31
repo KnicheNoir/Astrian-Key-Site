@@ -1,6 +1,6 @@
 "use strict";
 const test=require("node:test"),assert=require("node:assert/strict");
-const {defaults,validate,locate,edit,folders,arc}=require("./spatial-launcher.js");
+const {defaults,validate,locate,edit,folders,arc,dropAction}=require("./spatial-launcher.js");
 test("default layout preserves 21 known instrument references",()=>{let n=0;function walk(p){for(const x of p.children){if(x.type==="tool")n++;else walk(x)}}walk(validate(defaults()));assert.equal(n,21)});
 test("nested folder and instrument creation",()=>{let l=edit(defaults(),{kind:"addFolder",parent:"f-pattern",id:"new",name:"My paths"});l=edit(l,{kind:"addTool",parent:"new",id:"shortcut",tool:"elsSweep"});assert.equal(locate(l,"shortcut").parent.id,"new")});
 test("reorder in both directions",()=>{let l=defaults();let order=l.children.map(x=>x.id);l=edit(l,{kind:"move",id:order[0],parent:"root",index:2});assert.equal(l.children[2].id,order[0]);l=edit(l,{kind:"move",id:order[0],parent:"root",index:0});assert.deepEqual(l.children.map(x=>x.id),order)});
@@ -18,3 +18,10 @@ test("JSON round trip",()=>assert.deepEqual(validate(JSON.parse(JSON.stringify(d
 test("original layout not mutated",()=>{const l=defaults(),before=JSON.stringify(l);edit(l,{kind:"move",id:"f-create",parent:"root",index:0});assert.equal(JSON.stringify(l),before)});
 test("fan positions bounded and ordered",()=>{for(const n of [1,3,5]){let last=-1;for(let i=0;i<n;i++){const a=arc(n,i);assert.equal(a.x>last&&a.x>=16&&a.x<=84&&a.y>=25&&a.y<=48,true);last=a.x}}});
 test("folder paths include nested locations",()=>assert.equal(folders(defaults()).some(x=>x.label==="Astrian workspace / Investigate / Letter paths"),true));
+
+test("drop onto instrument creates folder, preserving sibling order",()=>{const old=defaults(),a=dropAction(old,"t-subject","t-territory","center","f-new"),next=edit(old,a);assert.equal(a.kind,"group");assert.deepEqual(locate(next,"f-new").node.children.map(n=>n.id),["t-territory","t-subject"]);assert.equal(locate(next,"f-new").parent.id,"f-read");assert.equal(locate(old,"f-new"),null)});
+test("drop into folder moves shortcut without copying",()=>{const old=defaults(),a=dropAction(old,"t-verseConstellation","f-pattern","center","unused"),next=edit(old,a);assert.equal(a.kind,"move");assert.equal(locate(next,"t-verseConstellation").parent.id,"f-pattern")});
+test("edge drops reorder rather than group",()=>{const old=defaults(),a=dropAction(old,"t-subject","t-territory","before","unused"),next=edit(old,a);assert.equal(a.kind,"move");assert.deepEqual(locate(next,"f-read").node.children.slice(0,3).map(n=>n.id),["t-welcomeGuide","t-subject","t-territory"])});
+test("root edge drops use reserved root identity correctly",()=>{const old=defaults(),a=dropAction(old,"f-create","f-read","before","unused"),next=edit(old,a);assert.equal(next.children[0].id,"f-create")});
+test("self, unrelated folder, and invalid drop zone refused",()=>{const old=defaults();assert.equal(dropAction(old,"t-subject","t-subject","center","new"),null);assert.equal(dropAction(old,"t-subject","t-art","center","new"),null);assert.equal(dropAction(old,"t-subject","t-territory","invalid","new"),null)});
+test("group guards reject duplicate identity and cross-folder members",()=>{assert.throws(()=>edit(defaults(),{kind:"group",source:"t-subject",target:"t-art",id:"new",name:"Bad"}));assert.throws(()=>edit(defaults(),{kind:"group",source:"t-subject",target:"t-territory",id:"f-read",name:"Bad"}))});
