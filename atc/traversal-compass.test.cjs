@@ -1,0 +1,16 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict");
+const {sector,begin,sample,append,receipt,DIRECTIONS}=require("./traversal-compass.js");
+test("eight compass bearings in clockwise order",()=>{for(let i=0;i<8;i++)assert.equal(sector(100*Math.sin(i*Math.PI/4),-100*Math.cos(i*Math.PI/4)),i)});
+test("dead zone and outer boundary",()=>{for(const [x,y] of [[0,0],[0,75],[155,0],[NaN,0],[Infinity,1]])assert.equal(sector(x,y),null)});
+test("continuous outward movement does not duplicate a step",()=>{let s=sample(begin(),0,-100);s=sample(s,100,0);assert.deepEqual(s.steps,[0])});
+test("return to origin rearms next direction",()=>{let s=begin();for(const [x,y] of [[0,-100],[0,0],[100,0],[0,0],[0,-100]])s=sample(s,x,y);assert.deepEqual(s.steps,[0,2,0])});
+test("gesture draft is independent of committed route",()=>{const r={contextKey:"a",steps:[4]},s=sample(begin(),100,0);assert.deepEqual(r.steps,[4]);assert.deepEqual(append(r,s.steps,"a").steps,[4,2]);assert.deepEqual(r.steps,[4])});
+test("source identity mismatch refused",()=>assert.throws(()=>append({contextKey:"a",steps:[]} ,[0],"b")));
+test("invalid directions and bound refused",()=>{for(const steps of [[8],[-1],[1.2],Array(33).fill(0)])assert.throws(()=>append({contextKey:"a",steps:[]},steps,"a"))});
+test("gesture bound",()=>{let s=begin();for(let i=0;i<40;i++){s=sample(s,0,0);s=sample(s,100,0)}assert.equal(s.steps.length,32)});
+const ctx={key:"a",word:{verse:"Gen.1.1",word:1},source:{blob:"fixture"},views:DIRECTIONS.map(x=>"fixture "+x)};
+test("equal endpoints do not collapse ordered paths",()=>{const a=receipt({contextKey:"a",steps:[0,2,4]},ctx),b=receipt({contextKey:"a",steps:[0,6,4]},ctx);assert.equal(a.steps.at(-1).view,b.steps.at(-1).view);assert.notDeepEqual(a,b)});
+test("repeat visits retained with ordinal and result",()=>{const r=receipt({contextKey:"a",steps:[0,4,0]},ctx);assert.deepEqual(r.steps.map(s=>s.ordinal),[1,2,3]);assert.equal(r.steps[2].result,"fixture Location")});
+test("receipt omits raw pointer samples",()=>{const r=receipt({contextKey:"a",steps:[0],points:[[11,22]]},ctx);assert.equal(Object.hasOwn(r,"points"),false);assert.equal(r.source.blob,"fixture")});
+test("stale context refused for export",()=>assert.throws(()=>receipt({contextKey:"b",steps:[0]},ctx)));
