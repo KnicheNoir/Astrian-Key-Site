@@ -1,6 +1,6 @@
 {
   "schema": "aes.atc.demo-allowlist/1",
-  "sourceCommit": "605e0ca22867dae4ece258867047c72d16458c4e",
+  "sourceCommit": "c370864c0cdde73e886bf6667aee69fa626e9834",
   "files": [
     {
       "path": "atc/app.js",
@@ -254,8 +254,8 @@
     },
     {
       "path": "atc/index.html",
-      "sha": "6cdfa4426155fbcf688aa4ffae7b0f97dcaf08b3",
-      "size": 177005
+      "sha": "e16b3a56ce9aea04ebf383045ed6707e6a5d4235",
+      "size": 184640
     },
     {
       "path": "atc/lexical-distance-ui.js",
@@ -329,8 +329,8 @@
     },
     {
       "path": "atc/spatial-launcher.js",
-      "sha": "a1cae22233514f140b1b8fe27ff9fa79317cb5f5",
-      "size": 15406
+      "sha": "85513426a95f8cea551c44cd0cb409bdc3ae9e88",
+      "size": 24227
     },
     {
       "path": "atc/translation-overlay-ui.js",
@@ -344,8 +344,8 @@
     },
     {
       "path": "atc/traversal-compass.js",
-      "sha": "a7f1f7f54524cb3a283c1004d5eb61df30f30597",
-      "size": 9280
+      "sha": "48942e82809f109b0f7b3c99cb80274d4ec848f0",
+      "size": 9365
     },
     {
       "path": "atc/triplets.js",
