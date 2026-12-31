@@ -54,6 +54,7 @@ function edit(layout,action){
 function folders(root){const out=[{id:"root",label:root.name}];function walk(n,p){for(const f of n.children)if(f.type==="folder"){const label=p+" / "+f.name;out.push({id:f.id,label});walk(f,label)}}walk(root,root.name);return out}
 function arc(n,i){const u=n===1?0:2*i/(n-1)-1;return {x:50+u*34,y:25+Math.abs(u)**1.7*23,turn:u*27,tilt:u*7}}
 function dropAction(layout,source,target,zone,newId){
+ if(!["before","center","after"].includes(zone))return null;
  const a=locate(layout,source),b=locate(layout,target);
  if(!a||!b||a.node===b.node||!a.parent||a.parent!==b.parent)return null;
  if(zone==="center"&&b.node.type==="folder")return {kind:"move",id:source,parent:target};
@@ -77,7 +78,7 @@ function mount(w){
  const apply=a=>{try{const next=edit(layout,a);remember();layout=next;render();tell(a.kind==="group"?"Folder created. You can rename it or undo.":"Layout updated in this session. Undo is available.")}catch(e){tell(e.message)}};
  function goto(n){
   if(arranging){selected=n.id;render();return}
-  if(n.type==="folder"){path.push(n.id);page=0;selected=null;render(true);return}
+  if(n.type==="folder"){path.push(n.id);page=0;selected=null;render(true);tell("Open any instrument here. Swipe across the tiles for more, or hold one to arrange.");return}
   if(typeof w.ATCSpatialNavigate!=="function"){tell("Instrument navigation unavailable.");return}
   if(!w.ATCSpatialNavigate(n.tool))tell("Instrument unavailable.");
  }
@@ -111,7 +112,7 @@ function mount(w){
   });
   if(!visible.length){const p=d.createElement("p");p.className="spatial-empty";p.textContent="Empty folder. Choose Arrange to add instruments.";stage.append(p)}
   $("atcSpatialPage").textContent=(page+1)+" / "+pages;$("atcSpatialPrev").disabled=page===0;$("atcSpatialNext").disabled=page>=pages-1;
-  $("atcSpatialUp").disabled=path.length===1;$("atcSpatialArrange").setAttribute("aria-pressed",String(arranging));$("atcSpatialEditor").hidden=!arranging;
+  $("atcSpatialUp").disabled=path.length===1;$("atcSpatialArrange").setAttribute("aria-pressed",String(arranging));$("atcSpatialArrange").textContent=arranging?"Done":"Arrange";$("atcSpatialEditor").hidden=!arranging;
   $("atcSpatialView").textContent=mode==="fan"?"Grid view":"Fan view";list.replaceChildren();
   if(arranging)children.forEach((item,i)=>{const row=d.createElement("div");row.className="spatial-edit-row";const label=button(title(item),()=>{selected=item.id;render()});label.setAttribute("aria-pressed",String(selected===item.id));const up=button("↑",()=>apply({kind:"move",id:item.id,parent:path.at(-1),index:i-1})),down=button("↓",()=>apply({kind:"move",id:item.id,parent:path.at(-1),index:i+1}));up.setAttribute("aria-label","Move "+title(item)+" earlier");down.setAttribute("aria-label","Move "+title(item)+" later");up.disabled=i===0;down.disabled=i===children.length-1;row.append(label,up,down);list.append(row)});
   const dest=$("atcSpatialDestination");dest.replaceChildren();folders(layout).forEach(f=>{const o=d.createElement("option");o.value=f.id;o.textContent=f.label;dest.append(o)});
@@ -130,12 +131,15 @@ function mount(w){
   $("atcHomeResume").textContent="Resume "+TOOLS[target];$("atcHomeResume").disabled=false;
  }
  d.addEventListener("atc:instrument-revealed",e=>room(e.detail?.id));
- w.addEventListener("hashchange",()=>room(w.location.hash.slice(1)));
+ w.addEventListener("hashchange",()=>room(w.location.hash.slice(1)||"welcomeGuide"));
+ $("guideAll").addEventListener("click",()=>{d.body.dataset.atcRoom="all";if(dialog.open)dialog.close()});
+ $("guideReset").addEventListener("click",showHome);
  $("atcHomeResume").addEventListener("click",()=>{if(lastInstrument)w.ATCSpatialNavigate?.(lastInstrument)});
  $("atcSpatialUndo").addEventListener("click",undo);
  $("atcHomeGuide").addEventListener("click",()=>{const guide=$("atcOptionalGuide");guide.open=!guide.open;if(guide.open)guide.scrollIntoView({block:"nearest"})});
  const search=$("atcHomeSearch"),results=$("atcHomeSearchResults");
- search.addEventListener("input",()=>{results.replaceChildren();const query=search.value.trim().toLowerCase();if(!query)return;for(const [key,label] of Object.entries(TOOLS).filter(([key,label])=>(key+" "+label).toLowerCase().includes(query))){results.append(button(label,()=>{search.value="";results.replaceChildren();w.ATCSpatialNavigate?.(key)}))}if(!results.children.length)results.textContent="No matching instrument."});
+ const aliases={territory:"bible passage scripture verse genesis exodus read hebrew",subject:"light gold water dictionary english hebrew word meaning glossary",verseConstellation:"gematria numbers mathematics calculate values letters",sequenceCartography:"els hidden pattern skips",elsSweep:"els intervals skip",translationOverlay:"english editions compare",researchJournal:"notes discoveries save backup",art:"music piano sound visual color",toolStudio:"build tools widgets calculator clock",observatory:"verify evidence controls statistics",tripletAtlas:"exodus 72 names triplets",lexicalDistance:"compare distance words proximity"};
+ search.addEventListener("input",()=>{results.replaceChildren();const query=search.value.trim().toLowerCase();if(!query)return;for(const [key,label] of Object.entries(TOOLS).filter(([key,label])=>(key+" "+label+" "+(aliases[key]||"")).toLowerCase().includes(query))){results.append(button(label,()=>{search.value="";results.replaceChildren();w.ATCSpatialNavigate?.(key)}))}if(!results.children.length)results.textContent="No matching instrument."});
  d.querySelectorAll("[data-home-instrument]").forEach(b=>b.addEventListener("click",()=>w.ATCSpatialNavigate?.(b.dataset.homeInstrument)));
  w.ATCOpenSpatial=open;
  $("atcSpatialOpen").addEventListener("click",open);
@@ -157,11 +161,12 @@ function mount(w){
  $("atcSpatialExport").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(validate(layout),null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=d.createElement("a");a.href=url;a.download="astrian-layout.json";a.click();w.setTimeout(()=>URL.revokeObjectURL(url),1000);tell("Layout exported. No journal or research contents included; folder names are included.")});
  $("atcSpatialImport").addEventListener("change",async e=>{const generation=++importGeneration;pending=null;$("atcSpatialInstall").disabled=true;const f=e.target.files?.[0];if(!f)return;try{if(f.size>65536)throw Error("Layout file too large");const candidate=validate(JSON.parse(await f.text()));if(generation!==importGeneration)return;pending=candidate;tell("Reviewed layout: "+pending.name+". Install replaces only the launcher arrangement.");$("atcSpatialInstall").disabled=false}catch(err){if(generation===importGeneration)tell(err.message)}});
  $("atcSpatialInstall").addEventListener("click",()=>{if(!pending)return;remember();layout=validate(pending);pending=null;$("atcSpatialInstall").disabled=true;$("atcSpatialImport").value="";path=["root"];page=0;selected=null;render();tell("Layout installed in this session.")});
- w.addEventListener("resize",()=>{if(dialog.open)render()});
- dialog.addEventListener("close",()=>{dragged=null});
+ w.addEventListener("resize",()=>{if(dialog.open){stopPress();render()}});
+ dialog.addEventListener("close",()=>{dragged=null;stopPress()});
  // Deliberate long press: direct touch editing, no required Arrange mode.
  const stopPress=()=>{if(press)w.clearTimeout(press.timer);press=null;stage.querySelector(".spatial-drag-ghost")?.remove();stage.querySelectorAll("[data-drop]").forEach(n=>n.removeAttribute("data-drop"));stage.removeAttribute("data-holding")};
  function targetAt(e){const b=d.elementFromPoint(e.clientX,e.clientY)?.closest(".spatial-tile");if(!b||!stage.contains(b)||b.dataset.item===press?.id)return null;const r=b.getBoundingClientRect(),u=(e.clientX-r.left)/Math.max(1,r.width);return {b,zone:u<.23?"before":u>.77?"after":"center"}}
+ stage.addEventListener("contextmenu",e=>{if(e.target.closest(".spatial-tile"))e.preventDefault()});
  stage.addEventListener("pointerdown",e=>{const b=e.target.closest(".spatial-tile");if(!b||!e.isPrimary||e.button!==0||press||arranging&&e.pointerType==="mouse")return;press={id:b.dataset.item,pointer:e.pointerId,x:e.clientX,y:e.clientY,held:false,moved:false,timer:null};
   press.timer=w.setTimeout(()=>{if(!press||press.moved)return;press.held=true;stage.dataset.holding=press.id;try{stage.setPointerCapture(press.pointer)}catch{};tell("Move over a folder to add, over a tool to group, or to an edge to reorder. Release here for edit controls.")},430)
  });
