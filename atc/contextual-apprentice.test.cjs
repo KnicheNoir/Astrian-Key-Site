@@ -1,0 +1,12 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict");
+const {plan,resolve}=require("./contextual-apprentice.js");
+const ctx={key:"1",source:{blob:"fixture"},scope:{firstId:"Gen.1.1",lastId:"Gen.1.3"},word:{word:1,displaySpelling:"בראשית",consonants:"בראשית",lexicalIds:["7225"],wordGematria:913}};
+test("no suggestion without valid context",()=>{for(const x of [null,{}, {...ctx,source:{}},{...ctx,scope:{}},{...ctx,word:{word:0}}])assert.deepEqual(plan(x),[])});
+test("actual source annotation and exact form retained",()=>{const p=plan(ctx);assert.deepEqual(p.map(a=>a.id),["lexical:7225","pattern","trace"]);assert.equal(p[0].value,"7225");assert.equal(p[1].value,"בראשית")});
+test("ambiguous lexical annotations offered separately, duplicates removed",()=>{assert.deepEqual(plan({...ctx,word:{...ctx.word,lexicalIds:["7225","430","7225","x","0"]}}).map(a=>a.id),["lexical:7225","lexical:430","pattern","trace"])});
+test("unsupported form has no pattern plan",()=>{assert.equal(plan({...ctx,word:{...ctx.word,consonants:"<script>"}}).some(a=>a.kind==="pattern"),false)});
+test("missing annotation does not invent lexical ID",()=>assert.deepEqual(plan({...ctx,word:{...ctx.word,lexicalIds:[]}}).map(a=>a.kind),["pattern","trace"]));
+test("review only resolves allowlisted action",()=>{assert.equal(resolve(ctx,{key:"1",id:"pattern"}).value,"בראשית");assert.equal(resolve(ctx,{key:"1",id:"delete"}),null)});
+test("stale review after selection change fails closed",()=>{assert.equal(resolve({...ctx,key:"2"},{key:"1",id:"pattern"}),null);assert.equal(resolve(null,{key:"1",id:"pattern"}),null)});
+test("plan does not modify source or scope",()=>{const before=JSON.stringify(ctx);plan(ctx);resolve(ctx,{key:"1",id:"lexical:7225"});assert.equal(JSON.stringify(ctx),before)});
