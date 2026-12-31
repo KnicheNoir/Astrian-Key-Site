@@ -1,6 +1,6 @@
 {
   "schema": "aes.atc.demo-allowlist/1",
-  "sourceCommit": "8ed4716317339000e9acf10cc0b5c3a98b0fca9a",
+  "sourceCommit": "92e319b692fcec7810f7f92025666b0482e651c8",
   "files": [
     {
       "path": "atc/app.js",
@@ -254,8 +254,8 @@
     },
     {
       "path": "atc/index.html",
-      "sha": "526e23080e07f20a5fb842ec294dce8e4e533606",
-      "size": 157996
+      "sha": "ccad156cc1aa1c2e291b5e5ae683136fe736ed5e",
+      "size": 166654
     },
     {
       "path": "atc/lexical-distance-ui.js",
@@ -326,6 +326,11 @@
       "path": "atc/sources.html",
       "sha": "9bf834ee4fe32882d0d1289400b8deb60fd3055a",
       "size": 2334
+    },
+    {
+      "path": "atc/spatial-launcher.js",
+      "sha": "a1cae22233514f140b1b8fe27ff9fa79317cb5f5",
+      "size": 15406
     },
     {
       "path": "atc/translation-overlay-ui.js",
