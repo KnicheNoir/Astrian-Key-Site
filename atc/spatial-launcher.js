@@ -37,7 +37,7 @@ function edit(layout,action){
   else if(action.kind==="remove"){if(node.type==="folder"&&node.children.length)throw Error("Move the folder's contents first");parent.children.splice(idx,1)}
   else if(action.kind==="move"){
    const target=dest(action.parent);
-   if(node.type==="folder"&&(target===node||locate(node,action.parent)))throw Error("A folder cannot contain itself");
+   if(node.type==="folder"&&(target===node||(action.parent!=="root"&&locate(node,action.parent))))throw Error("A folder cannot contain itself");
    parent.children.splice(idx,1);
    const index=action.index===undefined?target.children.length:action.index;
    if(!Number.isInteger(index)||index<0||index>target.children.length)throw Error("Invalid position");
