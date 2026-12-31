@@ -63,7 +63,7 @@ function mount(w){
   let prev=null,trail=[],timer=null;
   const wipe=()=>{prev=null;trail=[];stage.querySelector(".spatial-touch-trail")?.remove();for(const b of stage.querySelectorAll(".spatial-tile")){b.style.removeProperty("--evade-x");b.style.removeProperty("--evade-y");b.style.removeProperty("--near-glow")}};
   function motion(e){
-   if(!e.isPrimary||d.documentElement.dataset.atcCalm==="true"||w.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+   if(!e.isPrimary||d.documentElement.dataset.atcCalm==="true"||$("atcSpatial").dataset.motion==="still"||w.matchMedia("(prefers-reduced-motion: reduce)").matches){wipe();return}
    const r=stage.getBoundingClientRect();if(!r.width||!r.height)return;
    for(const b of stage.querySelectorAll(".spatial-tile")){const q=b.getBoundingClientRect(),dx=q.left+q.width/2-e.clientX,dy=q.top+q.height/2-e.clientY,dist=Math.hypot(dx,dy),strength=Math.max(0,1-dist/140);b.style.setProperty("--evade-x",dist?(dx/dist*strength*6).toFixed(1)+"px":"0px");b.style.setProperty("--evade-y",dist?(dy/dist*strength*6).toFixed(1)+"px":"0px");b.style.setProperty("--near-glow",strength.toFixed(2))}
    if(e.pointerType!=="mouse"&&!e.buttons&&e.type!=="pointerdown")return;
