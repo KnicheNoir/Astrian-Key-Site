@@ -3,6 +3,7 @@
 "use strict";
 const LIMIT=1000000;
 function prime(n){if(!Number.isSafeInteger(n)||n<2)return false;if(n%2===0)return n===2;for(let d=3;d*d<=n;d+=2)if(n%d===0)return false;return true}
+function factors(n){if(!Number.isSafeInteger(n)||n<1)return [];const out=[];for(let p=2;p*p<=n;p++)while(n%p===0){out.push(p);n/=p}if(n>1)out.push(n);return out}
 function primeIndex(limit){if(!Number.isSafeInteger(limit)||limit<0||limit>LIMIT)throw Error("Prime index bound exceeded");const a=new Uint32Array(limit+1);let k=0;for(let i=2;i<=limit;i++)if(!a[i]){if(i*i<=limit)for(let j=i*i;j<=limit;j+=i)a[j]=1} // Build ranks separately: composite flags must not be overwritten before sieve ends.
  const ranks=new Uint32Array(limit+1);for(let i=2;i<=limit;i++)if(!a[i])ranks[i]=++k;return ranks}
 function baseIds(w){return [...new Set(String(w.lemma).split("/").flatMap(s=>{const m=/^\s*(\d+)(?:\s+[a-z])?\s*$/i.exec(s);return m?[m[1]]:[]}))]}
@@ -24,7 +25,7 @@ function run(fullRows,selection,queries,A,D,options={}){
   if(active.at(-1).bookWord-active[0].bookWord+1!==active.length)throw Error("Noncontiguous selection; do not bridge missing text");
   used+=active.length;if(used>400000)throw Error("Corpus bound exceeded");
   const prefix=[0];for(const w of W)prefix.push(prefix.at(-1)+w.wordGematria);
-  const maxLetter=W.at(-1).bookLetter+W.at(-1).consonants.length;const rank=primeIndex(maxLetter);
+  const maxLetter=W.at(-1).bookLetter+W.at(-1).consonants.length;const maxVerse=W.reduce((n,w)=>Math.max(n,w.verseGematria),0);const rank=primeIndex(Math.max(maxLetter,maxVerse));
   const verseMap=new Map(fullRows.filter(r=>r[0].startsWith(book+".")).map(r=>[r[0],r[1]]));
   const groups=new Map();
   const add=(key,w)=>{if(!groups.has(key))groups.set(key,[]);groups.get(key).push(w)};
@@ -32,7 +33,7 @@ function run(fullRows,selection,queries,A,D,options={}){
   else for(const x of q){const k=x.mode+":"+x.value;groups.set(k,active.filter(w=>D.matches(w,x)))}
   const stats=[],findings=[],regular=new Map(),shifted=new Map(),intervalCache=new Map();
   const count=(s,key)=>{s[key]++;counts[key]++};
-  function interval(a,b){const words=b.bookWord-a.bookWord,letters=b.bookLetter-a.bookLetter,span=prefix[b.bookWord-1]-prefix[a.bookWord-1],interior=prefix[b.bookWord-1]-prefix[a.bookWord];const p=rank[letters]||null,ord=p===words,div=letters>0&&b.verseGematria%letters===0,et=A.letters(verseMap.get(b.verse)?.[words-1]?.[0]||"")==="את";return {from:point(a),to:point(b),words,letters,verses:b.bookVerse-a.bookVerse,span,interior,prime:{words:prime(words),letters:!!p,span:prime(span),interior:prime(interior),destinationVerse:prime(b.verseGematria)},letterPrimeOrdinal:p,primeOrdinal:ord,ordinalDividesVerse:ord&&div,etAtWordDistance:et,wordAddressEqualsEt:b.bookWord===401}}
+  function interval(a,b){const words=b.bookWord-a.bookWord,letters=b.bookLetter-a.bookLetter,span=prefix[b.bookWord-1]-prefix[a.bookWord-1],interior=prefix[b.bookWord-1]-prefix[a.bookWord];const p=rank[letters]||null,ord=p===words,div=letters>0&&b.verseGematria%letters===0,indexed=verseMap.get(b.verse)?.[words-1],indexedForm=indexed?A.letters(indexed[0]):null,indexedValue=indexed?A.gematria(indexed[0]):null,et=indexedForm==="את";return {from:point(a),to:point(b),words,letters,verses:b.bookVerse-a.bookVerse,span,interior,prime:{words:prime(words),letters:!!p,span:prime(span),interior:prime(interior),destinationVerse:prime(b.verseGematria)},letterPrimeOrdinal:p,primeOrdinal:ord,ordinalDividesVerse:ord&&div,etAtWordDistance:et,wordAddressEqualsEt:b.bookWord===401,destinationVerseFactors:factors(b.verseGematria),destinationVersePrimeOrdinal:rank[b.verseGematria]||null,indexedWord:indexed?{index:words,form:indexedForm,value:indexedValue,valueEqualsDestinationAddress:indexedValue===b.bookWord}:null}}
   for(const [key,h] of groups){const s={key,occurrences:h.length,intervals:0,triples:0,primeOrdinal:0,triplePrime:0,repeatedPrimeOrdinal:0,ordinalDividesVerse:0,equalWordPrimeInteriors:0,equalLetter:0,equalWord:0};counts.groups++;let prev=null,intervals=[];
    for(let i=1;i<h.length;i++){const x=interval(h[i-1],h[i]);count(s,"intervals");if(!options.census)intervals.push(x);if(x.primeOrdinal)count(s,"primeOrdinal");if(x.ordinalDividesVerse)count(s,"ordinalDividesVerse");if(x.prime.words&&x.prime.letters&&x.prime.span)count(s,"triplePrime");
     if(x.primeOrdinal||x.prime.words&&x.prime.letters&&x.prime.span) findings.push({type:"interval",key,interval:x});
@@ -55,5 +56,5 @@ function run(fullRows,selection,queries,A,D,options={}){
  }
  return {schema:"aes.atc.coupled-traversal/1",selection:[...selection],queries:q,census:options.census||null,counts,books:results,method:"Book-absolute consonant and word starts from complete supplied books; selected consecutive occurrences only; no cross-book or noncontiguous spans. Span includes origin excludes destination; interior excludes both. Coupling requires identical ordered verse triples and complementary regular word/letter spacing; shifted paths share both word gaps and a nonzero displacement over three distinct verses. Overlapping windows are not independent discoveries; grammar may explain results. Census is descriptive; not a significance test."};
 }
-return Object.freeze({prime,primeIndex,parse,run,baseIds});
+return Object.freeze({prime,factors,primeIndex,parse,run,baseIds});
 });
