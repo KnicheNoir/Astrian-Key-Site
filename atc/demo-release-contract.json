@@ -1,6 +1,6 @@
 {
   "schema": "aes.atc.release-contract/1",
-  "sourceCommit": "67933775780d63ee5491df4b156b7b638ae21918",
+  "sourceCommit": "b683b5269b2a7057966fc1d97743a012f948afcf",
   "files": [
     "atc/app.js",
     "atc/articulation.js",
@@ -72,6 +72,7 @@
     "atc/pronunciation.js",
     "atc/relational-els-ui.js",
     "atc/relational-els.js",
+    "atc/research-command.js",
     "atc/research-journal-ui.js",
     "atc/research-journal.js",
     "atc/sources.html",
@@ -87,5 +88,5 @@
     "atc/word-edge-traversal-ui.js",
     "atc/word-edge-traversal.js"
   ],
-  "totalBytes": 15664239
+  "totalBytes": 15670968
 }
