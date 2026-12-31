@@ -1,12 +1,15 @@
 {
   "schema": "aes.atc.release-contract/1",
-  "sourceCommit": "02509d07104a9644a73c4ae9f927d585baa79fc6",
+  "sourceCommit": "67933775780d63ee5491df4b156b7b638ae21918",
   "files": [
     "atc/app.js",
     "atc/articulation.js",
     "atc/atelier-ui.js",
     "atc/atelier.js",
     "atc/contextual-apprentice.js",
+    "atc/coupled-traversal-ui.js",
+    "atc/coupled-traversal-worker.js",
+    "atc/coupled-traversal.js",
     "atc/data/1Chr.json",
     "atc/data/1Kgs.json",
     "atc/data/1Sam.json",
@@ -84,5 +87,5 @@
     "atc/word-edge-traversal-ui.js",
     "atc/word-edge-traversal.js"
   ],
-  "totalBytes": 15643406
+  "totalBytes": 15664239
 }
