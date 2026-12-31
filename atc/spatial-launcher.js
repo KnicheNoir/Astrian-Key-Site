@@ -185,6 +185,7 @@ function mount(w){
   else if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.4){suppressClickUntil=Date.now()+650;page+=dx<0?1:-1;render(true)}
  });
  for(const name of ["pointercancel","lostpointercapture"])stage.addEventListener(name,e=>{if(press?.pointer===e.pointerId)stopPress()});
+ w.addEventListener("pointerup",e=>{if(press?.pointer===e.pointerId)stopPress()});w.addEventListener("blur",stopPress);
  stage.addEventListener("click",e=>{if(e.detail>0&&Date.now()<suppressClickUntil){e.preventDefault();e.stopImmediatePropagation()}},true);
  if(!w.location.hash||w.location.hash==="#welcomeGuide")showHome();else room(w.location.hash.slice(1));
 }
