@@ -50,6 +50,7 @@ def run(browser, base, mobile=False):
     try:
         page.goto(base + "/index.html")
         # The launch candidate defaults to guided mode; explicitly enter full workspace.
+        loc("atcOptionalGuide").locator("summary").click()
         loc("guideAll").click()
         expect(loc("status")).to_have_text("Loaded 1 verses.")
         expect(loc("stats")).to_contain_text("28 letters")
