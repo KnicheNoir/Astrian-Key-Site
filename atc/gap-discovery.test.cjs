@@ -1,0 +1,18 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict");
+const G=require("./gap-discovery.js"),D=require("./lexical-distance.js");
+const A={letters:s=>s.replace(/[^א-ת]/g,""),gematria:()=>0};
+const w=s=>[s,"216","N"];
+const rows=[["Gen.1.1",[w("אור"),w("מים"),w("אור")]],["Gen.1.2",[w("אור"),w("מים"),w("מים"),w("אור")]],["Exod.1.1",[w("אור")]]];
+test("consecutive word gaps preserve order and do not bridge books",()=>{const r=G.measure(rows,{mode:"form",value:"אור"},"word",A,D);assert.deepEqual(r.books.map(b=>b.gaps.map(g=>g.gap)),[[2,1,3],[]]);assert.equal(r.books[0].gaps[1].from.verse,"Gen.1.1");assert.equal(r.books[0].gaps[1].to.verse,"Gen.1.2")});
+test("same verse zero intervals retained",()=>assert.deepEqual(G.measure(rows,{mode:"form",value:"אור"},"verse",A,D).books[0].gaps.map(g=>g.gap),[0,1,0]));
+test("letter start units separate from word starts",()=>assert.deepEqual(G.measure(rows,{mode:"form",value:"אור"},"letter",A,D).books[0].gaps.map(g=>g.gap),[6,3,9]));
+test("no match remains a null result",()=>assert.deepEqual(G.measure(rows,{mode:"form",value:"זהב"},"word",A,D).books.map(b=>b.occurrences),[0,0]));
+test("arithmetic, geometric, additive and periodic finite templates",()=>{for(const [xs,name] of [[[2,4,6,8],"Arithmetic"],[[2,4,8,16],"Geometric"],[[1,2,3,5,8],"Additive"],[[2,4,2,4],"Repeating"]])assert.ok(G.analyze(xs).patterns.some(p=>p.startsWith(name)))});
+test("short sequence is insufficient for template and prime tests",()=>{const a=G.analyze([2,4,6]);assert.deepEqual(a.patterns,[]);assert.equal(a.primeMatches,null)});
+test("known initial prime gaps are found with exact witness",()=>{const a=G.analyze([1,2,2,4,2,4]);assert.ok(a.primeMatches.starts.includes(2));assert.equal(a.primeMatches.limit,100000)});
+test("impossible prime-gap sequence returns no matches",()=>assert.equal(G.analyze([0,0,0,0]).primeMatches.count,0));
+test("unsupported question is not represented as understood",()=>{assert.equal(G.intent("Where else in scientific discovery might I find this sequence?"),"compare");assert.equal(G.intent("what is the weather"),null)});
+test("forward delete and selection delete preserve boundaries",()=>{assert.deepEqual(G.editSelection("abc",1,1,"delete"),{value:"ac",caret:1});assert.deepEqual(G.editSelection("abc",0,2,"delete"),{value:"c",caret:0})});
+test("forward delete preserves Hebrew grapheme boundaries",()=>assert.deepEqual(G.editSelection("בְא",0,0,"delete"),{value:"א",caret:0}));
+test("enter inserts newline in a multiline field and respects limit",()=>{assert.deepEqual(G.editSelection("ab",1,1,"enter"),{value:"a\nb",caret:2});assert.throws(()=>G.editSelection("ab",1,1,"enter",2))});
